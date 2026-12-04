@@ -1,5 +1,4 @@
 ﻿using static SepalSolver.Ode;
-using static SepalSolver.Statistics;
 
 namespace ConsoleApp1.TrainingFiles.Chapter_06_Solution_of_Nonlinear_System
 {

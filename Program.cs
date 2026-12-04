@@ -2,10 +2,557 @@
 
 {
     currenctdirectory = "C:\\Users\\lateef.a.kareem\\Documents";
-    {
-        
-    }
     Writer.Run();
+    {
+        // =========================================================================
+        // STAGE 1: GLOBAL SIMULATION PARAMETERS & FIELD CHARACTERISTICS
+        // =========================================================================
+        int Nblocks = 25, L = Nblocks - 1, M = 2 * Nblocks, Nwells = 2;
+
+        double Pinit = 3000, Sinit = 0.2, Sw_r = 0.10, So_r = 0.15,
+               μw0 = 5.005, μo0 = 2, kro0 = 1.0, krw0 = 0.30, Pe = 2,
+               co = 2e-5, cw = 4e-6, cr = 1e-5, bo = 2e-5, bw = 4e-10,
+               Bw0 = 1.005, Bo0 = 1.4, no = 2.5, nw = 3;
+
+        var Producer = (MinPressure: 1500.0, ProdRate: 0.0, OilRate: 0.0, WaterRate: 0.0, Index: 0);
+        var Injector = (MaxPressure: 4500.0, InjRate: 0.0, OilRate: 0.0, WaterRate: 0.0, Index: 24);
+
+        // =========================================================================
+        // STAGE 2: DATA STRUCTURE PACKING & UNPACKING
+        // =========================================================================
+        (ColVec, ColVec, ColVec, ColVec) Unpack(ColVec x)
+        {
+            int indx = 0;
+            ColVec Po = Zeros(Nblocks), Sw = Zeros(Nblocks),
+                   Pwells = Zeros(Nwells), Qwells = Zeros(Nwells);
+
+            for (int i = 0; i < Nblocks; i++)
+            {
+                Po[i] = x[indx++];
+                Sw[i] = x[indx++];
+            }
+            for (int i = 0; i < Nwells; i++)
+            {
+                Pwells[i] = x[indx++];
+                Qwells[i] = x[indx++];
+            }
+            return (Po, Sw, Pwells, Qwells);
+        }
+
+        ColVec Pack(ColVec Ro, ColVec Rw, ColVec Rwells, ColVec Rcontrol)
+        {
+            int indx = 0;
+            ColVec R_total = Zeros(M + 2 * Nwells);
+
+            for (int i = 0; i < Nblocks; i++)
+            {
+                R_total[indx++] = Ro[i];
+                R_total[indx++] = Rw[i];
+            }
+            for (int i = 0; i < Nwells; i++)
+            {
+                R_total[indx++] = Rwells[i];
+                R_total[indx++] = Rcontrol[i];
+            }
+            return R_total;
+        }
+
+        // =========================================================================
+        // STAGE 3: CONSTITUTIVE EQUATIONS & PETROPHYSICAL RELATIONS
+        // =========================================================================
+        // Clamped normalized saturations prevent NaN from fractional powers during Newton steps
+        double Sws(double Sw) => Clamp((Sw - Sw_r) / (1 - Sw_r), 1e-4, 1.0);
+        double Swe(double Sw) => Clamp((Sw - Sw_r) / (1 - Sw_r - So_r), 1e-4, 1.0);
+
+        double Pc_D(double Sw) => Pe * Pow(Sws(Sw), -0.5);
+        double Pc_I(double Sw) => Pe * (Pow(Swe(Sw), -0.5) - 1);
+
+        double Bo(double Po) => Bo0 * Exp(co * (1500 - Po));
+        double Bw(double Pw) => Bw0 * Exp(cw * (2500 - Pw));
+
+        double μo(double Po) => μo0 * Exp(bo * (Po - 1500));
+        double μw(double Pw) => μw0 * Exp(bw * (Pw - 2500));
+
+        double Krw(double Sw) => krw0 * Pow(Swe(Sw), nw);
+        double Kro(double So) => kro0 * Pow(Clamp(1.0 - Swe(1.0 - So), 0.0, 1.0), no);
+
+        double Harmmean(double x1, double x2) => 2.0 / (1.0 / x1 + 1.0 / x2);
+
+        double alpha = 1.127e-3;
+        double alpha_well = alpha * 2 * pi;
+        double beta = 5.615;
+
+        double dt, Dx = 200, Dy = 1000, Dz = 20, Ax = Dy * Dz,
+               V = Dx * Dy * Dz / beta, re = 510, rw = 0.5, WI, WIw, WIo;
+
+        ColVec Phi = Randn(Nblocks, 0.2, 0.01);
+        ColVec K = Randn(Nblocks, 900.0, 300.0);
+
+        ColVec Po_n, Sw_n, Pwells_n, Qwells_n, Pw_n, So_n;
+        bool[] RateControl = [true, true];
+
+        // =========================================================================
+        // STAGE 4: NONLINEAR RESIDUAL FORMULATION
+        // =========================================================================
+        ColVec Residual(ColVec xnp1)
+        {
+            double Po_up, Pw_up, So_up, Sw_up, Tr, Tw, To;
+
+            var (Po_np1, Sw_np1, Pwells_np1, Qwells_np1) = Unpack(xnp1);
+
+            ColVec Pw_np1 = [.. Po_np1.Zip(Sw_np1, (po, sw) => po - Pc_I(sw))],
+                     So_np1 = [.. Sw_np1.Select(sw => 1.0 - sw)];
+
+            ColVec Rw = Zeros(Nblocks), Ro = Zeros(Nblocks),
+                     Rwells = Zeros(Nwells), Rcontrol = Zeros(Nwells);
+
+            for (int i = 0; i < Nblocks; i++)
+            {
+                if (i > 0)
+                {
+                    Tr = alpha * Ax * Harmmean(K[i - 1], K[i]);
+
+                    (Pw_up, Sw_up) = Pw_np1[i - 1] > Pw_np1[i] ?
+                        (Pw_np1[i - 1], Sw_np1[i - 1]) : (Pw_np1[i], Sw_np1[i]);
+                    Tw = Tr * Krw(Sw_up) / (μw(Pw_up) * Bw(Pw_up));
+                    Rw[i] += Tw * (Pw_np1[i - 1] - Pw_np1[i]) / Dx;
+
+                    (Po_up, So_up) = Po_np1[i - 1] > Po_np1[i] ?
+                        (Po_np1[i - 1], So_np1[i - 1]) : (Po_np1[i], So_np1[i]);
+                    To = Tr * Kro(So_up) / (μo(Po_up) * Bo(Po_up));
+                    Ro[i] += To * (Po_np1[i - 1] - Po_np1[i]) / Dx;
+                }
+
+                if (i < L)
+                {
+                    Tr = alpha * Ax * Harmmean(K[i], K[i + 1]);
+
+                    (Pw_up, Sw_up) = Pw_np1[i + 1] > Pw_np1[i] ?
+                        (Pw_np1[i + 1], Sw_np1[i + 1]) : (Pw_np1[i], Sw_np1[i]);
+                    Tw = Tr * Krw(Sw_up) / (μw(Pw_up) * Bw(Pw_up));
+                    Rw[i] += Tw * (Pw_np1[i + 1] - Pw_np1[i]) / Dx;
+
+                    (Po_up, So_up) = Po_np1[i + 1] > Po_np1[i] ?
+                        (Po_np1[i + 1], So_np1[i + 1]) : (Po_np1[i], So_np1[i]);
+                    To = Tr * Kro(So_up) / (μo(Po_up) * Bo(Po_up));
+                    Ro[i] += To * (Po_np1[i + 1] - Po_np1[i]) / Dx;
+                }
+
+                // Rock compressibility factor (1 + cr*(Po - Pinit)) included if desired; kept standard here
+                Rw[i] -= V * Phi[i] * (Sw_np1[i] / Bw(Pw_np1[i]) - Sw_n[i] / Bw(Pw_n[i])) / dt;
+                Ro[i] -= V * Phi[i] * (So_np1[i] / Bo(Po_np1[i]) - So_n[i] / Bo(Po_n[i])) / dt;
+            }
+
+            re = 0.14 * Hypot(Dx, Dy);
+            int idx;
+
+            // --- Producer ---
+            Rwells[0] += Qwells_np1[0];
+            idx = Producer.Index;
+            WI = alpha_well * K[idx] * Dz / Log(re / rw);
+            WIw = WI * Krw(Sw_np1[idx]) / (μw(Pw_np1[idx]) * Bw(Pw_np1[idx]));
+            WIo = WI * Kro(So_np1[idx]) / (μo(Po_np1[idx]) * Bo(Po_np1[idx]));
+
+            double prodQw = (Pwells_np1[0] - Pw_np1[idx]) * WIw;
+            double prodQo = (Pwells_np1[0] - Po_np1[idx]) * WIo;
+
+            Rw[idx] += prodQw;
+            Ro[idx] += prodQo;
+            Rwells[0] -= (prodQw + prodQo);
+            Rcontrol[0] = RateControl[0] ?
+                Qwells_np1[0] - Producer.ProdRate : Pwells_np1[0] - Producer.MinPressure;
+
+            // --- Injector ---
+            Rwells[1] += Qwells_np1[1];
+            idx = Injector.Index;
+            WI = alpha_well * K[idx] * Dz / Log(re / rw);
+            WIw = WI * krw0 / (μw(Pw_np1[idx]) * Bw(Pw_np1[idx]));
+
+            double injQw = (Pwells_np1[1] - Pw_np1[idx]) * WIw;
+
+            Rw[idx] += injQw;
+            Rwells[1] -= injQw;
+            Rcontrol[1] = RateControl[1] ?
+                Qwells_np1[1] - Injector.InjRate : Pwells_np1[1] - Injector.MaxPressure;
+
+            return Pack(Ro, Rw, Rwells, Rcontrol);
+        }
+
+        // Safe linear interpolation utilities (handles boundary clamping)
+        double betweenab(double a, double b, double f) => a + f * (b - a);
+
+        double interps(List<double> X, List<double> Y, double x)
+        {
+            if (x <= X[0]) return Y[0];
+            if (x >= X[^1]) return Y[^1];
+            int i = X.FindIndex(xi => xi > x);
+            if (i <= 0) return Y[^1];
+            double f = (x - X[i - 1]) / (X[i] - X[i - 1]);
+            return betweenab(Y[i - 1], Y[i], f);
+        }
+
+        ColVec interpa(List<double> X, List<ColVec> Y, double x)
+        {
+            if (x <= X[0]) return [.. Y[0]];
+            if (x >= X[^1]) return [.. Y[^1]];
+            int i = X.FindIndex(xi => xi > x);
+            if (i <= 0) return [.. Y[^1]];
+            double f = (x - X[i - 1]) / (X[i] - X[i - 1]);
+            return [.. Y[i - 1].Zip(Y[i], (a, b) => betweenab(a, b, f))];
+        }
+
+        string Write(ColVec data)
+        {
+            var chunks = data.Chunk(8);
+            List<string> sb = [];
+            foreach (var chunk in chunks)
+                sb.Add(string.Join(", ", chunk.Select(x => x.ToString("F2"))));
+            return string.Join(", \n", sb);
+        }
+
+        // =========================================================================
+        // STAGE 5: RUNTIME EXECUTION MANAGEMENT LOOP & SENSITIVITY DESIGN
+        // =========================================================================
+        double EndTime = 10000;
+        double delt = EndTime / 300;
+
+        for (int rate = 200; rate <= 500; rate += 100)
+        {
+            dt = 0.01;
+            // FIX: Reset well control modes for each new sensitivity run
+            RateControl = [true, true];
+
+            Po_n = Repmat(Pinit, Nblocks); Sw_n = Repmat(Sinit, Nblocks);
+            Pwells_n = Repmat(Pinit, Nwells); Qwells_n = Zeros(Nwells);
+            Pw_n = [.. Po_n.Zip(Sw_n, (po, sw) => po - Pc_I(sw))];
+            So_n = [.. Sw_n.Select(sw => 1.0 - sw)];
+
+            List<ColVec> P = [Po_n], S = [Sw_n];
+            List<double> Time = [0.0], WaterCut = [0.0], SweepEff = [0.0],
+                ProdRate = [Qwells_n[0]], InjRate = [Qwells_n[1]],
+                ProdPwf = [Pwells_n[0]], InjPwf = [Pwells_n[1]];
+
+            Producer.ProdRate = -rate;
+            Injector.InjRate = rate;
+
+            Subplot(7, 4, [0, 1, 4, 5]);
+            var Pbhp = Plot([0], [0], "r", 2);
+            Axis([0, EndTime, 0, Injector.MaxPressure * 1.1]);
+            Title("Producer BHP");
+
+            Subplot(7, 4, [8, 9, 12, 13]);
+            var Prate = Plot([0], [0], "r", 2);
+            // FIX: Ymin < Ymax for negative production rates
+            Axis([0, EndTime, Producer.ProdRate * 1.1, 0]);
+            Title("Producer Rate");
+
+            Subplot(7, 4, [16, 17, 20, 21]);
+            var Pbsw = Plot([0], [0], "r", 2);
+            Axis([0, EndTime, 0, 105]);
+            Title("Producer WaterCut");
+
+            Subplot(7, 4, [2, 3, 6, 7]);
+            var Ibhp = Plot([0], [0], "b", 2);
+            Axis([0, EndTime, 0, Injector.MaxPressure * 1.1]);
+            Title("Injector BHP");
+
+            Subplot(7, 4, [10, 11, 14, 15]);
+            var Irate = Plot([0], [0], "b", 2);
+            Axis([0, EndTime, 0, Injector.InjRate * 1.1]);
+            Title("Injector Rate");
+
+            Subplot(7, 4, [18, 19, 22, 23]);
+            var Iswp = Plot([0], [0], "b", 2);
+            Axis([0, EndTime, 0, 105]);
+            Title("Injector Sweep Efficiency");
+
+            Subplot(7, 4, [24, 25, 26, 27]);
+            double[] xpf = [0.3, 0.7], ypf = Linspace(0.3, 0.7, 5);
+            var (xperf, yperf) = Meshgrid(xpf, ypf);
+            Rectangle([Producer.Index + 0.45, 0.2, 0.1, 1.6]); HoldOn();
+            Plot(Producer.Index + xperf, yperf, "k", 2);
+            Rectangle([Injector.Index + 0.45, 0.2, 0.1, 1.6]);
+            Plot(Injector.Index + xperf, yperf, "k", 2);
+            double[] xres = [0, 0, Nblocks, Nblocks], yres = [0, 1, 1, 0];
+            Fill(xres, yres, [1, 0, 0], 0.5);
+            xpf = Linspace(0.5, Nblocks - 0.5, Nblocks);
+            ypf = Repmat(Sinit, Nblocks + 2);
+            double[] xplot = [0, 0, .. xpf, Nblocks, Nblocks];
+            double[] yplot = [0, .. ypf, 0];
+            var Water = Fill(xplot, yplot, [0, 0, 1], 0.5, 0);
+            Axis([0, Nblocks, 0, 2.5]);
+            Title("Water Saturation Front");
+            HoldOff();
+
+            ColVec xs = Pack(Po_n, Sw_n, Pwells_n, Qwells_n), xn;
+            var opts = SolverSet(MaxIter: 15, AbsTol: 1e-6, UseParallel: true);
+
+            Console.WriteLine($"""
+                    ======================================================================
+                               Starting simulation for Rate = {rate} STB/day
+                    Time: {0:F2} days | Producer BHP: {Pinit:F2} psi | Injector BHP: {Pinit:F2} psi
+                    Pressure: 
+                    {Write(Po_n)}
+                    Saturation:
+                    {Write(Sw_n)}
+                    """);
+
+            // =========================================================================
+            // STAGE 6: CORE TIME-STEPPING INTERACTION LOOP
+            // =========================================================================
+            double[] displaytimes = Linspace(0, EndTime, 21);
+            double printtime = 0;
+
+            while (Time.Last() < EndTime)
+            {
+                // Clamp final step so we don't overshoot EndTime unnecessarily
+                if (Time.Last() + dt > EndTime)
+                    dt = EndTime - Time.Last();
+
+                if (displaytimes.Any(t => (Time.Last() - t) * (Time.Last() + dt - t) <= 0 && t > Time.Last()))
+                {
+                    opts.Display = true;
+                    printtime = Array.Find(displaytimes,
+                        t => (Time.Last() - t) * (Time.Last() + dt - t) <= 0 && t > Time.Last());
+                }
+                else
+                {
+                    opts.Display = false;
+                }
+                if (opts.Display)
+                    Console.WriteLine($"\nTime: {printtime:F2} days");
+
+                xn = [.. Fsolve(Residual, xs, opts)];
+
+                if (!opts.ans.IsConverged)
+                {
+                    dt = 0.25 * dt;
+                    if (dt < 1e-5) throw new Exception("Time step became too small (non-convergence).");
+                    //Console.WriteLine($"Rejected (Non-Convergence) at time T = {Time.Last() + dt}-> Cutting dt");
+                    continue;
+                }
+
+                var (Po_s, Sw_s, Pwells_s, Qwells_s) = Unpack(xn);
+
+                // Validate Producer constraints
+                if (RateControl[0] && Pwells_s[0] < Producer.MinPressure)
+                {
+                    RateControl[0] = false;
+                    Console.WriteLine("Rejected (Minimum Producer BHP Violated -> Switching to BHP Control)");
+                    continue;
+                }
+
+                // Validate Injector constraints
+                if (RateControl[1] && Pwells_s[1] > Injector.MaxPressure)
+                {
+                    RateControl[1] = false;
+                    Console.WriteLine("Rejected (Maximum Injector BHP Violated -> Switching to BHP Control)");
+                    continue;
+                }
+
+                // Accept state
+                (Po_n, Sw_n, Pwells_n, Qwells_n) = (Po_s, Sw_s, Pwells_s, Qwells_s);
+                Pw_n = [.. Po_n.Zip(Sw_n, (po, sw) => po - Pc_I(sw))];
+                So_n = [.. Sw_n.Select(sw => 1.0 - sw)];
+
+                // Recompute exact converged phase rates at producer for accurate WaterCut
+                int pIdx = Producer.Index;
+                double wiProd = alpha_well * K[pIdx] * Dz / Log(re / rw);
+                double qW_conv = (Pwells_n[0] - Pw_n[pIdx]) * wiProd * Krw(Sw_n[pIdx]) / (μw(Pw_n[pIdx]) * Bw(Pw_n[pIdx]));
+                double qO_conv = (Pwells_n[0] - Po_n[pIdx]) * wiProd * Kro(So_n[pIdx]) / (μo(Po_n[pIdx]) * Bo(Po_n[pIdx]));
+                double wcut = Abs(qW_conv + qO_conv) > 1e-12 ? (qW_conv * 100.0 / (qW_conv + qO_conv)) : 0.0;
+
+                P.Add(Po_n); S.Add(Sw_n);
+                ProdPwf.Add(Pwells_n[0]); InjPwf.Add(Pwells_n[1]);
+                ProdRate.Add(Qwells_n[0]); InjRate.Add(Qwells_n[1]);
+                WaterCut.Add(wcut);
+                SweepEff.Add((Sw_n.Sum() / Nblocks - Sinit) * 100.0 / (1.0 - So_r - Sinit));
+                Time.Add(Time.Last() + dt);
+
+                if (opts.ans.Iter < 4) dt = 1.25 * dt;
+                if (opts.ans.Iter > 8) dt = 0.5 * dt;
+                if (dt < 1e-5) throw new Exception("Time step is too small");
+
+                xs = [.. xn];
+
+                if (opts.Display)
+                {
+                    Console.WriteLine($"""
+                            Producer BHP: {interps(Time, ProdPwf, printtime):F2} psi
+                            Injector BHP: {interps(Time, InjPwf, printtime):F2} psi
+                            Pressure: 
+                            {Write(interpa(Time, P, printtime))}
+                            Saturation:
+                            {Write(interpa(Time, S, printtime))}
+                            """);
+                }
+            }
+
+            // =========================================================================
+            // STAGE 7: POST-PROCESSING VISUALIZATION & ANIMATION EXPORT
+            // =========================================================================
+            byte[] Animfun(int i)
+            {
+                double tFrame = Min(i * delt, EndTime);
+                Pbhp.Xdata = Vcart(Pbhp.Xdata, tFrame);
+                Pbhp.Ydata = Vcart(Pbhp.Ydata, interps(Time, ProdPwf, tFrame));
+
+                Prate.Xdata = Pbhp.Xdata;
+                Prate.Ydata = Vcart(Prate.Ydata, interps(Time, ProdRate, tFrame));
+
+                Pbsw.Xdata = Pbhp.Xdata;
+                Pbsw.Ydata = Vcart(Pbsw.Ydata, interps(Time, WaterCut, tFrame));
+
+                Ibhp.Xdata = Pbhp.Xdata;
+                Ibhp.Ydata = Vcart(Ibhp.Ydata, interps(Time, InjPwf, tFrame));
+
+                Irate.Xdata = Pbhp.Xdata;
+                Irate.Ydata = Vcart(Irate.Ydata, interps(Time, InjRate, tFrame));
+
+                Iswp.Xdata = Pbhp.Xdata;
+                Iswp.Ydata = Vcart(Iswp.Ydata, interps(Time, SweepEff, tFrame));
+
+                Sw_n = interpa(Time, S, tFrame);
+                yplot = [0, Sw_n.First(), .. Sw_n, Sw_n.Last(), 0];
+                Water.Ydata = yplot;
+
+                return GetFrame(800, 1000);
+            }
+
+            Console.WriteLine(DateTime.Now);
+            AnimationMaker(Animfun, $"1D_WaterFlooding_{rate}.gif", 30, 300);
+            Console.WriteLine(DateTime.Now);
+
+            CloseFig();
+        }
+    }
+    {
+        Matrix AcademyData = new double[,]
+        {
+             { 601215.1090, 811788.8810, 220.1030},
+             { 601250.1630, 811802.4260, 220.1030},
+             { 601262.8060, 811807.5760, 220.1030},
+             { 601310.4750, 811831.7880, 220.1030},
+             { 601346.0960, 811854.9850, 220.1030},
+             { 601381.5550, 811882.1010, 220.1030},
+             { 601407.4080, 811905.8370, 220.1030},
+             { 601429.4530, 811929.2120, 220.1030}
+        };
+
+        ColVec Xa = AcademyData[.., 0], Ya = AcademyData[.., 1], One = Ones(Xa.Numel);
+        Matrix A = Hcart(One, Xa, Ya); ColVec b = Xa.Pow(2) + Ya.Pow(2);
+        ColVec P = Mldivide(A, -b);
+        double xc = -0.5 * P[1], yc = -0.5 * P[2];
+        double R = Sqrt(xc * xc + yc * yc - P[0]);
+        int N = Xa.Numel / 2, L = Xa.Numel - 1;
+        double t0 = Atan2(Ya[0] - yc, Xa[0] - xc),
+               tn = Atan2(Ya[N] - yc, Xa[N] - xc),
+               tl = Atan2(Ya[L] - yc, Xa[L] - xc);
+
+        double twoPi = 2.0 * pi;
+        // Helper: Standard mathematical modulo that is always positive in [0, m)
+        double Mod(double val, double m) => (val % m + m) % m;
+        // Compute counter-clockwise offsets relative to t0
+        double tStart = t0, dMid = Mod(tn - t0, twoPi), dEnd = Mod(tl - t0, twoPi);
+        // Determine the unwrapped end angle
+        double tEnd = (dMid < dEnd) ? (t0 + dEnd) : (t0 + dEnd - twoPi);
+        // Generate parametric circle points
+        int numArcPoints = 100;
+        ColVec tArc = Linspace(tStart, tEnd, numArcPoints);
+        ColVec xArc = xc + R * Cos(tArc), yArc = yc + R * Sin(tArc);
+
+
+        Plot(xArc, yArc, "r", 2); HoldOn();
+        Scatter(Xa, Ya, "fob"); AxisEqual();
+        Scatter(xc, yc, "xk"); HoldOff(); GridOn();
+        Legend(["Fitted Circle Arc", "AcademyData Points", "Center(xc, yc)"], LowerRight);
+        SaveAs("AcademyData.png");
+
+        // --- Model Parameters (Table 3.1 & Section 3.4.1) ---
+        double ml = 12000.0;     // Liquid cargo mass (kg)
+        double aml = 1.15;       // Elliptical trajectory semi-major axis (m)
+        double bml = 0.75;       // Elliptical trajectory semi-minor axis (m)
+        double cl = 850.0;       // Damping / viscosity parameter (N*s/m)
+        double g = 9.81;         // Gravitational acceleration (m/s^2)
+
+        // Turning kinematics: ay = v^2 / R
+        double v = 100.0 / 3.6;        // Truck forward speed (m/s)
+        double R_turn = R;             // Turning radius (m)
+        double ay = (v * v) / R_turn;  // Lateral acceleration (m/s^2)
+
+        // --- State-Space Derivative Function: d[theta, omega]/dt ---
+        // t: time, x: state vector [theta (rad), theta_dot (rad/s)]
+        ColVec dydt(double t, ColVec x)
+        {
+            double theta = x[0], omega = x[1];
+            double sth = Sin(theta), cth = Cos(theta), s2th = Sin(2 * theta);
+
+            // Numerator terms of the Trammel Pendulum Equation of Motion (Eq. 3.40)
+            double inertiaMoment = ml * (Pow(aml * cth, 2) + Pow(bml * sth, 2));
+            double centrifugalTerm = 0.5 * ml * (Pow(aml, 2) - Pow(bml, 2)) * Pow(omega, 2) * s2th;
+            double gravityTerm = ml * g * bml * sth;
+            double dampingTerm = cl * omega;
+            double drivingForce = ml * ay * cth;
+
+            // Angular acceleration: d^2(theta)/dt^2
+            double alpha = (drivingForce + centrifugalTerm - gravityTerm - dampingTerm) / inertiaMoment;
+
+            return new double[] { omega, alpha };
+        }
+
+
+        // Initial conditions: theta(0) = 0 rad, omega(0) = 0 rad/s
+        double[] x0 = [0.0, 0.0];
+
+        // Integration time span [0, 15] seconds
+        double[] tspan = [0.0, 15.0];
+
+        // Solve system using Dormand-Prince Ode45
+        var (T, Y) = Ode45(dydt, x0, tspan);
+
+        // Display results
+        Console.WriteLine("---------------------------------------------------------");
+        Console.WriteLine("  Time (s)  |  Slosh Angle (rad)  |  Angular Vel (rad/s) ");
+        Console.WriteLine("---------------------------------------------------------");
+        for (int i = 0; i < T.Rows; i++)
+        {
+            Console.WriteLine($"   {T[i],6:F3}   |      {Y[i, 0],8:F4}       |    {Y[i, 1],10:F4}");
+        }
+        Console.WriteLine("---------------------------------------------------------");
+
+        // Evaluate roll moment at steady state (Equation 3.55)
+        double finalTheta = Y[^1, 0], Fl = ml * ay;
+        Console.WriteLine($"\nFinal steady-state liquid displacement angle: {finalTheta * (180.0 / pi):F2}°");
+        Console.WriteLine($"Lateral liquid force Fl: {Fl:F1} N");
+
+        Plot(T, Y, Linewidth: 2); GridOn();
+        Xlabel("t", 16, interpreter: Latex);
+        Legend(["\\theta", "\\omega"], LowerRight);
+        SaveAs("Sloshing.png", 800, 400);
+
+
+        double ms = 13000, mu = 7000;
+        double hl = 2.05, hr = 0.85, hs = 1.50, hu = 0.53;
+        double Tw = 2.05, Ts = 0.8 * Tw;
+        double k = 1.2e6, M = mu + ms + ml;
+
+        double phi_s = Atan(((hl - hr) * ml + (hs - hr) * ms) * ay / (0.5 * Ts * Ts * k));
+        double[] loadtransfer = Zeros(T.Numel);
+        for (int i = 0; i < loadtransfer.Length; i++)
+        {
+            double theta = Y[i, 0];
+            double sth = Sin(theta);
+            double cth = Cos(theta);
+            double Num = (mu * hu + ms * hs) * ay +
+                         (ml * ay + ml * g * sth) * hl +
+                         (ms * hs + ml * hl * cth) * g * phi_s;
+            double Den = 0.5 * Tw * M * g;
+            loadtransfer[i] = Abs(Num / Den);
+        }
+        Plot(T, loadtransfer, Linewidth: 2);
+        HoldOn(); Hline(1); HoldOff();
+        SaveAs("LoadTransfer.png");
+    }
     {
         Matrix SWOF = new double[,]
         {

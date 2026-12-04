@@ -70,7 +70,7 @@ Ouput
    
    .. terminal::
    
-      P(i) =   0.0000 + 0.0000i 
+      P(i) = <0; 0>
 
 
 .. admonition:: Example 3 :  Column Vector Evaluation (Vectorized) 

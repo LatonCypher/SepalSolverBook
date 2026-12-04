@@ -141,87 +141,51 @@ namespace ConsoleApp1.TrainingFiles.Chapter_12_Reservoir_Simulation
                 // =========================================================================
                 // STAGE 1: GLOBAL SIMULATION PARAMETERS & FIELD CHARACTERISTICS
                 // =========================================================================
+                int Nblocks = 25, L = Nblocks - 1, M = 2 * Nblocks, Nwells = 2;
 
-                // Set root project repository path for exporting tracking diagnostics/GIFs
-                //folderpath = "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\ReservoirSimulation\\";
-
-                // Nblocks: Spatial discretization grid cells
-                // L: Maximum block boundary index for flow limits
-                // M: Total number of discrete primary variables tracking
-                // the porous media blocks (2 variables * 25 blocks)
-                // Nwells: Count of source/sink boundaries active in the system
-                int Nblocks = 25, L = Nblocks - 1, M = 2*Nblocks, Nwells = 2;
-
-                // Thermodynamic properties, initial pressures (psi),
-                // initial fluid saturation baselines,
-                // residual saturation limits (Sw_r, So_r),
-                // and baseline phase viscosities (cp)
                 double Pinit = 3000, Sinit = 0.2, Sw_r = 0.10, So_r = 0.15,
                        μw0 = 5.005, μo0 = 2, kro0 = 1.0, krw0 = 0.30, Pe = 2,
                        co = 2e-5, cw = 4e-6, cr = 1e-5, bo = 2e-5, bw = 4e-10,
                        Bw0 = 1.005, Bo0 = 1.4, no = 2.5, nw = 3;
 
-                // Well operational specifications using named tuples:
-                // constraints, metrics, and grid block locations
-                var Producer =
-                    (MinPressure: 1500.0, ProdRate: 0.0,
-                    OilRate: 0.0, WaterRate: 0.0, Index: 0);
-                var Injector =
-                    (MaxPressure: 4500.0, InjRate: 0.0,
-                    OilRate: 0.0, WaterRate: 0.0, Index: 24);
+                var Producer = (MinPressure: 1500.0, ProdRate: 0.0, OilRate: 0.0, WaterRate: 0.0, Index: 0);
+                var Injector = (MaxPressure: 4500.0, InjRate: 0.0, OilRate: 0.0, WaterRate: 0.0, Index: 24);
 
                 // =========================================================================
-                // STAGE 2: DATA STRUCTURE PACKING & UNPACKING (VECTOR TO PHYSICAL FIELDS)
+                // STAGE 2: DATA STRUCTURE PACKING & UNPACKING
                 // =========================================================================
-
-                // Unpacks a monolithic 1D solver array back into distinct,
-                // physically meaningful array fields
-                (double[], double[], double[], double[]) Unpack(ColVec x)
+                (ColVec, ColVec, ColVec, ColVec) Unpack(ColVec x)
                 {
                     int indx = 0;
-                    double[] Po = Zeros(Nblocks), Sw = Zeros(Nblocks),
-                             Pwells = Zeros(Nwells), Qwells = Zeros(Nwells);
+                    ColVec Po = Zeros(Nblocks), Sw = Zeros(Nblocks),
+                           Pwells = Zeros(Nwells), Qwells = Zeros(Nwells);
 
-                    // Extract interleaved cell variables: [Po_0, Sw_0, Po_1, Sw_1, ...]
                     for (int i = 0; i < Nblocks; i++)
                     {
-                        // Extract Oil Pressure
                         Po[i] = x[indx++];
-                        // Extract Water Saturation
                         Sw[i] = x[indx++];
                     }
-
-                    // Extract interleaved well variables: [Pwf_0, Q_0, Pwf_1, Q_1, ...]
                     for (int i = 0; i < Nwells; i++)
                     {
-                        // Extract Well Bottomhole Pressure (BHP)
                         Pwells[i] = x[indx++];
-                        // Extract Total Well Volumetric Flow Rate
                         Qwells[i] = x[indx++];
                     }
                     return (Po, Sw, Pwells, Qwells);
                 }
 
-                // Packs separate grid-block and well residuals into a single
-                // consolidated vector for Fsolve
-                double[] Pack(double[] Ro, double[] Rw, double[] Rwells, double[] Rcontrol)
+                ColVec Pack(ColVec Ro, ColVec Rw, ColVec Rwells, ColVec Rcontrol)
                 {
                     int indx = 0;
-                    double[] R_total = Zeros(M + 2*Nwells);
+                    ColVec R_total = Zeros(M + 2 * Nwells);
 
-                    // Map conservation equations sequentially to match variable indexing
                     for (int i = 0; i < Nblocks; i++)
                     {
-                        // Oil mass conservation residual
                         R_total[indx++] = Ro[i];
-                        // Water mass conservation residual
                         R_total[indx++] = Rw[i];
                     }
                     for (int i = 0; i < Nwells; i++)
                     {
-                        // Wellbore mass balance residual
                         R_total[indx++] = Rwells[i];
-                        // Well operating constraint/control residual
                         R_total[indx++] = Rcontrol[i];
                     }
                     return R_total;
@@ -230,188 +194,148 @@ namespace ConsoleApp1.TrainingFiles.Chapter_12_Reservoir_Simulation
                 // =========================================================================
                 // STAGE 3: CONSTITUTIVE EQUATIONS & PETROPHYSICAL RELATIONS
                 // =========================================================================
+                // Clamped normalized saturations prevent NaN from fractional powers during Newton steps
+                double Sws(double Sw) => Clamp((Sw - Sw_r) / (1 - Sw_r), 1e-4, 1.0);
+                double Swe(double Sw) => Clamp((Sw - Sw_r) / (1 - Sw_r - So_r), 1e-4, 1.0);
 
-                // Normalized and effective water saturations used to
-                // calculate relative permeabilities and capillary pressures
-                double Sws(double Sw) => (Sw - Sw_r)/(1 - Sw_r);
-                double Swe(double Sw) => (Sw - Sw_r)/(1 - Sw_r - So_r);
-
-                // Capillary Pressure relationships (Drainage vs Imbibition curves)
                 double Pc_D(double Sw) => Pe * Pow(Sws(Sw), -0.5);
                 double Pc_I(double Sw) => Pe * (Pow(Swe(Sw), -0.5) - 1);
 
-                // Formation Volume Factors (B-factors) modeling fluid compressibility
-                double Bo(double Po) => Bo0 * Exp(co*(1500 - Po));
-                double Bw(double Pw) => Bw0 * Exp(cw*(2500 - Pw));
+                double Bo(double Po) => Bo0 * Exp(co * (1500 - Po));
+                double Bw(double Pw) => Bw0 * Exp(cw * (2500 - Pw));
 
-                // Pressure-dependent dynamic fluid viscosities
-                double μo(double Po) => μo0 * Exp(bo*(Po - 1500));
-                double μw(double Pw) => μw0 * Exp(bw*(Pw - 2500));
+                double μo(double Po) => μo0 * Exp(bo * (Po - 1500));
+                double μw(double Pw) => μw0 * Exp(bw * (Pw - 2500));
 
-                // Modified Corey Brooks models evaluating relative permeability curves
                 double Krw(double Sw) => krw0 * Pow(Swe(Sw), nw);
-                double Kro(double So) => kro0 * Pow(1 - Swe(1 - So), no);
+                double Kro(double So) => kro0 * Pow(Clamp(1.0 - Swe(1.0 - So), 0.0, 1.0), no);
 
-                // Inter-block transmissibility calculation using the
-                // harmonic mean of raw cell permeabilities
-                double Harmmean(double x1, double x2) => 2/(1/x1 + 1/x2);
+                double Harmmean(double x1, double x2) => 2.0 / (1.0 / x1 + 1.0 / x2);
 
-                // Unit conversion coefficients for oilfield standard parameters
-                // =================================================================
-                // Transmissibility conversion factor (Darcy to Field Units)
                 double alpha = 1.127e-3;
-                // Geometric productivity factor conversion for radial well inflows
-                double alpha_well = alpha*2*pi;
-                // Reservoir volume factor (Cubic feet to Stock Tank Barrels)
+                double alpha_well = alpha * 2 * pi;
                 double beta = 5.615;
 
-                // Spatial dimensions (ft), block pore volume (STB),
-                // and well radius parameters
-                double dt, Dx = 200, Dy = 1000, Dz = 20, Ax = Dy*Dz,
-                       V = Dx*Dy*Dz/beta, rw = 0.5, re, WI, WIw, WIo;
+                double dt, Dx = 200, Dy = 1000, Dz = 20, Ax = Dy * Dz,
+                       V = Dx * Dy * Dz / beta, re = 510, rw = 0.5, WI, WIw, WIo;
 
-                // Heterogeneous field instantiation using a
-                // normal distribution for porosity and permeability
-                // Localized Porosity array
-                double[] Phi = Randn(Nblocks, 0.2, 0.01);
-                // Localized Permeability array (md)
-                double[] K = Randn(Nblocks, 900.0, 300.0);
+                ColVec Phi = Randn(Nblocks, 0.2, 0.01);
+                ColVec K = Randn(Nblocks, 900.0, 300.0);
 
-                // Arrays storing baseline values at historical time level (n)
-                double[] Po_n, Sw_n, Pwells_n, Qwells_n, Pw_n, So_n;
-                // Tracks operational control mode for each well
-                // (True = Rate, False = Pressure)
+                ColVec Po_n, Sw_n, Pwells_n, Qwells_n, Pw_n, So_n;
                 bool[] RateControl = [true, true];
 
                 // =========================================================================
-                // STAGE 4: NONLINEAR RESIDUAL FORMULATION (MASS CONSERVATION & WELL EQUATIONS)
+                // STAGE 4: NONLINEAR RESIDUAL FORMULATION
                 // =========================================================================
                 ColVec Residual(ColVec xnp1)
                 {
                     double Po_up, Pw_up, So_up, Sw_up, Tr, Tw, To;
 
-                    // Unpack current iteration guess variables for evaluation
                     var (Po_np1, Sw_np1, Pwells_np1, Qwells_np1) = Unpack(xnp1);
 
-                    // Calculate dependent properties using
-                    // capillary pressure and saturation definitions
-                    double[] Pw_np1 = [.. Po_np1.Zip(Sw_np1, (po, sw) => po - Pc_I(sw))],
-                             So_np1 = [.. Sw_np1.Select(sw => 1 - sw)];
+                    ColVec Pw_np1 = [.. Po_np1.Zip(Sw_np1, (po, sw) => po - Pc_I(sw))],
+                             So_np1 = [.. Sw_np1.Select(sw => 1.0 - sw)];
 
-                    double[] Rw = Zeros(Nblocks), Ro = Zeros(Nblocks),
+                    ColVec Rw = Zeros(Nblocks), Ro = Zeros(Nblocks),
                              Rwells = Zeros(Nwells), Rcontrol = Zeros(Nwells);
 
-                    // Grid block mass balance accumulation loop
                     for (int i = 0; i < Nblocks; i++)
                     {
-                        // Inter-block inter-flux flux logic (Left neighbor interaction)
                         if (i > 0)
                         {
-                            Tr = alpha*Ax*Harmmean(K[i-1], K[i]);
+                            Tr = alpha * Ax * Harmmean(K[i - 1], K[i]);
 
-                            // Single-point upstream weighting for water phase stability
-                            (Pw_up, Sw_up) = Pw_np1[i-1] > Pw_np1[i] ?
-                                (Pw_np1[i-1], Sw_np1[i-1]) : (Pw_np1[i], Sw_np1[i]);
-                            Tw = Tr*Krw(Sw_up)/(μw(Pw_up)*Bw(Pw_up));
-                            Rw[i] += Tw * (Pw_np1[i - 1] - Pw_np1[i]) * dt / Dx;
+                            (Pw_up, Sw_up) = Pw_np1[i - 1] > Pw_np1[i] ?
+                                (Pw_np1[i - 1], Sw_np1[i - 1]) : (Pw_np1[i], Sw_np1[i]);
+                            Tw = Tr * Krw(Sw_up) / (μw(Pw_up) * Bw(Pw_up));
+                            Rw[i] += Tw * (Pw_np1[i - 1] - Pw_np1[i]) / Dx;
 
-                            // Single-point upstream weighting for oil phase stability
-                            (Po_up, So_up) = Po_np1[i-1] > Po_np1[i] ?
-                                (Po_np1[i-1], So_np1[i-1]) : (Po_np1[i], So_np1[i]);
-                            To = Tr*Kro(So_up)/(μo(Po_up)*Bo(Po_up));
-                            Ro[i] += To*(Po_np1[i-1] - Po_np1[i]) * dt / Dx;
+                            (Po_up, So_up) = Po_np1[i - 1] > Po_np1[i] ?
+                                (Po_np1[i - 1], So_np1[i - 1]) : (Po_np1[i], So_np1[i]);
+                            To = Tr * Kro(So_up) / (μo(Po_up) * Bo(Po_up));
+                            Ro[i] += To * (Po_np1[i - 1] - Po_np1[i]) / Dx;
                         }
 
-                        // Inter-block inter-flux flux logic (Right neighbor interaction)
                         if (i < L)
                         {
-                            Tr = alpha*Ax*Harmmean(K[i], K[i+1]);
+                            Tr = alpha * Ax * Harmmean(K[i], K[i + 1]);
 
-                            // Single-point upstream weighting for water phase stability
-                            (Pw_up, Sw_up) = Pw_np1[i+1] > Pw_np1[i] ?
-                                (Pw_np1[i+1], Sw_np1[i+1]) : (Pw_np1[i], Sw_np1[i]);
-                            Tw = Tr*Krw(Sw_up)/(μw(Pw_up)*Bw(Pw_up));
-                            Rw[i] += Tw*(Pw_np1[i+1] - Pw_np1[i]) * dt / Dx;
+                            (Pw_up, Sw_up) = Pw_np1[i + 1] > Pw_np1[i] ?
+                                (Pw_np1[i + 1], Sw_np1[i + 1]) : (Pw_np1[i], Sw_np1[i]);
+                            Tw = Tr * Krw(Sw_up) / (μw(Pw_up) * Bw(Pw_up));
+                            Rw[i] += Tw * (Pw_np1[i + 1] - Pw_np1[i]) / Dx;
 
-                            // Single-point upstream weighting for oil phase stability
-                            (Po_up, So_up) = Po_np1[i+1] > Po_np1[i] ?
-                                (Po_np1[i+1], So_np1[i+1]) : (Po_np1[i], So_np1[i]);
-                            To = Tr*Kro(So_up)/(μo(Po_up)*Bo(Po_up));
-                            Ro[i] += To*(Po_np1[i+1] - Po_np1[i]) * dt / Dx;
+                            (Po_up, So_up) = Po_np1[i + 1] > Po_np1[i] ?
+                                (Po_np1[i + 1], So_np1[i + 1]) : (Po_np1[i], So_np1[i]);
+                            To = Tr * Kro(So_up) / (μo(Po_up) * Bo(Po_up));
+                            Ro[i] += To * (Po_np1[i + 1] - Po_np1[i]) / Dx;
                         }
 
-                        // Time accumulation terms (implicit backward Euler method)
-                        Rw[i] -= V*Phi[i]*(Sw_np1[i]/Bw(Pw_np1[i]) - Sw_n[i]/Bw(Pw_n[i]));
-                        Ro[i] -= V*Phi[i]*(So_np1[i]/Bo(Po_np1[i]) - So_n[i]/Bo(Po_n[i]));
+                        // Rock compressibility factor (1 + cr*(Po - Pinit)) included if desired; kept standard here
+                        Rw[i] -= V * Phi[i] * (Sw_np1[i] / Bw(Pw_np1[i]) - Sw_n[i] / Bw(Pw_n[i])) / dt;
+                        Ro[i] -= V * Phi[i] * (So_np1[i] / Bo(Po_np1[i]) - So_n[i] / Bo(Po_n[i])) / dt;
                     }
 
-                    // Peaceman radius calculation for an isolated wellbore
-                    re = 0.14*Hypot(Dx, Dy);
+                    re = 0.14 * Hypot(Dx, Dy);
                     int idx;
 
-                    // --- Well Formulation: Producer Section ---
+                    // --- Producer ---
                     Rwells[0] += Qwells_np1[0];
                     idx = Producer.Index;
-                    // Base Well Index calculation
-                    WI = alpha_well*K[idx]*Dz/Log(re/rw);
-                    // Water mobility at well
-                    WIw = WI*Krw(Sw_np1[idx])/(μw(Pw_np1[idx])*Bw(Pw_np1[idx]));
-                    // Oil mobility at well
-                    WIo = WI*Kro(So_np1[idx])/(μo(Po_np1[idx])*Bo(Po_np1[idx]));
-                    // Calculate phase flow rates using the wellbore
-                    // pressure and connected grid cell properties
-                    Producer.WaterRate = (Pwells_np1[0] - Pw_np1[Producer.Index])*WIw;
-                    Producer.OilRate = (Pwells_np1[0] - Po_np1[Producer.Index])*WIo;
-                    // Inject sink terms directly back into the connected grid cell
-                    Rw[Producer.Index] += Producer.WaterRate * dt;
-                    Ro[Producer.Index] += Producer.OilRate * dt;
-                    // Well balance check
-                    Rwells[0] -= Producer.WaterRate + Producer.OilRate;
-                    // Evaluate dynamic constraint swapping logic
-                    // (Switch between Target Rate vs Minimum Allowed BHP)
+                    WI = alpha_well * K[idx] * Dz / Log(re / rw);
+                    WIw = WI * Krw(Sw_np1[idx]) / (μw(Pw_np1[idx]) * Bw(Pw_np1[idx]));
+                    WIo = WI * Kro(So_np1[idx]) / (μo(Po_np1[idx]) * Bo(Po_np1[idx]));
+
+                    double prodQw = (Pwells_np1[0] - Pw_np1[idx]) * WIw;
+                    double prodQo = (Pwells_np1[0] - Po_np1[idx]) * WIo;
+
+                    Rw[idx] += prodQw;
+                    Ro[idx] += prodQo;
+                    Rwells[0] -= (prodQw + prodQo);
                     Rcontrol[0] = RateControl[0] ?
                         Qwells_np1[0] - Producer.ProdRate : Pwells_np1[0] - Producer.MinPressure;
 
-                    // --- Well Formulation: Injector Section ---
+                    // --- Injector ---
                     Rwells[1] += Qwells_np1[1];
                     idx = Injector.Index;
-                    // Base Well Index calculation
-                    WI = alpha_well*K[idx]*Dz/Log(re/rw);
-                    // Injecting pure water phase
-                    WIw = WI*krw0/(μw(Pw_np1[idx])*Bw(Pw_np1[idx]));
-                    // Calculate injection rate using the
-                    // wellbore pressure and connected grid cell properties
-                    Injector.WaterRate = (Pwells_np1[1] - Pw_np1[idx])*WIw;
-                    // Inject source terms directly back into the connected grid cell
-                    Rw[idx] += Injector.WaterRate * dt;
-                    // Well balance check
-                    Rwells[1] -= Injector.WaterRate;
-                    // Evaluate dynamic constraint swapping logic
-                    // (Switch between Target Rate vs Maximum Allowed BHP)
+                    WI = alpha_well * K[idx] * Dz / Log(re / rw);
+                    WIw = WI * krw0 / (μw(Pw_np1[idx]) * Bw(Pw_np1[idx]));
+
+                    double injQw = (Pwells_np1[1] - Pw_np1[idx]) * WIw;
+
+                    Rw[idx] += injQw;
+                    Rwells[1] -= injQw;
                     Rcontrol[1] = RateControl[1] ?
                         Qwells_np1[1] - Injector.InjRate : Pwells_np1[1] - Injector.MaxPressure;
 
-                    // Consolidate values back into a single vector for solver optimization loops
                     return Pack(Ro, Rw, Rwells, Rcontrol);
                 }
 
-                // Mathematical mapping and linear interpolation helper utilities
-                double betweenab(double a, double b, double f) => a + f*(b-a);
+                // Safe linear interpolation utilities (handles boundary clamping)
+                double betweenab(double a, double b, double f) => a + f * (b - a);
+
                 double interps(List<double> X, List<double> Y, double x)
                 {
-                    int i = X.FindIndex(xi => xi>x);
-                    double f = (x-X[i-1])/(X[i]-X[i-1]);
-                    return betweenab(Y[i-1], Y[i], f);
-                }
-                double[] interpa(List<double> X, List<double[]> Y, double x)
-                {
-                    int i = X.FindIndex(xi => xi>x);
-                    double f = (x-X[i-1])/(X[i]-X[i-1]);
-                    return [.. Y[i-1].Zip(Y[i], (a, b) => betweenab(a, b, f))];
+                    if (x <= X[0]) return Y[0];
+                    if (x >= X[^1]) return Y[^1];
+                    int i = X.FindIndex(xi => xi > x);
+                    if (i <= 0) return Y[^1];
+                    double f = (x - X[i - 1]) / (X[i] - X[i - 1]);
+                    return betweenab(Y[i - 1], Y[i], f);
                 }
 
-                // chunk writer utility for formatted console output of array values
-                string Write(double[] data)
+                ColVec interpa(List<double> X, List<ColVec> Y, double x)
+                {
+                    if (x <= X[0]) return [.. Y[0]];
+                    if (x >= X[^1]) return [.. Y[^1]];
+                    int i = X.FindIndex(xi => xi > x);
+                    if (i <= 0) return [.. Y[^1]];
+                    double f = (x - X[i - 1]) / (X[i] - X[i - 1]);
+                    return [.. Y[i - 1].Zip(Y[i], (a, b) => betweenab(a, b, f))];
+                }
+
+                string Write(ColVec data)
                 {
                     var chunks = data.Chunk(8);
                     List<string> sb = [];
@@ -423,39 +347,37 @@ namespace ConsoleApp1.TrainingFiles.Chapter_12_Reservoir_Simulation
                 // =========================================================================
                 // STAGE 5: RUNTIME EXECUTION MANAGEMENT LOOP & SENSITIVITY DESIGN
                 // =========================================================================
-                double EndTime = 10000; // Target simulation duration limit (days)
-                double delt = EndTime/300; // Time steps for reporting intervals
+                double EndTime = 10000;
+                double delt = EndTime / 300;
 
-                // Sensitivity loop testing performance metrics across varying injection-production rates
                 for (int rate = 200; rate <= 500; rate += 100)
                 {
-                    dt = 0.01; // Reset to a safe initial time step value
+                    dt = 0.01;
+                    // FIX: Reset well control modes for each new sensitivity run
+                    RateControl = [true, true];
 
-                    // Initialize state vectors for a new sensitivity run
                     Po_n = Repmat(Pinit, Nblocks); Sw_n = Repmat(Sinit, Nblocks);
                     Pwells_n = Repmat(Pinit, Nwells); Qwells_n = Zeros(Nwells);
                     Pw_n = [.. Po_n.Zip(Sw_n, (po, sw) => po - Pc_I(sw))];
-                    So_n = [.. Sw_n.Select(sw => 1 - sw)];
+                    So_n = [.. Sw_n.Select(sw => 1.0 - sw)];
 
-                    // Initialize historical data tracking containers for plotting and reporting
-                    List<double[]> P = [Po_n], S = [Sw_n];
+                    List<ColVec> P = [Po_n], S = [Sw_n];
                     List<double> Time = [0.0], WaterCut = [0.0], SweepEff = [0.0],
                         ProdRate = [Qwells_n[0]], InjRate = [Qwells_n[1]],
                         ProdPwf = [Pwells_n[0]], InjPwf = [Pwells_n[1]];
 
-                    // Define specific production/injection targets for this scenario run
                     Producer.ProdRate = -rate;
                     Injector.InjRate = rate;
 
-                    // Initialize Plot Subplots for Real-Time Visual Feedback Diagnostics
                     Subplot(7, 4, [0, 1, 4, 5]);
                     var Pbhp = Plot([0], [0], "r", 2);
-                    Axis([0, EndTime, 0, Injector.MaxPressure*1.1]);
+                    Axis([0, EndTime, 0, Injector.MaxPressure * 1.1]);
                     Title("Producer BHP");
 
                     Subplot(7, 4, [8, 9, 12, 13]);
                     var Prate = Plot([0], [0], "r", 2);
-                    Axis([0, EndTime, 0, Producer.ProdRate*1.1]);
+                    // FIX: Ymin < Ymax for negative production rates
+                    Axis([0, EndTime, Producer.ProdRate * 1.1, 0]);
                     Title("Producer Rate");
 
                     Subplot(7, 4, [16, 17, 20, 21]);
@@ -465,12 +387,12 @@ namespace ConsoleApp1.TrainingFiles.Chapter_12_Reservoir_Simulation
 
                     Subplot(7, 4, [2, 3, 6, 7]);
                     var Ibhp = Plot([0], [0], "b", 2);
-                    Axis([0, EndTime, 0, Injector.MaxPressure*1.1]);
+                    Axis([0, EndTime, 0, Injector.MaxPressure * 1.1]);
                     Title("Injector BHP");
 
                     Subplot(7, 4, [10, 11, 14, 15]);
                     var Irate = Plot([0], [0], "b", 2);
-                    Axis([0, EndTime, 0, Injector.InjRate*1.1]);
+                    Axis([0, EndTime, 0, Injector.InjRate * 1.1]);
                     Title("Injector Rate");
 
                     Subplot(7, 4, [18, 19, 22, 23]);
@@ -478,209 +400,163 @@ namespace ConsoleApp1.TrainingFiles.Chapter_12_Reservoir_Simulation
                     Axis([0, EndTime, 0, 105]);
                     Title("Injector Sweep Efficiency");
 
-                    // Spatial Profile Schematic setup for the moving Water Saturation Front
                     Subplot(7, 4, [24, 25, 26, 27]);
-                    ColVec xpf = [0.3, 0.7], ypf = Linspace(0.3, 0.7, 5);
-                    var (xperf, yperf) = Meshgrid(xpf, ypf.T);
+                    double[] xpf = [0.3, 0.7], ypf = Linspace(0.3, 0.7, 5);
+                    var (xperf, yperf) = Meshgrid(xpf, ypf);
                     Rectangle([Producer.Index + 0.45, 0.2, 0.1, 1.6]); HoldOn();
                     Plot(Producer.Index + xperf, yperf, "k", 2);
                     Rectangle([Injector.Index + 0.45, 0.2, 0.1, 1.6]);
                     Plot(Injector.Index + xperf, yperf, "k", 2);
-                    ColVec xres = [0, 0, Nblocks, Nblocks], yres = [0, 1, 1, 0];
+                    double[] xres = [0, 0, Nblocks, Nblocks], yres = [0, 1, 1, 0];
                     Fill(xres, yres, [1, 0, 0], 0.5);
                     xpf = Linspace(0.5, Nblocks - 0.5, Nblocks);
                     ypf = Repmat(Sinit, Nblocks + 2);
-                    ColVec xplot = [0, 0, .. xpf, Nblocks, Nblocks];
-                    ColVec yplot = [0, .. ypf, 0];
+                    double[] xplot = [0, 0, .. xpf, Nblocks, Nblocks];
+                    double[] yplot = [0, .. ypf, 0];
                     var Water = Fill(xplot, yplot, [0, 0, 1], 0.5, 0);
                     Axis([0, Nblocks, 0, 2.5]);
                     Title("Water Saturation Front");
                     HoldOff();
 
-                    // Package the initial state vector and configure the nonlinear solver options
-                    double[] xs = Pack(Po_n, Sw_n, Pwells_n, Qwells_n), xn;
-                    var opts = SolverSet(MaxIter: 10, AbsTol: 1e-6, UseParallel: true);
+                    ColVec xs = Pack(Po_n, Sw_n, Pwells_n, Qwells_n), xn;
+                    var opts = SolverSet(MaxIter: 15, AbsTol: 1e-6, UseParallel: true);
 
                     Console.WriteLine($"""
                     ======================================================================
                                Starting simulation for Rate = {rate} STB/day
-
-                    Time: 
-                    {0:F2} days
-
-                    Producer BHP: 
-                    {Pinit:F2} psi
-
-                    Injector BHP: 
-                    {Pinit:F2} psi
-                    
+                    Time: {0:F2} days | Producer BHP: {Pinit:F2} psi | Injector BHP: {Pinit:F2} psi
                     Pressure: 
                     {Write(Po_n)}
-                    
                     Saturation:
                     {Write(Sw_n)}
-
-
-
                     """);
 
                     // =========================================================================
-                    // STAGE 6: CORE TIME-STEPPING INTERACTION LOOP (NEWTON RAPHSON + CONTROLS)
+                    // STAGE 6: CORE TIME-STEPPING INTERACTION LOOP
                     // =========================================================================
                     double[] displaytimes = Linspace(0, EndTime, 21);
                     double printtime = 0;
+
                     while (Time.Last() < EndTime)
                     {
-                        if (displaytimes.Any(t =>
-                        (Time.Last() - t)*(Time.Last() + dt - t) < 0))
+                        // Clamp final step so we don't overshoot EndTime unnecessarily
+                        if (Time.Last() + dt > EndTime)
+                            dt = EndTime - Time.Last();
+
+                        if (displaytimes.Any(t => (Time.Last() - t) * (Time.Last() + dt - t) <= 0 && t > Time.Last()))
                         {
                             opts.Display = true;
                             printtime = Array.Find(displaytimes,
-                                t => (Time.Last() - t)*(Time.Last() + dt - t) < 0);
+                                t => (Time.Last() - t) * (Time.Last() + dt - t) <= 0 && t > Time.Last());
                         }
                         else
                         {
                             opts.Display = false;
                         }
                         if (opts.Display)
-                            Console.WriteLine($"""
+                            Console.WriteLine($"\nTime: {printtime:F2} days");
 
-
-                    Time: 
-                    {printtime:F2} days
-                    """);
-
-                        // Call the Newton-Raphson nonlinear solver to
-                        // find the next state solution
                         xn = [.. Fsolve(Residual, xs, opts)];
 
-                        // Check convergence. If non-converged,
-                        // chop the time step (time-step cuts) and retry.
                         if (!opts.ans.IsConverged)
                         {
-                            dt = 0.25*dt;
-                            Console.WriteLine("""
-                                ================================================
-                                           Rejected (Non-Convergence)
-                                ================================================
-                                """);
+                            dt = 0.25 * dt;
+                            if (dt < 1e-5) throw new Exception("Time step became too small (non-convergence).");
+                            //Console.WriteLine($"Rejected (Non-Convergence) at time T = {Time.Last() + dt}-> Cutting dt");
                             continue;
                         }
 
-                        // Unpack solution values to evaluate operational constraint validations
                         var (Po_s, Sw_s, Pwells_s, Qwells_s) = Unpack(xn);
 
-                        // Validate Producer constraints:
-                        // switch to BHP control if pressure falls below minimum limits
-                        if (Pwells_s[0] < Producer.MinPressure)
+                        // Validate Producer constraints
+                        if (RateControl[0] && Pwells_s[0] < Producer.MinPressure)
                         {
-                            RateControl[0] = Pwells_s[0] > Producer.MinPressure;
-                            Console.WriteLine("""
-                                ================================================
-                                      Rejected (Minimum Pressure Violated) 
-                                ================================================
-                                """);
-                            continue;
-                        }
-                        // Validate Injector constraints:
-                        // switch to BHP control if pressure exceeds fracturing limits
-                        if (Pwells_s[1] > Injector.MaxPressure)
-                        {
-                            RateControl[1] = Pwells_s[1] < Injector.MaxPressure;
-                            Console.WriteLine("""
-                                ================================================
-                                      Rejected (Maximum Pressure Violated) 
-                                ================================================
-                                """);
+                            RateControl[0] = false;
+                            Console.WriteLine("Rejected (Minimum Producer BHP Violated -> Switching to BHP Control)");
                             continue;
                         }
 
-                        // Accept the validated time step and update internal tracking states
+                        // Validate Injector constraints
+                        if (RateControl[1] && Pwells_s[1] > Injector.MaxPressure)
+                        {
+                            RateControl[1] = false;
+                            Console.WriteLine("Rejected (Maximum Injector BHP Violated -> Switching to BHP Control)");
+                            continue;
+                        }
+
+                        // Accept state
                         (Po_n, Sw_n, Pwells_n, Qwells_n) = (Po_s, Sw_s, Pwells_s, Qwells_s);
                         Pw_n = [.. Po_n.Zip(Sw_n, (po, sw) => po - Pc_I(sw))];
-                        So_n = [.. Sw_n.Select(sw => 1 - sw)];
+                        So_n = [.. Sw_n.Select(sw => 1.0 - sw)];
 
-                        // Log verified parameters to performance history arrays
+                        // Recompute exact converged phase rates at producer for accurate WaterCut
+                        int pIdx = Producer.Index;
+                        double wiProd = alpha_well * K[pIdx] * Dz / Log(re / rw);
+                        double qW_conv = (Pwells_n[0] - Pw_n[pIdx]) * wiProd * Krw(Sw_n[pIdx]) / (μw(Pw_n[pIdx]) * Bw(Pw_n[pIdx]));
+                        double qO_conv = (Pwells_n[0] - Po_n[pIdx]) * wiProd * Kro(So_n[pIdx]) / (μo(Po_n[pIdx]) * Bo(Po_n[pIdx]));
+                        double wcut = Abs(qW_conv + qO_conv) > 1e-12 ? (qW_conv * 100.0 / (qW_conv + qO_conv)) : 0.0;
+
                         P.Add(Po_n); S.Add(Sw_n);
                         ProdPwf.Add(Pwells_n[0]); InjPwf.Add(Pwells_n[1]);
                         ProdRate.Add(Qwells_n[0]); InjRate.Add(Qwells_n[1]);
-                        WaterCut.Add(Producer.WaterRate*100/(Producer.WaterRate + Producer.OilRate));
-                        SweepEff.Add((Sw_n.Sum()/Nblocks - Sinit)*100/(1 - Sinit));
+                        WaterCut.Add(wcut);
+                        SweepEff.Add((Sw_n.Sum() / Nblocks - Sinit) * 100.0 / (1.0 - So_r - Sinit));
                         Time.Add(Time.Last() + dt);
 
-                        // Adaptive Time-Stepping Logic:
-                        // scale dt up if convergence is fast, scale down if slow
-                        if (opts.ans.Iter < 4) dt = 1.25*dt;
-                        if (opts.ans.Iter > 8) dt = 0.5*dt;
-                        if (dt < 1e-5) throw new Exception("time step is too small");
+                        if (opts.ans.Iter < 4) dt = 1.25 * dt;
+                        if (opts.ans.Iter > 8) dt = 0.5 * dt;
+                        if (dt < 1e-5) throw new Exception("Time step is too small");
 
-                        // Set current solution vector as the next time step initialization guess (xs)
                         xs = [.. xn];
-
 
                         if (opts.Display)
                         {
                             Console.WriteLine($"""
-                    Producer BHP: 
-                    {interps(Time, ProdPwf, printtime):F2} psi
-
-                    Injector BHP: 
-                    {interps(Time, InjPwf, printtime):F2} psi
-                    
-                    Pressure: 
-                    {Write(interpa(Time, P, printtime))}
-                    
-                    Saturation:
-                    {Write(interpa(Time, S, printtime))}
-
-
-
-                    """);
+                            Producer BHP: {interps(Time, ProdPwf, printtime):F2} psi
+                            Injector BHP: {interps(Time, InjPwf, printtime):F2} psi
+                            Pressure: 
+                            {Write(interpa(Time, P, printtime))}
+                            Saturation:
+                            {Write(interpa(Time, S, printtime))}
+                            """);
                         }
                     }
 
                     // =========================================================================
                     // STAGE 7: POST-PROCESSING VISUALIZATION & ANIMATION EXPORT
                     // =========================================================================
-
-                    // Dynamic closure map function mapping raw state histories
-                    // directly onto figure frames
                     byte[] Animfun(int i)
                     {
-                        // Sync time dimensions to interpolation index targets
-                        Pbhp.Xdata = Vcart(Pbhp.Xdata, i*delt);
-                        Pbhp.Ydata = Vcart(Pbhp.Ydata, interps(Time, ProdPwf, i*delt));
+                        double tFrame = Min(i * delt, EndTime);
+                        Pbhp.Xdata = Vcart(Pbhp.Xdata, tFrame);
+                        Pbhp.Ydata = Vcart(Pbhp.Ydata, interps(Time, ProdPwf, tFrame));
 
                         Prate.Xdata = Pbhp.Xdata;
-                        Prate.Ydata = Vcart(Prate.Ydata, interps(Time, ProdRate, i*delt));
+                        Prate.Ydata = Vcart(Prate.Ydata, interps(Time, ProdRate, tFrame));
 
                         Pbsw.Xdata = Pbhp.Xdata;
-                        Pbsw.Ydata = Vcart(Pbsw.Ydata, interps(Time, WaterCut, i*delt));
+                        Pbsw.Ydata = Vcart(Pbsw.Ydata, interps(Time, WaterCut, tFrame));
 
                         Ibhp.Xdata = Pbhp.Xdata;
-                        Ibhp.Ydata = Vcart(Ibhp.Ydata, interps(Time, InjPwf, i*delt));
+                        Ibhp.Ydata = Vcart(Ibhp.Ydata, interps(Time, InjPwf, tFrame));
 
                         Irate.Xdata = Pbhp.Xdata;
-                        Irate.Ydata = Vcart(Irate.Ydata, interps(Time, InjRate, i*delt));
+                        Irate.Ydata = Vcart(Irate.Ydata, interps(Time, InjRate, tFrame));
 
                         Iswp.Xdata = Pbhp.Xdata;
-                        Iswp.Ydata = Vcart(Iswp.Ydata, interps(Time, SweepEff, i*delt));
+                        Iswp.Ydata = Vcart(Iswp.Ydata, interps(Time, SweepEff, tFrame));
 
-                        // Generate spatial mapping visualization showing fluid front changes over time
-                        Sw_n = interpa(Time, S, i*delt);
+                        Sw_n = interpa(Time, S, tFrame);
                         yplot = [0, Sw_n.First(), .. Sw_n, Sw_n.Last(), 0];
                         Water.Ydata = yplot;
 
-                        // Capture rendered visual asset frame dimensions
                         return GetFrame(800, 1000);
                     }
 
-                    // Compile and output the processed timeline visualization to an animated GIF
                     Console.WriteLine(DateTime.Now);
                     AnimationMaker(Animfun, $"1D_WaterFlooding_{rate}.gif", 30, 300);
                     Console.WriteLine(DateTime.Now);
 
-                    // Clean up graphics devices to free memory hooks for the next loop run
                     CloseFig();
                 }
             }

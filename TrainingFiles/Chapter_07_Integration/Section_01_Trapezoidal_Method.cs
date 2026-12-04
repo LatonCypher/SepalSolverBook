@@ -1,6 +1,5 @@
 ﻿using ScottPlot;
 using ScottPlot.PlotStyles;
-using static SepalSolver.Statistics;
 
 namespace ConsoleApp1.TrainingFiles.Chapter_07_Integration
 {

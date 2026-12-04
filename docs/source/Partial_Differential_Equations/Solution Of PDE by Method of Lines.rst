@@ -602,6 +602,7 @@ Boundary conditions (Centerline symmetry and casing convective cooling):
 **Solving Coupled PDE-ODEs with `Pdepe`**
 Setting the cylindrical geometry flag :math:`m = 1` evaluates the divergence operator in radial coordinates :math:`r^{-1}\frac{\partial}{\partial r}(r \cdot f)`. 
 We define a 4-component state vector :math:`\mathbf{u} = [T, c_1, c_2, c_3]^T`:
+
 | **Component 0 (:math:`T`):** Parabolic PDE with conductive flux :math:`f_0 = k_{th} \frac{\partial T}{\partial r}`, thermal capacitance :math:`c_0 = \rho c_p`, and combined source :math:`s_0 = \dot{q}_{joule} + \sum Q_i \dot{\omega}_i`.
 | **Components 1, 2, 3 (:math:`c_1, c_2, c_3`):** Zero spatial flux (:math:`f_i = 0`), which reduces the radial divergence term to zero identically. With unit capacity :math:`c_i = 1`, these components evolve purely as local chemical kinetics ODEs coupled directly to the local temperature :math:`T(r, t)`.
 
