@@ -339,7 +339,7 @@ Sources :math:`\mathbf{s}`:
 
        // Reaction rate term
        double rate = k0 * C * Exp(-Ea / (Rg * T));
-       double[] cVec = [rho * Cp, 1.0],  fVec = [k * dTdr, D * dCdr], sVec = [-dH * rate, -rate];
+       ColVec cVec = [rho * Cp, 1.0],  fVec = [k * dTdr, D * dCdr], sVec = [-dH * rate, -rate];
 
        return (cVec, fVec, sVec);
    }
@@ -347,7 +347,7 @@ Sources :math:`\mathbf{s}`:
    // 2. Initial Conditions (T0 = 300K, C0 = 1.0 mol/L)
    ColVec IcFun(double r)
    {
-       double[] ic =  [300.0, 1.0];
+       ColVec ic =  [300.0, 1.0];
        return ic;
    }
 
@@ -359,10 +359,10 @@ Sources :math:`\mathbf{s}`:
        double Tw = 350.0; // Cooling/heating wall temperature
 
        // Left Boundary (r = 0, Symmetry) -> 0 + 1*f = 0
-       double[] pl = [0.0, 0.0], ql = [1.0, 1.0];
+       ColVec pl = [0.0, 0.0], ql = [1.0, 1.0];
 
        // Right Boundary (r = R) -> Dirichlet for T, Neumann (Zero flux) for C
-       double[] pr = [uRight[0] - Tw, 0.0], qr = [0.0, 1.0];
+       ColVec pr = [uRight[0] - Tw, 0.0], qr = [0.0, 1.0];
 
        return (pl, ql, pr, qr);
    }
@@ -488,17 +488,17 @@ To embed the lumped ODE into `Pdepe`, we formulate a two-component state vector 
        double rate = k0 * C * Exp(-Ea / (Rg * Tw));
 
        // Capacities: c_C = 1, c_Tw = 1
-       double[] cVec = [1.0, 1.0];
+       ColVec cVec = [1.0, 1.0];
 
        // Fluxes: f_C has physical diffusion; f_Tw = 0 eliminates spatial gradients
-       double[] fVec = [D_ax * dCdz, 0.0];
+       ColVec fVec = [D_ax * dCdz, 0.0];
 
        // Sources: s_C includes advection + reaction; s_Tw accounts for net heat exchange
        double q_gen = (-dH) * Ac * L * rate;
        double q_loss = U_cool * A_ext * (Tw - T_cool);
        double s_Tw = (q_gen - q_loss) / Mw_cpw;
 
-       double[] sVec = [-u_vel * dCdz - rate, s_Tw];
+       ColVec sVec = [-u_vel * dCdz - rate, s_Tw];
 
        return (cVec, fVec, sVec);
    }
@@ -510,10 +510,10 @@ To embed the lumped ODE into `Pdepe`, we formulate a two-component state vector 
    (ColVec pl, ColVec ql, ColVec pr, ColVec qr) BcFun(double zl, ColVec ul, double zr, ColVec ur, double t)
    {
        // Left boundary (z = 0): Dirichlet for C, zero flux for Tw
-       double[] pl = [ul[0] - C_in, 0.0], ql = [0.0, 1.0];
+       ColVec pl = [ul[0] - C_in, 0.0], ql = [0.0, 1.0];
 
        // Right boundary (z = L): Zero diffusive flux for both C and Tw
-       double[] pr = [0.0, 0.0], qr = [1.0, 1.0];
+       ColVec pr = [0.0, 0.0], qr = [1.0, 1.0];
 
        return (pl, ql, pr, qr);
    }
@@ -639,13 +639,13 @@ We define a 4-component state vector :math:`\mathbf{u} = [T, c_1, c_2, c_3]^T`:
        double q_chem = Q1 * r1 + Q2 * r2 + Q3 * r3;
 
        // Capacities: c_T = rho*cp, c_ci = 1
-       double[] cVec = [rho * cp, 1.0, 1.0, 1.0];
+       ColVec cVec = [rho * cp, 1.0, 1.0, 1.0];
 
        // Fluxes: f_T has physical diffusion; f_ci = 0 eliminates spatial transport
-       double[] fVec = [kth * dTdr, 0.0, 0.0, 0.0];
+       ColVec fVec = [kth * dTdr, 0.0, 0.0, 0.0];
 
        // Sources: thermal energy source and reactant consumption sinks
-       double[] sVec = [q_joule + q_chem, -r1, -r2, -r3];
+       ColVec sVec = [q_joule + q_chem, -r1, -r2, -r3];
 
        return (cVec, fVec, sVec);
    }
@@ -657,13 +657,13 @@ We define a 4-component state vector :math:`\mathbf{u} = [T, c_1, c_2, c_3]^T`:
    (ColVec pl, ColVec ql, ColVec pr, ColVec qr) BcFun(double rl, ColVec ul, double rr, ColVec ur, double t)
    {
        // Centerline (r = 0): Radial symmetry (zero flux for all components)
-       double[] pl = [0.0, 0.0, 0.0, 0.0];
-       double[] ql = [1.0, 1.0, 1.0, 1.0];
+       ColVec pl = [0.0, 0.0, 0.0, 0.0];
+       ColVec ql = [1.0, 1.0, 1.0, 1.0];
 
        // Surface (r = R): Convective cooling for T, zero flux for immobile reactants
        // -kth * dTdr = h_conv * (T - T_amb) ==> h_conv * (T - T_amb) + 1.0 * f_0 = 0
-       double[] pr = [h_conv * (ur[0] - T_amb), 0.0, 0.0, 0.0];
-       double[] qr = [1.0, 1.0, 1.0, 1.0];
+       ColVec pr = [h_conv * (ur[0] - T_amb), 0.0, 0.0, 0.0];
+       ColVec qr = [1.0, 1.0, 1.0, 1.0];
 
        return (pl, ql, pr, qr);
    }
@@ -707,11 +707,11 @@ We define a 4-component state vector :math:`\mathbf{u} = [T, c_1, c_2, c_3]^T`:
 
 Example 5: Higher Order in time: Wave Equation 1D
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-This is haneld using the system of PDE just like we use system of ode to handle higher oder odes. 
-We first convert the higher oder derivative in time to system of first order time pdes. 
+This is handled using the system of PDE just like we use system of ode to handle higher order odes. 
+We first convert the higher order derivative in time to system of first order time pdes. 
 
 Lets look as example of a string fixed at the right end and exited at the left end according to 
-:math:`0.5 Sin(10*t)`.
+:math:`0.5 \sin(10*t)`.
 
 
 .. math::
@@ -781,14 +781,14 @@ boundary condition
    (ColVec c, ColVec f, ColVec s) PdeFun(double r, double t, ColVec u, ColVec dudx)
    {
        double V = u[1], dUdx = dudx[0];
-       double[] cVec = [1, 1], fVec = [0, dUdx], sVec = [V, 0];
+       ColVec cVec = [1, 1], fVec = [0, dUdx], sVec = [V, 0];
        return (cVec, fVec, sVec);
    }
 
    // 2. Initial Conditions (T0 = 300K, C0 = 1.0 mol/L)
    ColVec IcFun(double r)
    {
-       double[] ic = [0, 0];
+       ColVec ic = [0, 0];
        return ic;
    }
 
@@ -798,11 +798,11 @@ boundary condition
    (ColVec pl, ColVec ql, ColVec pr, ColVec qr) BcFun(double rLeft, ColVec uLeft, double rRight, ColVec uRight, double t)
    {
        // Left Boundary (x = 0) -> u-0.5*sin(20t) = 0
-       double[] pl = [uLeft[0] - 0.5 * Sin(20 * t), uLeft[1] - 10 * Cos(20 * t)],
+       ColVec pl = [uLeft[0] - 0.5 * Sin(20 * t), uLeft[1] - 10 * Cos(20 * t)],
                 ql = [0.0, 0.0];
 
        // Right Boundary (x = L) -> Fixed: Dirichlet for U and V, 
-       double[] pr = [uRight[0], uRight[1]],  qr = [0.0, 0.0];
+       ColVec pr = [uRight[0], uRight[1]],  qr = [0.0, 0.0];
 
        return (pl, ql, pr, qr);
    }
@@ -901,7 +901,7 @@ Step 3: Assemble the system of coupled ODEs
 
    \frac{\partial v(i, j)}{\partial t} = c^2\left(\frac{u(i+1, j) - 2u(i, j) + u(i-1, j)}{(\Delta x)^2} + \frac{u(i, j+1) - 2u(i, j) + u(i, j-1)}{(\Delta y)^2} \right)
 
-We were given boundary conditions for u but we introduce v, so we have to create the boubdary condition for that by differentiating the given boundary condition. 
+We were given boundary conditions for u but we introduce v, so we have to create the boundary condition for that by differentiating the given boundary condition. 
 
 
 .. math::
