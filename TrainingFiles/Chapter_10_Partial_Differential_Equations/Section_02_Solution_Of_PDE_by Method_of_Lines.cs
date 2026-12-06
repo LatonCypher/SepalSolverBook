@@ -609,7 +609,7 @@
             /// We first convert the higher order derivative in time to system of first order time pdes. 
             /// 
             /// Lets look as example of a string fixed at the right end and exited at the left end according to 
-            /// :math:`0.5 \sin(10*t)`.
+            /// :math:`0.5 \sin(10t)`.
             /// 
             /// <math>
             /// \frac{\partial^2 u}{\partial t^2} = c^2\frac{\partial^2 u}{\partial x^2} 
