@@ -124,7 +124,7 @@ Ouput
      -0.4164
    
    2.5270816596766633E-08
-   Elapsed time: 1.2924265 seconds
+   Elapsed time: 1.1949623 seconds
 
 While finite difference approximations are convenient, they are computationally 
 expensive, introduce numerical errors, and fail to exploit structural
@@ -202,7 +202,7 @@ Ouput
      -0.4164
    
    3.420135685938544E-15
-   Elapsed time: 0.046912 seconds
+   Elapsed time: 0.0588519 seconds
 
 Examples 3: Solving Large Sparse Systems Using Analytical Jacobians
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -283,7 +283,7 @@ Ouput
      -0.4164
    
    7.448429925158487E-15
-   Elapsed time: 0.0372622 seconds
+   Elapsed time: 0.0526054 seconds
 
 
 Examples 4: Solving Large Sparse Systems Using Analytical Jacobians
@@ -370,4 +370,4 @@ Ouput
     1 
    
    0
-   Elapsed time: 0.0138144 seconds
+   Elapsed time: 0.0177454 seconds
