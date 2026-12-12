@@ -8,8 +8,9 @@
     ".NETCoreApp,Version=v10.0": {
       "ConsoleApp1/1.0.0": {
         "dependencies": {
-          "SepalSolver": "1.3.1",
-          "SepalSolver.PlotLib": "1.3.1"
+          "Microsoft.CodeAnalysis.CSharp.Scripting": "5.12.0",
+          "SepalSolver": "1.3.6.5",
+          "SepalSolver.PlotLib": "1.3.6.5"
         },
         "runtime": {
           "ConsoleApp1.dll": {}
@@ -60,7 +61,7 @@
       "CSharpMath.SkiaSharp/0.5.1": {
         "dependencies": {
           "CSharpMath.Rendering": "0.5.1",
-          "SkiaSharp": "3.119.0"
+          "SkiaSharp": "3.119.2"
         },
         "runtime": {
           "lib/netstandard2.0/CSharpMath.SkiaSharp.dll": {
@@ -203,15 +204,21 @@
           }
         }
       },
-      "Highs.Native/1.15.1": {
+      "Highs.Native/1.16.1": {
         "runtime": {
           "lib/netstandard2.0/Highs.Native.dll": {
-            "assemblyVersion": "1.15.1.0",
-            "fileVersion": "1.15.1.0",
+            "assemblyVersion": "1.16.1.0",
+            "fileVersion": "1.16.1.0",
             "localPath": "Highs.Native.dll"
           }
         },
         "runtimeTargets": {
+          "runtimes/linux-arm/native/highs.so": {
+            "rid": "linux-arm",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-arm/native/highs.so"
+          },
           "runtimes/linux-arm64/native/highs.so": {
             "rid": "linux-arm64",
             "assetType": "native",
@@ -236,16 +243,22 @@
             "fileVersion": "0.0.0.0",
             "localPath": "runtimes/osx-x64/native/highs.dylib"
           },
+          "runtimes/win-arm64/native/highs.dll": {
+            "rid": "win-arm64",
+            "assetType": "native",
+            "fileVersion": "1.16.1.0",
+            "localPath": "runtimes/win-arm64/native/highs.dll"
+          },
           "runtimes/win-x64/native/highs.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "1.15.1.0",
+            "fileVersion": "1.16.1.0",
             "localPath": "runtimes/win-x64/native/highs.dll"
           },
           "runtimes/win-x86/native/highs.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "1.15.1.0",
+            "fileVersion": "1.16.1.0",
             "localPath": "runtimes/win-x86/native/highs.dll"
           }
         }
@@ -542,29 +555,11 @@
           }
         }
       },
-      "Microsoft.Bcl.HashCode/6.0.0": {
-        "runtime": {
-          "lib/net6.0/Microsoft.Bcl.HashCode.dll": {
-            "assemblyVersion": "6.0.0.0",
-            "fileVersion": "6.0.24.56208",
-            "localPath": "Microsoft.Bcl.HashCode.dll"
-          }
-        }
-      },
-      "Microsoft.Bcl.Memory/9.0.4": {
-        "runtime": {
-          "lib/net9.0/Microsoft.Bcl.Memory.dll": {
-            "assemblyVersion": "9.0.0.4",
-            "fileVersion": "9.0.425.16305",
-            "localPath": "Microsoft.Bcl.Memory.dll"
-          }
-        }
-      },
-      "Microsoft.CodeAnalysis.Common/5.9.0": {
+      "Microsoft.CodeAnalysis.Common/5.12.0": {
         "runtime": {
           "lib/net10.0/Microsoft.CodeAnalysis.dll": {
-            "assemblyVersion": "5.9.0.0",
-            "fileVersion": "5.900.26.35703",
+            "assemblyVersion": "5.12.0.0",
+            "fileVersion": "5.1200.26.50202",
             "localPath": "Microsoft.CodeAnalysis.dll"
           }
         },
@@ -623,14 +618,14 @@
           }
         }
       },
-      "Microsoft.CodeAnalysis.CSharp/5.9.0": {
+      "Microsoft.CodeAnalysis.CSharp/5.12.0": {
         "dependencies": {
-          "Microsoft.CodeAnalysis.Common": "5.9.0"
+          "Microsoft.CodeAnalysis.Common": "5.12.0"
         },
         "runtime": {
           "lib/net10.0/Microsoft.CodeAnalysis.CSharp.dll": {
-            "assemblyVersion": "5.9.0.0",
-            "fileVersion": "5.900.26.35703",
+            "assemblyVersion": "5.12.0.0",
+            "fileVersion": "5.1200.26.50202",
             "localPath": "Microsoft.CodeAnalysis.CSharp.dll"
           }
         },
@@ -689,16 +684,16 @@
           }
         }
       },
-      "Microsoft.CodeAnalysis.CSharp.Scripting/5.9.0": {
+      "Microsoft.CodeAnalysis.CSharp.Scripting/5.12.0": {
         "dependencies": {
-          "Microsoft.CodeAnalysis.CSharp": "5.9.0",
-          "Microsoft.CodeAnalysis.Common": "5.9.0",
-          "Microsoft.CodeAnalysis.Scripting.Common": "5.9.0"
+          "Microsoft.CodeAnalysis.CSharp": "5.12.0",
+          "Microsoft.CodeAnalysis.Common": "5.12.0",
+          "Microsoft.CodeAnalysis.Scripting.Common": "5.12.0"
         },
         "runtime": {
           "lib/net10.0/Microsoft.CodeAnalysis.CSharp.Scripting.dll": {
-            "assemblyVersion": "5.9.0.0",
-            "fileVersion": "5.900.26.35703",
+            "assemblyVersion": "5.12.0.0",
+            "fileVersion": "5.1200.26.50202",
             "localPath": "Microsoft.CodeAnalysis.CSharp.Scripting.dll"
           }
         },
@@ -757,14 +752,14 @@
           }
         }
       },
-      "Microsoft.CodeAnalysis.Scripting.Common/5.9.0": {
+      "Microsoft.CodeAnalysis.Scripting.Common/5.12.0": {
         "dependencies": {
-          "Microsoft.CodeAnalysis.Common": "5.9.0"
+          "Microsoft.CodeAnalysis.Common": "5.12.0"
         },
         "runtime": {
           "lib/net10.0/Microsoft.CodeAnalysis.Scripting.dll": {
-            "assemblyVersion": "5.9.0.0",
-            "fileVersion": "5.900.26.35703",
+            "assemblyVersion": "5.12.0.0",
+            "fileVersion": "5.1200.26.50202",
             "localPath": "Microsoft.CodeAnalysis.Scripting.dll"
           }
         },
@@ -823,25 +818,25 @@
           }
         }
       },
-      "Microsoft.Data.Analysis/0.23.0": {
+      "Microsoft.Data.Analysis/0.24.0": {
         "dependencies": {
           "Apache.Arrow": "14.0.2",
-          "Microsoft.ML.DataView": "5.0.0",
+          "Microsoft.ML.DataView": "6.0.0",
           "System.Numerics.Tensors": "9.0.4"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Data.Analysis.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "0.2300.25.55704",
+            "fileVersion": "0.2400.26.55901",
             "localPath": "Microsoft.Data.Analysis.dll"
           }
         }
       },
-      "Microsoft.ML/5.0.0": {
+      "Microsoft.ML/6.0.0": {
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "9.0.4",
-          "Microsoft.ML.CpuMath": "5.0.0",
-          "Microsoft.ML.DataView": "5.0.0",
+          "Microsoft.ML.CpuMath": "6.0.0",
+          "Microsoft.ML.DataView": "6.0.0",
           "Newtonsoft.Json": "13.0.3",
           "System.CodeDom": "9.0.4",
           "System.Numerics.Tensors": "9.0.4"
@@ -849,32 +844,32 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.ML.Core.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.Core.dll"
           },
           "lib/netstandard2.0/Microsoft.ML.Data.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.Data.dll"
           },
           "lib/netstandard2.0/Microsoft.ML.KMeansClustering.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.KMeansClustering.dll"
           },
           "lib/netstandard2.0/Microsoft.ML.PCA.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.PCA.dll"
           },
           "lib/netstandard2.0/Microsoft.ML.StandardTrainers.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.StandardTrainers.dll"
           },
           "lib/netstandard2.0/Microsoft.ML.Transforms.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.Transforms.dll"
           }
         },
@@ -942,55 +937,55 @@
           "runtimes/win-arm64/native/LdaNative.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "0.2300.25.55704",
+            "fileVersion": "0.2400.26.55901",
             "localPath": "runtimes/win-arm64/native/LdaNative.dll"
           },
           "runtimes/win-x64/native/LdaNative.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "0.2300.25.55704",
+            "fileVersion": "0.2400.26.55901",
             "localPath": "runtimes/win-x64/native/LdaNative.dll"
           },
           "runtimes/win-x86/native/LdaNative.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "0.2300.25.55704",
+            "fileVersion": "0.2400.26.55901",
             "localPath": "runtimes/win-x86/native/LdaNative.dll"
           }
         }
       },
-      "Microsoft.ML.CpuMath/5.0.0": {
+      "Microsoft.ML.CpuMath/6.0.0": {
         "dependencies": {
           "System.Numerics.Tensors": "9.0.4"
         },
         "runtime": {
           "lib/net8.0/Microsoft.ML.CpuMath.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.CpuMath.dll"
           }
         }
       },
-      "Microsoft.ML.DataView/5.0.0": {
+      "Microsoft.ML.DataView/6.0.0": {
         "runtime": {
           "lib/netstandard2.0/Microsoft.ML.DataView.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.DataView.dll"
           }
         }
       },
-      "Microsoft.ML.FastTree/5.0.0": {
+      "Microsoft.ML.FastTree/6.0.0": {
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "9.0.4",
-          "Microsoft.ML": "5.0.0",
+          "Microsoft.ML": "6.0.0",
           "Newtonsoft.Json": "13.0.3",
           "System.CodeDom": "9.0.4"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.ML.FastTree.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.FastTree.dll"
           }
         },
@@ -1022,41 +1017,41 @@
           "runtimes/win-x64/native/FastTreeNative.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "0.2300.25.55704",
+            "fileVersion": "0.2400.26.55901",
             "localPath": "runtimes/win-x64/native/FastTreeNative.dll"
           },
           "runtimes/win-x86/native/FastTreeNative.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "0.2300.25.55704",
+            "fileVersion": "0.2400.26.55901",
             "localPath": "runtimes/win-x86/native/FastTreeNative.dll"
           }
         }
       },
-      "Microsoft.ML.ImageAnalytics/5.0.0": {
+      "Microsoft.ML.ImageAnalytics/6.0.0": {
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "9.0.4",
-          "Microsoft.ML": "5.0.0",
+          "Microsoft.ML": "6.0.0",
           "Newtonsoft.Json": "13.0.3",
-          "SkiaSharp": "3.119.0",
-          "SkiaSharp.NativeAssets.Linux.NoDependencies": "3.119.0",
+          "SkiaSharp": "3.119.2",
+          "SkiaSharp.NativeAssets.Linux.NoDependencies": "3.119.2",
           "System.CodeDom": "9.0.4",
           "System.Numerics.Tensors": "9.0.4"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.ML.ImageAnalytics.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.ImageAnalytics.dll"
           }
         }
       },
-      "Microsoft.ML.LightGbm/5.0.0": {
+      "Microsoft.ML.LightGbm/6.0.0": {
         "dependencies": {
           "LightGBM": "4.6.0",
           "Microsoft.Bcl.AsyncInterfaces": "9.0.4",
-          "Microsoft.ML": "5.0.0",
-          "Microsoft.ML.FastTree": "5.0.0",
+          "Microsoft.ML": "6.0.0",
+          "Microsoft.ML.FastTree": "6.0.0",
           "Newtonsoft.Json": "13.0.3",
           "System.CodeDom": "9.0.4",
           "System.Numerics.Tensors": "9.0.4"
@@ -1064,16 +1059,16 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.ML.LightGbm.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.LightGbm.dll"
           }
         }
       },
-      "Microsoft.ML.TensorFlow/5.0.0": {
+      "Microsoft.ML.TensorFlow/6.0.0": {
         "dependencies": {
           "Google.Protobuf": "3.30.2",
           "Microsoft.Bcl.AsyncInterfaces": "9.0.4",
-          "Microsoft.ML": "5.0.0",
+          "Microsoft.ML": "6.0.0",
           "Newtonsoft.Json": "13.0.3",
           "System.CodeDom": "9.0.4",
           "System.Numerics.Tensors": "9.0.4",
@@ -1082,53 +1077,47 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.ML.TensorFlow.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "5.0.25.55704",
+            "fileVersion": "6.0.26.55901",
             "localPath": "Microsoft.ML.TensorFlow.dll"
           }
         }
       },
-      "Microsoft.ML.Tokenizers/2.0.0": {
-        "dependencies": {
-          "Google.Protobuf": "3.30.2"
-        },
+      "Microsoft.ML.Tokenizers/3.0.0": {
         "runtime": {
           "lib/net8.0/Microsoft.ML.Tokenizers.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "2.0.25.55704",
+            "fileVersion": "3.0.26.55901",
             "localPath": "Microsoft.ML.Tokenizers.dll"
           }
         }
       },
-      "Microsoft.ML.TorchSharp/0.23.0": {
+      "Microsoft.ML.TorchSharp/0.24.0": {
         "dependencies": {
           "Google.Protobuf": "3.30.2",
-          "Microsoft.Bcl.AsyncInterfaces": "9.0.4",
-          "Microsoft.Bcl.HashCode": "6.0.0",
-          "Microsoft.Bcl.Memory": "9.0.4",
-          "Microsoft.ML": "5.0.0",
-          "Microsoft.ML.ImageAnalytics": "5.0.0",
-          "Microsoft.ML.Tokenizers": "2.0.0",
+          "Microsoft.ML": "6.0.0",
+          "Microsoft.ML.ImageAnalytics": "6.0.0",
+          "Microsoft.ML.Tokenizers": "3.0.0",
           "Newtonsoft.Json": "13.0.3",
           "SharpZipLib": "1.4.2",
-          "SkiaSharp": "3.119.0",
-          "SkiaSharp.NativeAssets.Linux.NoDependencies": "3.119.0",
+          "SkiaSharp": "3.119.2",
+          "SkiaSharp.NativeAssets.Linux.NoDependencies": "3.119.2",
           "System.CodeDom": "9.0.4",
           "System.Numerics.Tensors": "9.0.4",
           "TorchSharp": "0.107.0"
         },
         "runtime": {
-          "lib/netstandard2.0/Microsoft.ML.TorchSharp.dll": {
+          "lib/net8.0/Microsoft.ML.TorchSharp.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "0.2300.25.55704",
+            "fileVersion": "0.2400.26.55901",
             "localPath": "Microsoft.ML.TorchSharp.dll"
           }
         }
       },
-      "Microsoft.Win32.SystemEvents/10.0.12": {
+      "Microsoft.Win32.SystemEvents/11.0.0": {
         "runtime": {
           "lib/net10.0/Microsoft.Win32.SystemEvents.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1226.42308",
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018",
             "localPath": "Microsoft.Win32.SystemEvents.dll"
           }
         },
@@ -1136,8 +1125,8 @@
           "runtimes/win/lib/net10.0/Microsoft.Win32.SystemEvents.dll": {
             "rid": "win",
             "assetType": "runtime",
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1226.42308",
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018",
             "localPath": "runtimes/win/lib/net10.0/Microsoft.Win32.SystemEvents.dll"
           }
         }
@@ -1369,9 +1358,9 @@
       "ScottPlot/5.1.59": {
         "dependencies": {
           "HarfBuzzSharp.NativeAssets.Linux": "8.3.1.1",
-          "SkiaSharp": "3.119.0",
+          "SkiaSharp": "3.119.2",
           "SkiaSharp.HarfBuzz": "3.119.0",
-          "SkiaSharp.NativeAssets.Linux.NoDependencies": "3.119.0"
+          "SkiaSharp.NativeAssets.Linux.NoDependencies": "3.119.2"
         },
         "runtime": {
           "lib/net10.0/ScottPlot.dll": {
@@ -1381,32 +1370,33 @@
           }
         }
       },
-      "SepalSolver/1.3.1": {
+      "SepalSolver/1.3.6.5": {
         "dependencies": {
-          "Highs.Native": "1.15.1",
+          "Highs.Native": "1.16.1",
           "MKL.NET": "1.7.0",
           "MKL.NET.win-x64": "2022.0.0.115",
-          "Microsoft.CodeAnalysis.CSharp.Scripting": "5.9.0",
-          "Microsoft.Data.Analysis": "0.23.0",
-          "Microsoft.ML": "5.0.0",
-          "Microsoft.ML.CpuMath": "5.0.0",
-          "Microsoft.ML.FastTree": "5.0.0",
-          "Microsoft.ML.ImageAnalytics": "5.0.0",
-          "Microsoft.ML.LightGbm": "5.0.0",
-          "Microsoft.ML.TensorFlow": "5.0.0",
-          "Microsoft.ML.TorchSharp": "0.23.0",
-          "System.Drawing.Common": "10.0.12",
+          "Microsoft.CodeAnalysis.CSharp": "5.12.0",
+          "Microsoft.CodeAnalysis.Common": "5.12.0",
+          "Microsoft.Data.Analysis": "0.24.0",
+          "Microsoft.ML": "6.0.0",
+          "Microsoft.ML.CpuMath": "6.0.0",
+          "Microsoft.ML.FastTree": "6.0.0",
+          "Microsoft.ML.ImageAnalytics": "6.0.0",
+          "Microsoft.ML.LightGbm": "6.0.0",
+          "Microsoft.ML.TensorFlow": "6.0.0",
+          "Microsoft.ML.TorchSharp": "0.24.0",
+          "System.Drawing.Common": "11.0.0",
           "TorchSharp-cpu": "0.107.0"
         },
         "runtime": {
           "lib/net10.0/SepalSolver.dll": {
-            "assemblyVersion": "1.3.3.0",
-            "fileVersion": "1.3.3.0",
+            "assemblyVersion": "1.3.6.5",
+            "fileVersion": "1.3.6.5",
             "localPath": "SepalSolver.dll"
           }
         }
       },
-      "SepalSolver.PlotLib/1.3.1": {
+      "SepalSolver.PlotLib/1.3.6.5": {
         "dependencies": {
           "CSharpMath": "0.5.1",
           "CSharpMath.SkiaSharp": "0.5.1",
@@ -1414,12 +1404,12 @@
           "Magick.NET-Q16-AnyCPU": "14.17.1",
           "Magick.NET.Core": "14.17.1",
           "ScottPlot": "5.1.59",
-          "SepalSolver": "1.3.1"
+          "SepalSolver": "1.3.6.5"
         },
         "runtime": {
           "lib/net10.0/SepalSolver.PlotLib.dll": {
-            "assemblyVersion": "1.3.3.0",
-            "fileVersion": "1.3.3.0",
+            "assemblyVersion": "1.3.6.5",
+            "fileVersion": "1.3.6.5",
             "localPath": "SepalSolver.PlotLib.dll"
           }
         }
@@ -1454,15 +1444,15 @@
           }
         }
       },
-      "SkiaSharp/3.119.0": {
+      "SkiaSharp/3.119.2": {
         "dependencies": {
-          "SkiaSharp.NativeAssets.Win32": "3.119.0",
-          "SkiaSharp.NativeAssets.macOS": "3.119.0"
+          "SkiaSharp.NativeAssets.Win32": "3.119.2",
+          "SkiaSharp.NativeAssets.macOS": "3.119.2"
         },
         "runtime": {
           "lib/net8.0/SkiaSharp.dll": {
             "assemblyVersion": "3.119.0.0",
-            "fileVersion": "3.119.0.0",
+            "fileVersion": "3.119.2.0",
             "localPath": "SkiaSharp.dll"
           }
         }
@@ -1470,7 +1460,7 @@
       "SkiaSharp.HarfBuzz/3.119.0": {
         "dependencies": {
           "HarfBuzzSharp": "8.3.1.1",
-          "SkiaSharp": "3.119.0"
+          "SkiaSharp": "3.119.2"
         },
         "runtime": {
           "lib/net8.0/SkiaSharp.HarfBuzz.dll": {
@@ -1480,7 +1470,7 @@
           }
         }
       },
-      "SkiaSharp.NativeAssets.Linux.NoDependencies/3.119.0": {
+      "SkiaSharp.NativeAssets.Linux.NoDependencies/3.119.2": {
         "runtimeTargets": {
           "runtimes/linux-arm/native/libSkiaSharp.so": {
             "rid": "linux-arm",
@@ -1550,7 +1540,7 @@
           }
         }
       },
-      "SkiaSharp.NativeAssets.macOS/3.119.0": {
+      "SkiaSharp.NativeAssets.macOS/3.119.2": {
         "runtimeTargets": {
           "runtimes/osx/native/libSkiaSharp.dylib": {
             "rid": "osx",
@@ -1560,7 +1550,7 @@
           }
         }
       },
-      "SkiaSharp.NativeAssets.Win32/3.119.0": {
+      "SkiaSharp.NativeAssets.Win32/3.119.2": {
         "runtimeTargets": {
           "runtimes/win-arm64/native/libSkiaSharp.dll": {
             "rid": "win-arm64",
@@ -1568,17 +1558,35 @@
             "fileVersion": "0.0.0.0",
             "localPath": "runtimes/win-arm64/native/libSkiaSharp.dll"
           },
+          "runtimes/win-arm64/native/libSkiaSharp.pdb": {
+            "rid": "win-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-arm64/native/libSkiaSharp.pdb"
+          },
           "runtimes/win-x64/native/libSkiaSharp.dll": {
             "rid": "win-x64",
             "assetType": "native",
             "fileVersion": "0.0.0.0",
             "localPath": "runtimes/win-x64/native/libSkiaSharp.dll"
           },
+          "runtimes/win-x64/native/libSkiaSharp.pdb": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x64/native/libSkiaSharp.pdb"
+          },
           "runtimes/win-x86/native/libSkiaSharp.dll": {
             "rid": "win-x86",
             "assetType": "native",
             "fileVersion": "0.0.0.0",
             "localPath": "runtimes/win-x86/native/libSkiaSharp.dll"
+          },
+          "runtimes/win-x86/native/libSkiaSharp.pdb": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x86/native/libSkiaSharp.pdb"
           }
         }
       },
@@ -1591,24 +1599,24 @@
           }
         }
       },
-      "System.Drawing.Common/10.0.12": {
+      "System.Drawing.Common/11.0.0": {
         "dependencies": {
-          "Microsoft.Win32.SystemEvents": "10.0.12"
+          "Microsoft.Win32.SystemEvents": "11.0.0"
         },
         "runtime": {
           "lib/net10.0/System.Drawing.Common.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1226.42308",
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018",
             "localPath": "System.Drawing.Common.dll"
           },
           "lib/net10.0/System.Private.Windows.Core.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1226.42308",
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018",
             "localPath": "System.Private.Windows.Core.dll"
           },
           "lib/net10.0/System.Private.Windows.GdiPlus.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1226.42308",
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018",
             "localPath": "System.Private.Windows.GdiPlus.dll"
           }
         }
@@ -1641,7 +1649,7 @@
         "dependencies": {
           "Google.Protobuf": "3.30.2",
           "SharpZipLib": "1.4.2",
-          "SkiaSharp": "3.119.0"
+          "SkiaSharp": "3.119.2"
         },
         "runtime": {
           "lib/net8.0/TorchSharp.dll": {
@@ -1768,12 +1776,12 @@
       "path": "harfbuzzsharp.nativeassets.win32/8.3.1.1",
       "hashPath": "harfbuzzsharp.nativeassets.win32.8.3.1.1.nupkg.sha512"
     },
-    "Highs.Native/1.15.1": {
+    "Highs.Native/1.16.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-bQgr69gbgGJbLn+Lc6Yhx7gt2Gkc97kHkJ+A5XuidcWkH+lxmb7YS7ivxHiGomA0CZybF8SzwCUpaMMLRYvNBA==",
-      "path": "highs.native/1.15.1",
-      "hashPath": "highs.native.1.15.1.nupkg.sha512"
+      "sha512": "sha512-hWK+SqfxROtw8CL1VPRZDQuc59IdK1sceObqJrm7BHUx/Bak5/GjfYJlRbhpakqThtIh3A6zzjpfDeZsqz0M8g==",
+      "path": "highs.native/1.16.1",
+      "hashPath": "highs.native.1.16.1.nupkg.sha512"
     },
     "libtorch-cpu/2.10.0": {
       "type": "package",
@@ -1838,124 +1846,110 @@
       "path": "microsoft.bcl.asyncinterfaces/9.0.4",
       "hashPath": "microsoft.bcl.asyncinterfaces.9.0.4.nupkg.sha512"
     },
-    "Microsoft.Bcl.HashCode/6.0.0": {
+    "Microsoft.CodeAnalysis.Common/5.12.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-GI4jcoi6eC9ZhNOQylIBaWOQjyGaR8T6N3tC1u8p3EXfndLCVNNWa+Zp+ocjvvS3kNBN09Zma2HXL0ezO0dRfw==",
-      "path": "microsoft.bcl.hashcode/6.0.0",
-      "hashPath": "microsoft.bcl.hashcode.6.0.0.nupkg.sha512"
+      "sha512": "sha512-0C7o9ys497xp0kZ64sL7C6nY/5WPQlxia28VlezdonBmjxbC6mIovAYs8mBoh/QooxBBZQCo/wMuZnV1kNk9GA==",
+      "path": "microsoft.codeanalysis.common/5.12.0",
+      "hashPath": "microsoft.codeanalysis.common.5.12.0.nupkg.sha512"
     },
-    "Microsoft.Bcl.Memory/9.0.4": {
+    "Microsoft.CodeAnalysis.CSharp/5.12.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-uVvex/6jngf2R5KT77AOSqNv81hpiLr0Mt54xUNUTU8IwNrLIJjHCBxfznEJYA1MlZ5Dt/2TIW6rHhv7DVmDyQ==",
-      "path": "microsoft.bcl.memory/9.0.4",
-      "hashPath": "microsoft.bcl.memory.9.0.4.nupkg.sha512"
+      "sha512": "sha512-6W6vBcpQFjlxog+KUGNM2fFy+XA2StC1PtnkEkechk68vFy3a28tGjEdnoA7NrxhMdr8a+zh/AmiUtBAmdkQPg==",
+      "path": "microsoft.codeanalysis.csharp/5.12.0",
+      "hashPath": "microsoft.codeanalysis.csharp.5.12.0.nupkg.sha512"
     },
-    "Microsoft.CodeAnalysis.Common/5.9.0": {
+    "Microsoft.CodeAnalysis.CSharp.Scripting/5.12.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-IYaIaUWdIx539AReKZOBEqTskFusZfCh/wFSPilDvCn5Say8MegLw2LONcSIcVy+v3Gzv53qYBspgvBGSErfbQ==",
-      "path": "microsoft.codeanalysis.common/5.9.0",
-      "hashPath": "microsoft.codeanalysis.common.5.9.0.nupkg.sha512"
+      "sha512": "sha512-OuIiuBReOEp9pt6xWItM0tM6RDWigemmDkcV2yEzx6YMoWxfaogSpZUZQRciGAYA6H+KR4ZnTEZPc0YiyGVCSA==",
+      "path": "microsoft.codeanalysis.csharp.scripting/5.12.0",
+      "hashPath": "microsoft.codeanalysis.csharp.scripting.5.12.0.nupkg.sha512"
     },
-    "Microsoft.CodeAnalysis.CSharp/5.9.0": {
+    "Microsoft.CodeAnalysis.Scripting.Common/5.12.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-7JGDA0UT1+h7k9ZcA3rF4eFC8+QPq1xyYaXxag4p8r/zzPurEJxvdi7aM+MRL/SfP7XADXpWF/pl/eUYXOq/ww==",
-      "path": "microsoft.codeanalysis.csharp/5.9.0",
-      "hashPath": "microsoft.codeanalysis.csharp.5.9.0.nupkg.sha512"
+      "sha512": "sha512-fqAvERISYmZP7gxaFsCI8PpeGVI8LnodlsGLtrcuKtk0ldVvTeSkbryM10VfI3S6f5DbUCpC40oSMsvyZkA1Kg==",
+      "path": "microsoft.codeanalysis.scripting.common/5.12.0",
+      "hashPath": "microsoft.codeanalysis.scripting.common.5.12.0.nupkg.sha512"
     },
-    "Microsoft.CodeAnalysis.CSharp.Scripting/5.9.0": {
+    "Microsoft.Data.Analysis/0.24.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-z7+VFeylojEtRj7RHr2xcwfxCegOJg+y4sQmp2SdiVr+Kd/hHyHyrm9ltzuMG5BAtnIrweUvyc0PaqMSbeMfwA==",
-      "path": "microsoft.codeanalysis.csharp.scripting/5.9.0",
-      "hashPath": "microsoft.codeanalysis.csharp.scripting.5.9.0.nupkg.sha512"
+      "sha512": "sha512-L8H5joi7cXPahj7XoU7gB8wn3iD0lVTFoNElcUoVOCUfgCi4C/IKNgLT213Xihfg9vtOe+MRN+eiaMDJt+GnMQ==",
+      "path": "microsoft.data.analysis/0.24.0",
+      "hashPath": "microsoft.data.analysis.0.24.0.nupkg.sha512"
     },
-    "Microsoft.CodeAnalysis.Scripting.Common/5.9.0": {
+    "Microsoft.ML/6.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-poPyBPb6ML7xUMeMAD6qq8fj0QjufZx9gU7WhZlTeGGKzvmcAooVuucSwMXw+gxLA0EG4jyiGocIkkCxbjITZw==",
-      "path": "microsoft.codeanalysis.scripting.common/5.9.0",
-      "hashPath": "microsoft.codeanalysis.scripting.common.5.9.0.nupkg.sha512"
+      "sha512": "sha512-1UfEGtCn7/zRAaOG20N9TLbVCPIbtweQI7tZlpgG7ZwyEklXNxbx0fgXFtAbk8os6EmX4GIEwUIKzQBpfIgGnw==",
+      "path": "microsoft.ml/6.0.0",
+      "hashPath": "microsoft.ml.6.0.0.nupkg.sha512"
     },
-    "Microsoft.Data.Analysis/0.23.0": {
+    "Microsoft.ML.CpuMath/6.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-LtIxK1INxHf0+QFruYWnrPYQXUZVFQfn+pxnXX6XuTIDoAKBryQo9uuiRddKNsyL3Tk5+9VVgY3MGRnHLL9f1Q==",
-      "path": "microsoft.data.analysis/0.23.0",
-      "hashPath": "microsoft.data.analysis.0.23.0.nupkg.sha512"
+      "sha512": "sha512-uKTRWLcDQWL4e64hdrTy1VtaCzsnwQ+BMJHDIDmWGkA/7Ek56HFshxnMbQdJuMxBYcL+Q2QVhCGDJgB4KOMqww==",
+      "path": "microsoft.ml.cpumath/6.0.0",
+      "hashPath": "microsoft.ml.cpumath.6.0.0.nupkg.sha512"
     },
-    "Microsoft.ML/5.0.0": {
+    "Microsoft.ML.DataView/6.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-clHLX6bjcRpuHDRkXwkm/gSILifT0DOXXzgor4kBhjTkz5G419BCXhZ1xVk/GsMH6koqWwMONjQKzSSCSVZrIQ==",
-      "path": "microsoft.ml/5.0.0",
-      "hashPath": "microsoft.ml.5.0.0.nupkg.sha512"
+      "sha512": "sha512-AShiBd/PYFmbtwQAXLT+c9rsEdHHQL1TdiGCkfe4mKq2+j7p1bnfKk/0aR5vFfwkO8lbUcSLUH4X6J0SuxM1Zw==",
+      "path": "microsoft.ml.dataview/6.0.0",
+      "hashPath": "microsoft.ml.dataview.6.0.0.nupkg.sha512"
     },
-    "Microsoft.ML.CpuMath/5.0.0": {
+    "Microsoft.ML.FastTree/6.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Qv0OeYmFkzDC9AjfJfUUTiIYcnb49K5oGtUUOIkr0BrApqWm6niHZqCrD3iJJi2BORbto/eEfP7/+uNqHxGvYg==",
-      "path": "microsoft.ml.cpumath/5.0.0",
-      "hashPath": "microsoft.ml.cpumath.5.0.0.nupkg.sha512"
+      "sha512": "sha512-CltlXxqU1tOQ1pwPA8SdNRKhrbLhekNOi9/w0rXj/ShKk1oXjZ9Y+Rxew2MuM/TA9/etuWQyX9qxKippcbTycg==",
+      "path": "microsoft.ml.fasttree/6.0.0",
+      "hashPath": "microsoft.ml.fasttree.6.0.0.nupkg.sha512"
     },
-    "Microsoft.ML.DataView/5.0.0": {
+    "Microsoft.ML.ImageAnalytics/6.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-G8onJ9msBpLYea29WyG+NRV010rg75hJDUIEK3+sSDFAR0OV5p74QjZWnpNbyhT8OkAJdSNkif4l9/iCWZ2LOQ==",
-      "path": "microsoft.ml.dataview/5.0.0",
-      "hashPath": "microsoft.ml.dataview.5.0.0.nupkg.sha512"
+      "sha512": "sha512-xzpHhDUcv5qnHoHujZW43aSg4ZCp8MKffdTKnO66q0wMI1q34tumMlSHg+dRNmnRmeYX0JtQSpvPE7Iu/R23XA==",
+      "path": "microsoft.ml.imageanalytics/6.0.0",
+      "hashPath": "microsoft.ml.imageanalytics.6.0.0.nupkg.sha512"
     },
-    "Microsoft.ML.FastTree/5.0.0": {
+    "Microsoft.ML.LightGbm/6.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-ZcqAHfHlG9AMNlDd5OXuuw2uv+ZWa3c43yf1RNWqIRaLbwsLOpKja7kZ8Q0xkyyo2z9Bb2zKhsHtc8wV1CJojg==",
-      "path": "microsoft.ml.fasttree/5.0.0",
-      "hashPath": "microsoft.ml.fasttree.5.0.0.nupkg.sha512"
+      "sha512": "sha512-vLWlAyxHF01gj4qRJGvRvhKJo7S7TJw3D58tJiVgNzvRBW7uFQR897iuXFKC4x0F2RdPME4w8Y1wokneZmaALQ==",
+      "path": "microsoft.ml.lightgbm/6.0.0",
+      "hashPath": "microsoft.ml.lightgbm.6.0.0.nupkg.sha512"
     },
-    "Microsoft.ML.ImageAnalytics/5.0.0": {
+    "Microsoft.ML.TensorFlow/6.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-20cFTbIlLsl+xaKANdW5tMF6rwHWcoqDmF2taxtRdmheuwv7DDlVTMhZJSs87kvWMuAg8yBXmclWe0S8ORWDVw==",
-      "path": "microsoft.ml.imageanalytics/5.0.0",
-      "hashPath": "microsoft.ml.imageanalytics.5.0.0.nupkg.sha512"
+      "sha512": "sha512-H4dh/UnpQkOUzS+fpdOrxxFJOFFpBJk0DT6F0a1YCmuTSDUVRIcA3BME164u3jWQCw7QxlI6NnqN2ENB5+5eyA==",
+      "path": "microsoft.ml.tensorflow/6.0.0",
+      "hashPath": "microsoft.ml.tensorflow.6.0.0.nupkg.sha512"
     },
-    "Microsoft.ML.LightGbm/5.0.0": {
+    "Microsoft.ML.Tokenizers/3.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-IYAeDalw02exK9i510m9zc625CxZVfWVMJlbvnfIj7NBF6tUm8XzWQ7C6uXJr2SdK14/6SZqGDiFHVeU4G5A/g==",
-      "path": "microsoft.ml.lightgbm/5.0.0",
-      "hashPath": "microsoft.ml.lightgbm.5.0.0.nupkg.sha512"
+      "sha512": "sha512-0fee9Ydsd6zmq2ofM5cKeV/CzvEjzPbgwuqWyU3+imlDgbGA6DjnxTK13Gb0IyS9PPYdGphq+mILBcQvF+Z95A==",
+      "path": "microsoft.ml.tokenizers/3.0.0",
+      "hashPath": "microsoft.ml.tokenizers.3.0.0.nupkg.sha512"
     },
-    "Microsoft.ML.TensorFlow/5.0.0": {
+    "Microsoft.ML.TorchSharp/0.24.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-YIWUsjwCvtq2VqnPmBQRDSvFy9pzw3FmDH6Iv5LeHfeAkuDLyfWUre0s5qENO58Uk3cU2YSHryc9D50E4FdzDQ==",
-      "path": "microsoft.ml.tensorflow/5.0.0",
-      "hashPath": "microsoft.ml.tensorflow.5.0.0.nupkg.sha512"
+      "sha512": "sha512-fM2AkWlCuCBU8rOJR0qjqCRIH2qUhaJ+uBCz9VNtqb4fhSZhwX68+o7uJLX0yozBFyPZsKsrUcg68i7bNAOI1w==",
+      "path": "microsoft.ml.torchsharp/0.24.0",
+      "hashPath": "microsoft.ml.torchsharp.0.24.0.nupkg.sha512"
     },
-    "Microsoft.ML.Tokenizers/2.0.0": {
+    "Microsoft.Win32.SystemEvents/11.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-+b8lT4cLLO/sBR2hjvE/qG6qrZG15h7/PBvnIrzTh4xDaAxdHUY6449rC+1pHzQUsBiCHZVbj+VMn+xS0sL7TA==",
-      "path": "microsoft.ml.tokenizers/2.0.0",
-      "hashPath": "microsoft.ml.tokenizers.2.0.0.nupkg.sha512"
-    },
-    "Microsoft.ML.TorchSharp/0.23.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-ZGR8uLo2vTIHitBjzgpW+uRMIouBGiQMrsYD8bMY6PjYQNFFV+14FO/NoRZcuxkBtkY8QyUnLSK0rgWz4x14PA==",
-      "path": "microsoft.ml.torchsharp/0.23.0",
-      "hashPath": "microsoft.ml.torchsharp.0.23.0.nupkg.sha512"
-    },
-    "Microsoft.Win32.SystemEvents/10.0.12": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-kdj5cqOwgZCMltEhQ4+WVUoFkMHG08EJfy1MDyS9H+FBg66vTTFyX8YcNl8IQh5wRQv79P+iduQgDGY8ucBR+w==",
-      "path": "microsoft.win32.systemevents/10.0.12",
-      "hashPath": "microsoft.win32.systemevents.10.0.12.nupkg.sha512"
+      "sha512": "sha512-cI7p6SRuPcNTsgoryUpb367r1DhE+69l5XZeAS1UmyU293gwkguh2LPMiCg0YlZUZxBx0CPfXqI59Q/20Dlnvg==",
+      "path": "microsoft.win32.systemevents/11.0.0",
+      "hashPath": "microsoft.win32.systemevents.11.0.0.nupkg.sha512"
     },
     "MKL.NET/1.7.0": {
       "type": "package",
@@ -1992,19 +1986,19 @@
       "path": "scottplot/5.1.59",
       "hashPath": "scottplot.5.1.59.nupkg.sha512"
     },
-    "SepalSolver/1.3.1": {
+    "SepalSolver/1.3.6.5": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-yWF9T6rTLIsavYokZFgMlPZwMy6OtC9ofnJbuKQyDc/gF9hheL1q5Lkscr2fGuuPx62lkj02U5BxpvaH0bhBUQ==",
-      "path": "sepalsolver/1.3.1",
-      "hashPath": "sepalsolver.1.3.1.nupkg.sha512"
+      "sha512": "sha512-pWuHsuVVntC548Q9b/xBllWWnE37L9i/wHh1EvJCY+xjhZ5xVG4Zi4y8ySowIiPkAfU9Bgm5tEwj2Z+t/IoeJw==",
+      "path": "sepalsolver/1.3.6.5",
+      "hashPath": "sepalsolver.1.3.6.5.nupkg.sha512"
     },
-    "SepalSolver.PlotLib/1.3.1": {
+    "SepalSolver.PlotLib/1.3.6.5": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-mn0f/rvBd89CCFdaa26x1ocdbyvAtJ05b7CmEBz88I81Rkw1wg7ezFGSVksxqg5tQTSpR9OahRETKRxxhfwV3w==",
-      "path": "sepalsolver.plotlib/1.3.1",
-      "hashPath": "sepalsolver.plotlib.1.3.1.nupkg.sha512"
+      "sha512": "sha512-fNY3HnK2UKpAjoCXVIetilcXR7MB7YiflaJ6Pu1/NSdF3LglVQlibsTc4dRLjnH03UZUuHTsslZQp9/U3/QxTw==",
+      "path": "sepalsolver.plotlib/1.3.6.5",
+      "hashPath": "sepalsolver.plotlib.1.3.6.5.nupkg.sha512"
     },
     "Serilog/2.10.0": {
       "type": "package",
@@ -2027,12 +2021,12 @@
       "path": "sharpziplib/1.4.2",
       "hashPath": "sharpziplib.1.4.2.nupkg.sha512"
     },
-    "SkiaSharp/3.119.0": {
+    "SkiaSharp/3.119.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-gR9yVoOta2Mc1Rxt15LD65AckfHMfwjIs/3kkD59C9bT2nYYISsE6uz3t4aMPNHA6CgsIL0Ssn+jE5OVilZ1yw==",
-      "path": "skiasharp/3.119.0",
-      "hashPath": "skiasharp.3.119.0.nupkg.sha512"
+      "sha512": "sha512-nmy2dOFWPvQKMglfpjz8+/xQQcSrL9jzul3cUyzCJVSwrmSAw+6B1sEgU7jt6NZBptwGq2k/V0kjyu2GizMFtg==",
+      "path": "skiasharp/3.119.2",
+      "hashPath": "skiasharp.3.119.2.nupkg.sha512"
     },
     "SkiaSharp.HarfBuzz/3.119.0": {
       "type": "package",
@@ -2041,26 +2035,26 @@
       "path": "skiasharp.harfbuzz/3.119.0",
       "hashPath": "skiasharp.harfbuzz.3.119.0.nupkg.sha512"
     },
-    "SkiaSharp.NativeAssets.Linux.NoDependencies/3.119.0": {
+    "SkiaSharp.NativeAssets.Linux.NoDependencies/3.119.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-e92vdqf1VOETPjy1T67Fs1zPxfGMM1nbrpt69GM5foXSI/iIbq6L9avPz/bl/DbWtb81D0yF/NKjRmXuOZoLcg==",
-      "path": "skiasharp.nativeassets.linux.nodependencies/3.119.0",
-      "hashPath": "skiasharp.nativeassets.linux.nodependencies.3.119.0.nupkg.sha512"
+      "sha512": "sha512-1rmveKZ8Cz7k4QJQdtKV6RFXYIEqYBiX450Bm0Bk41EE50MMPUyF81cRnASsuV0qCwdZuzjZTaFvoqS0Q2zVfA==",
+      "path": "skiasharp.nativeassets.linux.nodependencies/3.119.2",
+      "hashPath": "skiasharp.nativeassets.linux.nodependencies.3.119.2.nupkg.sha512"
     },
-    "SkiaSharp.NativeAssets.macOS/3.119.0": {
+    "SkiaSharp.NativeAssets.macOS/3.119.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-YE1vNn0Nyw2PWtv7hw1PYkKJO0itFiQp9vSqGppZUKzQJqwp28a2jgdCMPfYtOiR8KCnDgZqQoynqJRRaE2ZVg==",
-      "path": "skiasharp.nativeassets.macos/3.119.0",
-      "hashPath": "skiasharp.nativeassets.macos.3.119.0.nupkg.sha512"
+      "sha512": "sha512-I2jMGQ/26KOnc6iAoR+Mxh9vSJJ2vioJyj9aJ9OL5yEZyXothXJxf4vBMqnSaiXMqiiU1scG7KqtT0CLkmMmWA==",
+      "path": "skiasharp.nativeassets.macos/3.119.2",
+      "hashPath": "skiasharp.nativeassets.macos.3.119.2.nupkg.sha512"
     },
-    "SkiaSharp.NativeAssets.Win32/3.119.0": {
+    "SkiaSharp.NativeAssets.Win32/3.119.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-IwC9yx36lOdXVT2DjgmWHl1qkVspfj8ctd4+li8CNnvqdfaTolXCOh6TLznURcPAvzatx9K/tLOB7zT6T8EA9w==",
-      "path": "skiasharp.nativeassets.win32/3.119.0",
-      "hashPath": "skiasharp.nativeassets.win32.3.119.0.nupkg.sha512"
+      "sha512": "sha512-uYe+da6+GXVgPKkCopzvIZ83DmC8SXXKeUAPrNcztJNsg0SjPQAxfKMOPZqmVjbzznrq/QUIjLUlJSZV/e0IPA==",
+      "path": "skiasharp.nativeassets.win32/3.119.2",
+      "hashPath": "skiasharp.nativeassets.win32.3.119.2.nupkg.sha512"
     },
     "System.CodeDom/9.0.4": {
       "type": "package",
@@ -2069,12 +2063,12 @@
       "path": "system.codedom/9.0.4",
       "hashPath": "system.codedom.9.0.4.nupkg.sha512"
     },
-    "System.Drawing.Common/10.0.12": {
+    "System.Drawing.Common/11.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-FBUxiucg2gsnyItbpGgyXI5u8FYLcqdLKS1XJkHHTj3RK1c6kpsJr/Y9i4edUNF7LqCYFrHqpHEvpt8/lNBe9w==",
-      "path": "system.drawing.common/10.0.12",
-      "hashPath": "system.drawing.common.10.0.12.nupkg.sha512"
+      "sha512": "sha512-oF5GQr2bzXFe3urMHTPRykuS+OcW2AJOZ2YGBcAqsctQ+2JE7l7Kxqup33ZpM3C2Yfdjurts2fNZL2qnHfY4JA==",
+      "path": "system.drawing.common/11.0.0",
+      "hashPath": "system.drawing.common.11.0.0.nupkg.sha512"
     },
     "System.Numerics.Tensors/9.0.4": {
       "type": "package",

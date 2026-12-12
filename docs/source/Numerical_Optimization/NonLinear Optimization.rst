@@ -273,6 +273,6 @@ Ouput
    
       Stopping: no improvement for too long.
       x = 
-         0.7552    0.5684
+         0.9774    0.9597
       
 
