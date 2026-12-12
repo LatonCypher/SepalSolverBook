@@ -206,9 +206,9 @@ namespace ConsoleApp1
             string outputPath = DocFolder + classname + ".rst";
             string[] Content = File.ReadAllLines(inputPath);
 
-            if (classname != "Exercise")
+            using (StreamWriter writer = new(outputPath))
             {
-                using (StreamWriter writer = new(outputPath))
+                if (classname != "Exercise")
                 {
                     writer.WriteLine(classname);
                     writer.WriteLine(new string('=', classname.Length));
