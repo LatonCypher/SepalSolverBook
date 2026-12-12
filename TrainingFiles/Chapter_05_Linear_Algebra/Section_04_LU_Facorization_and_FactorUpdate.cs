@@ -120,6 +120,6 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algerba
             /// * **Signal Processing:** Adaptive filtering where the correlation matrix is updated with each new data point.
             ///
             /// </BookContent>
-            }
+        }
     }
 }

@@ -14,14 +14,14 @@
             /// Value types store the actual data directly in the location where the variable 
             /// is declared (usually on the stack). When you copy a value type, a complete 
             /// independent copy of the data is made.
-            /// <code> Value Type Copying 
-            /// { 
-            ///     int original = 100; int copy = original; 
-            ///     // A new copy is created copy = 200; 
-            ///     // Changing the copy does NOT affect the original 
-            ///     Console.WriteLine("Original: {original}, Copy: {copy}"); 
-            /// }
-            ///  </code>
+            // < code > Value Type Copying
+            {
+                int original = 100; int copy = original;
+                // A new copy is created copy = 200; 
+                // Changing the copy does NOT affect the original 
+                Console.WriteLine($"Original: {original}, Copy: {copy}");
+            }
+            // </ code >
             ///  
             /// <header 3> 2. Reference Types </header 3> 
             /// Reference types do not store the actual data. Instead, they store a **reference** 
@@ -29,12 +29,13 @@
             /// When you copy a reference type, you are only copying the pointer, not the data itself. 
             /// 
             /// <code> Reference Type Behavior 
-            /// {
-            ///     int[] originalArray = { 1, 2, 3 }; int[] aliasArray = originalArray; 
-            ///     // Both variables point to the same memory aliasArray[0] = 99; 
-            ///     // Changing aliasArray affects originalArray 
-            ///     Console.WriteLine("Original[0]: {originalArray[0]}, Alias[0]: {aliasArray[0]}");     
-            /// } 
+            {
+                int[] originalArray = { 1, 2, 3 };
+                int[] aliasArray = originalArray;
+                // Both variables point to the same memory aliasArray[0] = 99; 
+                // Changing aliasArray affects originalArray 
+                Console.WriteLine($"Original[0]: {originalArray[0]}, Alias[0]: {aliasArray[0]}");
+            }
             /// </code> 
             /// 
             /// <table> Variable Categories 

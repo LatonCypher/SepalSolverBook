@@ -209,7 +209,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_08_Ordinary_Differential_Equations
                 double[] tspan = Linspace(0, 15, 151);
                 var opts = Odeset(AbsTol: 1e-15, RelTol: 1e-13);
                 Figure(750, 500);
-                (T, Y, _) = Ode89(pleiades, init, tspan, opts);
+                (T, Y) = Ode89(pleiades, init, tspan, opts);
                 Plot(Y[.., 0..7], Y[.., 7..14], ":"); GridOn(); HoldOn();
                 ScatterHandle[] Stars = [..Enumerable.Range(0,7).Select(j =>
                     Scatter(Y[0, j], Y[0, j + 7], "fo", 20))];
@@ -217,7 +217,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_08_Ordinary_Differential_Equations
                 byte[] Animfun(int i)
                 {
                     for (int j = 0; j < 7; j++)
-                    { Stars[j].Xdata = Y[i, j]; Stars[j].Ydata = Y[i, j + 7]; }
+                        (Stars[j].Xdata, Stars[j].Ydata) = (Y[i, j], Y[i, j + 7]);
                     return GetFrame();
                 }
                 AnimationMaker(Animfun, "Position-of-Pleiades-Stars-Ode89.gif", 10, 151);
