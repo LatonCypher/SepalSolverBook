@@ -13,3 +13,9 @@ In this chapter, we will explore the mathematical foundations of inverse problem
 
    Mathematical Foundations and Ill-Posedness
    Linear Inverse Problems and Classical Regularization
+   Sparsity-Promoting and Total Variation Regularization
+   Nonlinear Inverse Problems and Parameter Identification
+   Inverse Problems in Differential Equations (History Matching and Source Recovery)
+   Uncertainty Quantification and Posterior Analysis
+   Applied Engineering Case Study  Transient Well-Test Rate Deconvolution
+   Exercise

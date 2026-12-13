@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B7973652-B3AC-4169-A421-6B9EC073CA8E}|ConsoleApp1.csproj|c:\\users\\lateef.a.kareem\\documents\\github\\sepalsolverbook\\trainingfiles\\chapter_11_inverse_problems\\section_04_nonlinear_inverse_problems_and_parameter_identification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B7973652-B3AC-4169-A421-6B9EC073CA8E}|ConsoleApp1.csproj|solutionrelative:trainingfiles\\chapter_11_inverse_problems\\section_04_nonlinear_inverse_problems_and_parameter_identification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B7973652-B3AC-4169-A421-6B9EC073CA8E}|ConsoleApp1.csproj|c:\\users\\lateef.a.kareem\\documents\\github\\sepalsolverbook\\trainingfiles\\chapter_11_inverse_problems\\section_20_exercise.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B7973652-B3AC-4169-A421-6B9EC073CA8E}|ConsoleApp1.csproj|solutionrelative:trainingfiles\\chapter_11_inverse_problems\\section_20_exercise.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B7973652-B3AC-4169-A421-6B9EC073CA8E}|ConsoleApp1.csproj|c:\\users\\lateef.a.kareem\\documents\\github\\sepalsolverbook\\trainingfiles\\chapter_11_inverse_problems\\section_03_sparsity-promoting_and_total_variation_regularization.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B7973652-B3AC-4169-A421-6B9EC073CA8E}|ConsoleApp1.csproj|solutionrelative:trainingfiles\\chapter_11_inverse_problems\\section_03_sparsity-promoting_and_total_variation_regularization.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B7973652-B3AC-4169-A421-6B9EC073CA8E}|ConsoleApp1.csproj|c:\\users\\lateef.a.kareem\\documents\\github\\sepalsolverbook\\trainingfiles\\chapter_11_inverse_problems\\section_07_applied engineering case study__transient well-test rate deconvolution.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B7973652-B3AC-4169-A421-6B9EC073CA8E}|ConsoleApp1.csproj|solutionrelative:trainingfiles\\chapter_11_inverse_problems\\section_07_applied engineering case study__transient well-test rate deconvolution.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B7973652-B3AC-4169-A421-6B9EC073CA8E}|ConsoleApp1.csproj|c:\\users\\lateef.a.kareem\\documents\\github\\sepalsolverbook\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -51,28 +51,42 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Section_04_Nonlinear_Inverse_Problems_and_Parameter_Identification.cs",
-              "DocumentMoniker": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\TrainingFiles\\Chapter_11_Inverse_Problems\\Section_04_Nonlinear_Inverse_Problems_and_Parameter_Identification.cs",
-              "RelativeDocumentMoniker": "TrainingFiles\\Chapter_11_Inverse_Problems\\Section_04_Nonlinear_Inverse_Problems_and_Parameter_Identification.cs",
-              "ToolTip": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\TrainingFiles\\Chapter_11_Inverse_Problems\\Section_04_Nonlinear_Inverse_Problems_and_Parameter_Identification.cs",
-              "RelativeToolTip": "TrainingFiles\\Chapter_11_Inverse_Problems\\Section_04_Nonlinear_Inverse_Problems_and_Parameter_Identification.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEcAAABDAAAAAAAAAA==",
+              "Title": "Section_20_Exercise.cs",
+              "DocumentMoniker": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\TrainingFiles\\Chapter_11_Inverse_Problems\\Section_20_Exercise.cs",
+              "RelativeDocumentMoniker": "TrainingFiles\\Chapter_11_Inverse_Problems\\Section_20_Exercise.cs",
+              "ToolTip": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\TrainingFiles\\Chapter_11_Inverse_Problems\\Section_20_Exercise.cs*",
+              "RelativeToolTip": "TrainingFiles\\Chapter_11_Inverse_Problems\\Section_20_Exercise.cs*",
+              "ViewState": "AgIAAEEBAAAAAAAAAAAYwFUBAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T07:10:06.092Z",
+              "WhenOpened": "2026-12-13T08:56:02.267Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Section_03_Sparsity-Promoting_and_Total_Variation_Regularization.cs",
-              "DocumentMoniker": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\TrainingFiles\\Chapter_11_Inverse_Problems\\Section_03_Sparsity-Promoting_and_Total_Variation_Regularization.cs",
-              "RelativeDocumentMoniker": "TrainingFiles\\Chapter_11_Inverse_Problems\\Section_03_Sparsity-Promoting_and_Total_Variation_Regularization.cs",
-              "ToolTip": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\TrainingFiles\\Chapter_11_Inverse_Problems\\Section_03_Sparsity-Promoting_and_Total_Variation_Regularization.cs",
-              "RelativeToolTip": "TrainingFiles\\Chapter_11_Inverse_Problems\\Section_03_Sparsity-Promoting_and_Total_Variation_Regularization.cs",
-              "ViewState": "AgIAAHQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "Section_07_Applied Engineering Case Study__Transient Well-Test Rate Deconvolution.cs",
+              "DocumentMoniker": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\TrainingFiles\\Chapter_11_Inverse_Problems\\Section_07_Applied Engineering Case Study__Transient Well-Test Rate Deconvolution.cs",
+              "RelativeDocumentMoniker": "TrainingFiles\\Chapter_11_Inverse_Problems\\Section_07_Applied Engineering Case Study__Transient Well-Test Rate Deconvolution.cs",
+              "ToolTip": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\TrainingFiles\\Chapter_11_Inverse_Problems\\Section_07_Applied Engineering Case Study__Transient Well-Test Rate Deconvolution.cs",
+              "RelativeToolTip": "TrainingFiles\\Chapter_11_Inverse_Problems\\Section_07_Applied Engineering Case Study__Transient Well-Test Rate Deconvolution.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T07:08:56.458Z",
+              "WhenOpened": "2026-12-13T08:16:58.162Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAJ0BAAAAAAAAAAAcwKsBAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-23T19:56:14.276Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
@@ -101,20 +115,6 @@
               "ViewState": "AgIAANEAAAAAAAAAAAAcwN8AAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-13T05:56:33.183Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAJ0BAAAAAAAAAAAcwKsBAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-23T19:56:14.276Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
