@@ -648,23 +648,23 @@ namespace ConsoleApp1.TrainingFiles.Summary_and_Conclusion.Advanced_Problems_In_
                     byte[] Animfun(int i)
                     {
                         // Sync time dimensions to interpolation index targets
-                        Pbhp.Xdata = Vcart(Pbhp.Xdata, i * delt);
-                        Pbhp.Ydata = Vcart(Pbhp.Ydata, interps(Time, ProdPwf, i * delt));
+                        Pbhp.Xdata = Vcat(Pbhp.Xdata, i * delt);
+                        Pbhp.Ydata = Vcat(Pbhp.Ydata, interps(Time, ProdPwf, i * delt));
 
                         Prate.Xdata = Pbhp.Xdata;
-                        Prate.Ydata = Vcart(Prate.Ydata, interps(Time, ProdRate, i * delt));
+                        Prate.Ydata = Vcat(Prate.Ydata, interps(Time, ProdRate, i * delt));
 
                         Pbsw.Xdata = Pbhp.Xdata;
-                        Pbsw.Ydata = Vcart(Pbsw.Ydata, interps(Time, WaterCut, i * delt));
+                        Pbsw.Ydata = Vcat(Pbsw.Ydata, interps(Time, WaterCut, i * delt));
 
                         Ibhp.Xdata = Pbhp.Xdata;
-                        Ibhp.Ydata = Vcart(Ibhp.Ydata, interps(Time, InjPwf, i * delt));
+                        Ibhp.Ydata = Vcat(Ibhp.Ydata, interps(Time, InjPwf, i * delt));
 
                         Irate.Xdata = Pbhp.Xdata;
-                        Irate.Ydata = Vcart(Irate.Ydata, interps(Time, InjRate, i * delt));
+                        Irate.Ydata = Vcat(Irate.Ydata, interps(Time, InjRate, i * delt));
 
                         Iswp.Xdata = Pbhp.Xdata;
-                        Iswp.Ydata = Vcart(Iswp.Ydata, interps(Time, SweepEff, i * delt));
+                        Iswp.Ydata = Vcat(Iswp.Ydata, interps(Time, SweepEff, i * delt));
 
                         // Generate spatial mapping visualization showing fluid front changes over time
                         Sw_n = interpa(Time, S, i * delt);

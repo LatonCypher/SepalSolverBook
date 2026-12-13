@@ -75,7 +75,7 @@
                 Console.WriteLine($"R2 = {R2}");
 
                 // Horizontal concatenation
-                RowVec R3 = Hcart(R1, R2);
+                RowVec R3 = Hcat(R1, R2);
                 Console.WriteLine($"R3 = {R3}");
 
                 ColVec C1 = Rand(10);
@@ -84,7 +84,7 @@
                 Console.WriteLine($"C2 = {C2}");
 
                 // Horizontal concatenation
-                Matrix M = Hcart(C1, C2);
+                Matrix M = Hcat(C1, C2);
                 Console.WriteLine($"M = {M}");
             }
             /// </code>
@@ -99,7 +99,7 @@
                 Console.WriteLine($"R2 = {R2}");
 
                 // Vertical concatenation
-                Matrix M = Vcart(R1, R2);
+                Matrix M = Vcat(R1, R2);
                 Console.WriteLine($"M = {M}");
 
                 ColVec C1 = Rand(10);
@@ -108,7 +108,7 @@
                 Console.WriteLine($"C2 = {C2}");
 
                 // Vertical concatenation
-                ColVec C3 = Vcart(C1, C2);
+                ColVec C3 = Vcat(C1, C2);
                 Console.WriteLine($"C3 = {C3}");
             }
             /// </code>

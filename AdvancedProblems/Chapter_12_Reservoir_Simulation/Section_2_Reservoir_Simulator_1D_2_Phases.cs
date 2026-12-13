@@ -528,23 +528,23 @@ namespace ConsoleApp1.TrainingFiles.Chapter_12_Reservoir_Simulation
                     byte[] Animfun(int i)
                     {
                         double tFrame = Min(i * delt, EndTime);
-                        Pbhp.Xdata = Vcart(Pbhp.Xdata, tFrame);
-                        Pbhp.Ydata = Vcart(Pbhp.Ydata, interps(Time, ProdPwf, tFrame));
+                        Pbhp.Xdata = Vcat(Pbhp.Xdata, tFrame);
+                        Pbhp.Ydata = Vcat(Pbhp.Ydata, interps(Time, ProdPwf, tFrame));
 
                         Prate.Xdata = Pbhp.Xdata;
-                        Prate.Ydata = Vcart(Prate.Ydata, interps(Time, ProdRate, tFrame));
+                        Prate.Ydata = Vcat(Prate.Ydata, interps(Time, ProdRate, tFrame));
 
                         Pbsw.Xdata = Pbhp.Xdata;
-                        Pbsw.Ydata = Vcart(Pbsw.Ydata, interps(Time, WaterCut, tFrame));
+                        Pbsw.Ydata = Vcat(Pbsw.Ydata, interps(Time, WaterCut, tFrame));
 
                         Ibhp.Xdata = Pbhp.Xdata;
-                        Ibhp.Ydata = Vcart(Ibhp.Ydata, interps(Time, InjPwf, tFrame));
+                        Ibhp.Ydata = Vcat(Ibhp.Ydata, interps(Time, InjPwf, tFrame));
 
                         Irate.Xdata = Pbhp.Xdata;
-                        Irate.Ydata = Vcart(Irate.Ydata, interps(Time, InjRate, tFrame));
+                        Irate.Ydata = Vcat(Irate.Ydata, interps(Time, InjRate, tFrame));
 
                         Iswp.Xdata = Pbhp.Xdata;
-                        Iswp.Ydata = Vcart(Iswp.Ydata, interps(Time, SweepEff, tFrame));
+                        Iswp.Ydata = Vcat(Iswp.Ydata, interps(Time, SweepEff, tFrame));
 
                         Sw_n = interpa(Time, S, tFrame);
                         yplot = [0, Sw_n.First(), .. Sw_n, Sw_n.Last(), 0];

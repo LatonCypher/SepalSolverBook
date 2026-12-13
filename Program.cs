@@ -394,23 +394,23 @@
             byte[] Animfun(int i)
             {
                 double tFrame = Min(i * delt, EndTime);
-                Pbhp.Xdata = Vcart(Pbhp.Xdata, tFrame);
-                Pbhp.Ydata = Vcart(Pbhp.Ydata, interps(Time, ProdPwf, tFrame));
+                Pbhp.Xdata = Vcat(Pbhp.Xdata, tFrame);
+                Pbhp.Ydata = Vcat(Pbhp.Ydata, interps(Time, ProdPwf, tFrame));
 
                 Prate.Xdata = Pbhp.Xdata;
-                Prate.Ydata = Vcart(Prate.Ydata, interps(Time, ProdRate, tFrame));
+                Prate.Ydata = Vcat(Prate.Ydata, interps(Time, ProdRate, tFrame));
 
                 Pbsw.Xdata = Pbhp.Xdata;
-                Pbsw.Ydata = Vcart(Pbsw.Ydata, interps(Time, WaterCut, tFrame));
+                Pbsw.Ydata = Vcat(Pbsw.Ydata, interps(Time, WaterCut, tFrame));
 
                 Ibhp.Xdata = Pbhp.Xdata;
-                Ibhp.Ydata = Vcart(Ibhp.Ydata, interps(Time, InjPwf, tFrame));
+                Ibhp.Ydata = Vcat(Ibhp.Ydata, interps(Time, InjPwf, tFrame));
 
                 Irate.Xdata = Pbhp.Xdata;
-                Irate.Ydata = Vcart(Irate.Ydata, interps(Time, InjRate, tFrame));
+                Irate.Ydata = Vcat(Irate.Ydata, interps(Time, InjRate, tFrame));
 
                 Iswp.Xdata = Pbhp.Xdata;
-                Iswp.Ydata = Vcart(Iswp.Ydata, interps(Time, SweepEff, tFrame));
+                Iswp.Ydata = Vcat(Iswp.Ydata, interps(Time, SweepEff, tFrame));
 
                 Sw_n = interpa(Time, S, tFrame);
                 yplot = [0, Sw_n.First(), .. Sw_n, Sw_n.Last(), 0];
@@ -440,7 +440,7 @@
         };
 
         ColVec Xa = AcademyData[.., 0], Ya = AcademyData[.., 1], One = Ones(Xa.Numel);
-        Matrix A = Hcart(One, Xa, Ya); ColVec b = Xa.Pow(2) + Ya.Pow(2);
+        Matrix A = Hcat(One, Xa, Ya); ColVec b = Xa.Pow(2) + Ya.Pow(2);
         ColVec P = Mldivide(A, -b);
         double xc = -0.5 * P[1], yc = -0.5 * P[2];
         double R = Sqrt(xc * xc + yc * yc - P[0]);
@@ -1348,8 +1348,8 @@
             body.Y = y[0] - 0.5;
             Spring.Ydata = Linspace(-3, y[0] - 0.5, 321);
             Marker.Ydata = my + y[0];
-            plt.Xdata = Vcart(2, plt.Xdata + 0.02);
-            plt.Ydata = Vcart(y[0] + 1, plt.Ydata);
+            plt.Xdata = Vcat(2, plt.Xdata + 0.02);
+            plt.Ydata = Vcat(y[0] + 1, plt.Ydata);
             Axis([-5, 15, -8, 6]);
             return GetFrame(800, 560);
         }
@@ -1369,7 +1369,7 @@
         //};
 
         //ColVec Xa = AcademyData[.., 0], Ya = AcademyData[.., 1], One = Ones(Xa.Numel);
-        //Matrix A = Hcart(One, Xa, Ya); ColVec b = Xa.Pow(2) + Ya.Pow(2);
+        //Matrix A = Hcat(One, Xa, Ya); ColVec b = Xa.Pow(2) + Ya.Pow(2);
         //ColVec P = Mldivide(A, -b);
         //double xc = -0.5 * P[1], yc = -0.5 * P[2];
         //double R = Sqrt(xc * xc + yc * yc - P[0]);
@@ -1707,32 +1707,32 @@
         CloseFig();
     }
     {
-        //ColVec m = new double[] { 1, 2, 3, 4, 5, 6, 7 }, x, y, T;
-        //Matrix dx, dy, invr3, Y;
-        //ColVec pleiades(double t, ColVec q)
-        //{
-        //    x = q[0..7]; dx = x.T - x; y = q[7..14]; dy = y.T - y;
-        //    invr3 = Hypot(dx, dy).Pow(-3); invr3[(..).Step(8)] = 0;
-        //    return Vcart(q[14..], invr3.Times(dx) * m, invr3.Times(dy) * m);
-        //}
-        //double[] init = [3, 3, -1, -3, 2, -2, 2, 3, -3, 2, 0, 0, -4, 4,
-        //         0, 0, 0, 0, 0, 1.75, -1.5, 0, 0, 0, -1.25, 1, 0, 0];
-        //double[] tspan = Linspace(0, 15, 151);
-        //var opts = Odeset(AbsTol: 1e-15, RelTol: 1e-13);
-        //Figure(600, 500);
-        //(T, Y, _) = Ode89(pleiades, init, tspan, opts);
-        //Plot(Y[.., 0..7], Y[.., 7..14], ":"); HoldOn();
-        //ScatterHandle[] Stars = [..Enumerable.Range(0,7).Select(j =>
-        //            Scatter(Y[0, j], Y[0, j + 7], "fo", 20))];
-        //HoldOff();
-        //byte[] Animfun(int i)
-        //{
-        //    for (int j = 0; j < 7; j++)
-        //    { Stars[j].Xdata = Y[i, j]; Stars[j].Ydata = Y[i, j + 7]; }
-        //    return GetFrame();
-        //}
-        //AnimationMaker(Animfun, "Position-of-Pleiades-Stars-Ode89.gif", 10, 151);
-        //CloseFig();
+        ColVec m = [1, 2, 3, 4, 5, 6, 7];
+        ColVec pleiades(double t, ColVec q)
+        {
+            ColVec x = q[0..7], y = q[7..14];
+            Matrix dx = x.T - x, dy = y.T - y;
+            Matrix invr3 = Hypot(dx, dy).Pow(-3); invr3[(..).Step(8)] = 0;
+            return Vcat(q[14..], invr3.Times(dx) * m, invr3.Times(dy) * m);
+        }
+        double[] init = [3, 3, -1, -3, 2, -2, 2, 3, -3, 2, 0, 0, -4, 4,
+                         0, 0, 0, 0, 0, 1.75, -1.5, 0, 0, 0, -1.25, 1, 0, 0];
+        double[] tspan = Linspace(0, 15, 151);
+        var opts = Odeset(AbsTol: 1e-15, RelTol: 1e-13);
+        Figure(600, 500);
+        var (T, Y) = Ode89(pleiades, init, tspan, opts);
+        Plot(Y[.., 0..7], Y[.., 7..14], ":"); HoldOn();
+        ScatterHandle[] Stars = [..Enumerable.Range(0,7).Select(j =>
+                    Scatter(Y[0, j], Y[0, j + 7], "fo", (int)(10 + 4 * m[j])))];
+        HoldOff();
+        byte[] Animfun(int i)
+        {
+            for (int j = 0; j < 7; j++)
+                (Stars[j].Xdata, Stars[j].Ydata) = (Y[i, j], Y[i, j + 7]);
+            return GetFrame();
+        }
+        AnimationMaker(Animfun, "Position-of-Pleiades-Stars-Ode89.gif", 10, 151);
+        CloseFig();
     }
     {
         //int n = 5; double G = 1.0, starMass = 200, bodyMass = 0.05, spread = 3.0;
@@ -1860,8 +1860,8 @@
             body.Y = y[0] - 0.5;
             Spring.Ydata = Linspace(-3, y[0] - 0.5, 321);
             Marker.Ydata = my + y[0];
-            plt.Xdata = Vcart(2, plt.Xdata + 0.02);
-            plt.Ydata = Vcart(y[0] + 1, plt.Ydata);
+            plt.Xdata = Vcat(2, plt.Xdata + 0.02);
+            plt.Ydata = Vcat(y[0] + 1, plt.Ydata);
             return GetFrame(800, 560);
         }
         AnimationMaker(AnimFunc, "Damper-Simulation.gif", 30, 200);
@@ -2443,23 +2443,23 @@
             byte[] Animfun(int i)
             {
                 // Sync time dimensions to interpolation index targets
-                Pbhp.Xdata = Vcart(Pbhp.Xdata, i * delt);
-                Pbhp.Ydata = Vcart(Pbhp.Ydata, interps(Time, ProdPwf, i * delt));
+                Pbhp.Xdata = Vcat(Pbhp.Xdata, i * delt);
+                Pbhp.Ydata = Vcat(Pbhp.Ydata, interps(Time, ProdPwf, i * delt));
 
                 Prate.Xdata = Pbhp.Xdata;
-                Prate.Ydata = Vcart(Prate.Ydata, interps(Time, ProdRate, i * delt));
+                Prate.Ydata = Vcat(Prate.Ydata, interps(Time, ProdRate, i * delt));
 
                 Pbsw.Xdata = Pbhp.Xdata;
-                Pbsw.Ydata = Vcart(Pbsw.Ydata, interps(Time, WaterCut, i * delt));
+                Pbsw.Ydata = Vcat(Pbsw.Ydata, interps(Time, WaterCut, i * delt));
 
                 Ibhp.Xdata = Pbhp.Xdata;
-                Ibhp.Ydata = Vcart(Ibhp.Ydata, interps(Time, InjPwf, i * delt));
+                Ibhp.Ydata = Vcat(Ibhp.Ydata, interps(Time, InjPwf, i * delt));
 
                 Irate.Xdata = Pbhp.Xdata;
-                Irate.Ydata = Vcart(Irate.Ydata, interps(Time, InjRate, i * delt));
+                Irate.Ydata = Vcat(Irate.Ydata, interps(Time, InjRate, i * delt));
 
                 Iswp.Xdata = Pbhp.Xdata;
-                Iswp.Ydata = Vcart(Iswp.Ydata, interps(Time, SweepEff, i * delt));
+                Iswp.Ydata = Vcat(Iswp.Ydata, interps(Time, SweepEff, i * delt));
 
                 // Generate spatial mapping visualization showing fluid front changes over time
                 Sw_n = interpa(Time, S, i * delt);
@@ -2626,7 +2626,7 @@
     {
         //double Area(ColVec x, ColVec y)
         //{
-        //    x = Vcart(x, x[0]); y = Vcart(y, y[0]);
+        //    x = Vcat(x, x[0]); y = Vcat(y, y[0]);
         //    return Abs(x[1..].T * y[..^1] - x[..^1].T * y[1..]) / 2.0;
         //}
         //(ColVec xl, ColVec yl) FillPoints(double theta, double f, double a, double b, ColVec x, ColVec y)
@@ -2723,7 +2723,7 @@
         //TriPlot(x, y, DT, "b", 2); HoldOn();
         //Voronoi(x, y, DT, "g", 2);
         //ColVec xh = x[DT.Hull], yh = y[DT.Hull];
-        //xh = Vcart(xh, xh[0]); yh = Vcart(yh, yh[0]);
+        //xh = Vcat(xh, xh[0]); yh = Vcat(yh, yh[0]);
         //Plot(xh, yh, "r", 2);
         //Axis([0, 1, 0, 1]);
         //SaveAs("zDV_Diagram.png", 600, 600);
@@ -2748,7 +2748,7 @@
         //{
         //    var id = Data[.., 2] == level;
         //    ColVec x = Data[id, 0], y = Data[id, 1];
-        //    x = Vcart(x, x[0]); y = Vcart(y, y[0]);
+        //    x = Vcat(x, x[0]); y = Vcat(y, y[0]);
         //    return 0.5*Abs((x[..^1].Times(y[1..]) - y[..^1].Times(x[1..])).Sum());
         //}
 

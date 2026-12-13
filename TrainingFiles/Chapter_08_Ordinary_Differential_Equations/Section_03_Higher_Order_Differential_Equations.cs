@@ -196,23 +196,23 @@ namespace ConsoleApp1.TrainingFiles.Chapter_08_Ordinary_Differential_Equations
             /// 
             /// <code>
             {
-                ColVec m = new double[] { 1, 2, 3, 4, 5, 6, 7 }, x, y, T;
-                Matrix dx, dy, invr3, Y;
+                ColVec m = [1, 2, 3, 4, 5, 6, 7];
                 ColVec pleiades(double t, ColVec q)
                 {
-                    x = q[0..7]; dx = x.T - x; y = q[7..14]; dy = y.T - y;
-                    invr3 = Hypot(dx, dy).Pow(-3); invr3[(..).Step(8)] = 0;
-                    return Vcart(q[14..], invr3.Times(dx) * m, invr3.Times(dy) * m);
+                    ColVec x = q[0..7], y = q[7..14];
+                    Matrix dx = x.T - x, dy = y.T - y;
+                    Matrix invr3 = Hypot(dx, dy).Pow(-3); invr3[(..).Step(8)] = 0;
+                    return Vcat(q[14..], invr3.Times(dx) * m, invr3.Times(dy) * m);
                 }
                 double[] init = [3, 3, -1, -3, 2, -2, 2, 3, -3, 2, 0, 0, -4, 4,
-                 0, 0, 0, 0, 0, 1.75, -1.5, 0, 0, 0, -1.25, 1, 0, 0];
+                         0, 0, 0, 0, 0, 1.75, -1.5, 0, 0, 0, -1.25, 1, 0, 0];
                 double[] tspan = Linspace(0, 15, 151);
                 var opts = Odeset(AbsTol: 1e-15, RelTol: 1e-13);
-                Figure(750, 500);
-                (T, Y) = Ode89(pleiades, init, tspan, opts);
-                Plot(Y[.., 0..7], Y[.., 7..14], ":"); GridOn(); HoldOn();
+                Figure(600, 500);
+                var (T, Y) = Ode89(pleiades, init, tspan, opts);
+                Plot(Y[.., 0..7], Y[.., 7..14], ":"); HoldOn();
                 ScatterHandle[] Stars = [..Enumerable.Range(0,7).Select(j =>
-                    Scatter(Y[0, j], Y[0, j + 7], "fo", 20))];
+                    Scatter(Y[0, j], Y[0, j + 7], "fo", (int)(10 + 4 * m[j])))];
                 HoldOff();
                 byte[] Animfun(int i)
                 {

@@ -455,7 +455,7 @@ namespace ConsoleApp1.TrainingFiles
 
             // Discontinuity Problem
             tD = Linspace(25, 55);
-            Pd = Hcart(Arrayfun(t => Pd_Finite_Exact(t, 20), tD),
+            Pd = Hcat(Arrayfun(t => Pd_Finite_Exact(t, 20), tD),
                        Arrayfun(t => Pd_Finite_Approx(t, 20), tD));
             Plot(tD, Pd, Linewidth: 2);
             Legend(["Exact", "Approx"], UpperLeft);
@@ -464,7 +464,7 @@ namespace ConsoleApp1.TrainingFiles
 
 
             tD = Linspace(80, 110);
-            Qd = Hcart(Arrayfun(t => Qd_Finite_Exact(t, 20), tD),
+            Qd = Hcat(Arrayfun(t => Qd_Finite_Exact(t, 20), tD),
                        Arrayfun(t => Qd_Finite_Approx(t, 20), tD));
             Plot(tD, Qd, Linewidth: 2);
             Legend(["Exact", "Approx"], UpperLeft);
@@ -541,17 +541,17 @@ namespace ConsoleApp1.TrainingFiles
                 //Base_idx = ybase > ymin;
                 //// Derick
                 //RowVec dx = Linspace(0.2, 0.5, 5), dy = 8.75-8.5*dx;
-                //Matrix Dx = Vcart(dx, -dx), Dy = Vcart(dy, dy);
+                //Matrix Dx = Vcat(dx, -dx), Dy = Vcat(dy, dy);
                 //ColVec DX = Dx.ToArray(), DY = Dy.ToArray();
                 ////Supply line
                 //Lx = new double[] { 0, 0, 6.0 };
                 //Ly = new double[] { 2.6, 5.5, 5.5 };
-                //L = Hcart(L, Hypot(Diff(Lx), Diff(Ly))).CumSum();
+                //L = Hcat(L, Hypot(Diff(Lx), Diff(Ly))).CumSum();
                 //s = Linspace(0, L.Last(), 31);
                 ////Injection line
                 //Tx = new double[] { -2.0, -2.0, -5 };
                 //Ty = new double[] { 1.0, 5.5, 5.5 };
-                //T = Hcart(T, Hypot(Diff(Tx), Diff(Ty))).CumSum();
+                //T = Hcat(T, Hypot(Diff(Tx), Diff(Ty))).CumSum();
                 //t = Linspace(0, T.Last(), 31);
                 //void PlotFun(int i)
                 //{
@@ -589,23 +589,23 @@ namespace ConsoleApp1.TrainingFiles
                 //    q1 = 3*dt*random.NextDouble() * Exp(-X.Last()/500);
                 //    s1 = s + q1*(i-1)*ds; ps1 = s1 > 0;
                 //    S1 = Mod(s1[ps1], L.Last());
-                //    Plot(Vcart(Interp1(L, Lx, S1), Interp1(L, Lx, S1 + 0.2)),
-                //         Vcart(Interp1(L, Ly, S1), Interp1(L, Ly, S1 + 0.2)),
+                //    Plot(Vcat(Interp1(L, Lx, S1), Interp1(L, Lx, S1 + 0.2)),
+                //         Vcat(Interp1(L, Ly, S1), Interp1(L, Ly, S1 + 0.2)),
                 //         "r", Linewidth: 2); Axis([-3.5, 11.5, -0.5, 8.5]);
 
                 //    PlotFun(1);
                 //    q2 = 3*dt*random.NextDouble();
                 //    s2 = s + q2*(i-1)*ds; ps2 = s2 > 0;
                 //    S2 = Mod(s2[ps2], L.Last());
-                //    Plot(Vcart(Interp1(L, Lx, S2), Interp1(L, Lx, S2 + 0.2)),
-                //         Vcart(Interp1(L, Ly, S2), Interp1(L, Ly, S2 + 0.2)),
+                //    Plot(Vcat(Interp1(L, Lx, S2), Interp1(L, Lx, S2 + 0.2)),
+                //         Vcat(Interp1(L, Ly, S2), Interp1(L, Ly, S2 + 0.2)),
                 //         "r", Linewidth: 2);
 
                 //    Plot(Tx, Ty, "k", Linewidth: 3);
                 //    s3 = t + 3*(i-1)*ds; ps3 = s3 > 0;
                 //    S3 = Mod(s3[ps3], T.Last());
-                //    Plot(Vcart(Interp1(T, Tx, S3), Interp1(T, Tx, S3 + 0.2)),
-                //         Vcart(Interp1(T, Ty, S3), Interp1(T, Ty, S3 + 0.2)),
+                //    Plot(Vcat(Interp1(T, Tx, S3), Interp1(T, Tx, S3 + 0.2)),
+                //         Vcat(Interp1(T, Ty, S3), Interp1(T, Ty, S3 + 0.2)),
                 //         "b", Linewidth: 2); Axis([-3.5, 11.5, -0.5, 8.5]);
 
                 //    X.Add(X.Last() + dt);

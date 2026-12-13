@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 
 namespace ConsoleApp1.TrainingFiles.Summary_and_Conclusion.Advanced_Problems_In_Mechanical_Engineering
@@ -14,11 +15,11 @@ namespace ConsoleApp1.TrainingFiles.Summary_and_Conclusion.Advanced_Problems_In_
                 ColVec t = Linspace(0, 2 * pi), c = Cos(t), s = Sin(t);
                 double L1 = 6, L2 = 8, R1 = 1, R2 = 2, M1 = 1, M2 = 8,
                     k = 10, g = 9.8, x1 = -5, x2 = 5, y1 = 10 - L1, y2 = 10 - L2, tn = 0, dt = 0.03;
-                RowVec st = Linspace(5, 25, 41), xs = Hcart(0, st, 30), ys = Hcart(0, Sin(pi * st) * 0.5, 0);
-                Matrix springcoord = Vcart(xs, ys), coord;
+                RowVec st = Linspace(5, 25, 41), xs = Hcat(0, st, 30), ys = Hcat(0, Sin(pi * st) * 0.5, 0);
+                Matrix springcoord = Vcat(xs, ys), coord;
 
 
-                ColVec yn = new double[] { pi / 3, 0, 0, 0 };
+                ColVec yn = [pi / 3, 0, 0, 0];
                 x1 = -5 + L1 * Sin(yn[0]); x2 = 5 + L2 * Sin(yn[1]);
                 y1 = 10 - L1 * Cos(yn[0]); y2 = 10 - L2 * Cos(yn[1]);
                 double theta = Atan2(y2 - y1, x2 - x1);
@@ -44,7 +45,7 @@ namespace ConsoleApp1.TrainingFiles.Summary_and_Conclusion.Advanced_Problems_In_
                     {-(g/L1+k/M1), k*L2/(M1*L1) },
                     {k*L1/(M2*L2), -(g/L2+k/M2) }
                 };
-                Func<double, ColVec, ColVec> dydt = (t, y) => Vcart(y[2..], A * y[..2]);
+                Func<double, ColVec, ColVec> dydt = (t, y) => [..y[2..], ..A * y[..2]];
 
                 byte[] Animfun(int i)
                 {
@@ -60,19 +61,16 @@ namespace ConsoleApp1.TrainingFiles.Summary_and_Conclusion.Advanced_Problems_In_
                         { f*Sin(theta), Cos(theta) }
                     };
                     coord = Rot * springcoord + Offset;
-                    spring.Xdata = coord[0, ..].T;
-                    spring.Ydata = coord[1, ..].T;
-                    B1.Xdata = R1 * c + x1; B1.Ydata = R1 * s + y1;
-                    B2.Xdata = R2 * c + x2; B2.Ydata = R2 * s + y2;
-                    P1.Xdata = new double[] { -5, x1 };
-                    P1.Ydata = new double[] { 10, y1 };
-                    P2.Xdata = new double[] { 5, x2 };
-                    P2.Ydata = new double[] { 10, y2 };
+                    (spring.Xdata, spring.Ydata) = (coord[0, ..].T, coord[1, ..].T);
+                    (B1.Xdata, B1.Ydata) = (R1 * c + x1, R1 * s + y1);
+                    (B2.Xdata, B2.Ydata) = (R2 * c + x2, R2 * s + y2);
+                    (P1.Xdata, P1.Ydata) = ([-5, x1], [10, y1]);
+                    (P2.Xdata, P2.Ydata) = ([5, x2], [10, y2]);
                     return GetFrame();
                 }
-                yn = new double[] { pi / 3, 0, 0, 0 }; tn = 0;
+                yn = [pi / 3, 0, 0, 0]; tn = 0;
                 AnimationMaker(Animfun, "string-pendulum1.gif", 30, 450);
-                yn = new double[] { 0, pi / 3, 0, 0 }; tn = 0;
+                yn = [0, pi / 3, 0, 0]; tn = 0;
                 AnimationMaker(Animfun, "string-pendulum2.gif", 30, 450);
             }
             /// </code>

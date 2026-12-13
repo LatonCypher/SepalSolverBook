@@ -386,7 +386,7 @@
             /// 
             /// 
             /// <header 3> Example: Non-Linear Regression with Confidence Shading </header 3>
-            /// Fitting single-exponential decay models to experimental measurements requires quantifying the uncertainty associated with the estimated curve. In this example, `Lsqcurvefit` computes optimal decay parameters, and the point-wise prediction error :math:`\sigma_y` is interpolated over the observation domain with `Interp1`. A continuous confidence region is constructed via closed-polygon vertex concatenation using `Vcart` and shaded using `Fill`.
+            /// Fitting single-exponential decay models to experimental measurements requires quantifying the uncertainty associated with the estimated curve. In this example, `Lsqcurvefit` computes optimal decay parameters, and the point-wise prediction error :math:`\sigma_y` is interpolated over the observation domain with `Interp1`. A continuous confidence region is constructed via closed-polygon vertex concatenation using `Vcat` and shaded using `Fill`.
             /// 
             /// <math>
             /// f(x; \mathbf{x}) = x_0 e^{x_1 x}

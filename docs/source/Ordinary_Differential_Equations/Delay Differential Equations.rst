@@ -153,7 +153,7 @@ Examples
    
       // Plot numerical result against exact analytical curve
       Scatter(T, Y, "ro", 10); HoldOn();
-      Plot(T = Vcart(Linspace(-pi, 0), T), Cos(T), "b-"); HoldOff();
+      Plot(T = Vcat(Linspace(-pi, 0), T), Cos(T), "b-"); HoldOff();
    
       Title("Neutral DDE: Comparison with Exact Solution cos(t)");
       Xlabel("Time t");

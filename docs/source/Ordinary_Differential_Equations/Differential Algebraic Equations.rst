@@ -367,7 +367,7 @@ Now we look at examples of index 2 DAEs
       double[] y0 = [1, 1, 0]; // only the differential variables need initial conditions
       var opts = Odeset(Stats: true);
       (ColVec T, Matrix Y) = Ode43a(Ercan, mass_f, y0, Linspace(0,1,21), opts);
-      Scatter(T, Hcart(Exp(T), Exp(T), -Exp(T).Div(2-T)), "o"); HoldOn();
+      Scatter(T, Hcat(Exp(T), Exp(T), -Exp(T).Div(2-T)), "o"); HoldOn();
       Plot(T, Y); HoldOff();
       Xlabel("Time t"); Ylabel("Solution x");
       Legend(["x_1_Exact", "x_2_Exact", "z_Exact", "x_1_NumSol", "x_2_NumSol", "z_NumSol"], MiddleRight);
@@ -525,7 +525,7 @@ Ouput
       SaveAs("Index_2-Pendulum-Problem-Ode43a.png");
    
       Console.WriteLine("\n\n");
-      Console.WriteLine(Hcart(T, Y));
+      Console.WriteLine(Hcat(T, Y));
    
    
    
@@ -696,7 +696,7 @@ Ouput
       Summary of statistics by Ode43a
               691 successful steps
               436 failed attempts
-              40854 function evaluations
+              40855 function evaluations
               1127 partial derivatives
               4085 LU decompositions
               28861 solutions of linear systems
@@ -779,7 +779,7 @@ The result is assessed using these errors
    double[] y0 = [0, 1, 1, 0, 1 - g], interval = Linspace(0, 6, 51);
    var opts = Odeset(Stats: true, RelTol: 1e-6);
    Matrix Mass = Diag([1, 1, 1, 1, 0]);
-   Matrix Error(Matrix Y) => Hcart(Abs(Y[.., 0].Pow(2) + Y[.., 1].Pow(2) - 1),
+   Matrix Error(Matrix Y) => Hcat(Abs(Y[.., 0].Pow(2) + Y[.., 1].Pow(2) - 1),
                                    Abs(Y[.., 0].Times(Y[.., 2]) + Y[.., 1].Times(Y[.., 3])));
    void ResultPloter(ColVec T, Matrix Y, int index)
    {
@@ -840,7 +840,7 @@ Ouput
    Summary of statistics by Ode43a
            871 successful steps
            50 failed attempts
-           34083 function evaluations
+           34084 function evaluations
            921 partial derivatives
            3654 LU decompositions
            24886 solutions of linear systems
@@ -848,7 +848,7 @@ Ouput
    Summary of statistics by Ode43a
            8772 successful steps
            66 failed attempts
-           284420 function evaluations
+           284424 function evaluations
            8838 partial derivatives
            35352 LU decompositions
            196017 solutions of linear systems

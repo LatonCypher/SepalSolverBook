@@ -76,7 +76,7 @@
             {
                 ColVec x = Linspace(0, 15, 200);
                 double a = 3.0;// Shape parameter
-                Plot(x, Hcart(GammaP(a, x), GammaQ(a, x)), Linewidth: 2);
+                Plot(x, Hcat(GammaP(a, x), GammaQ(a, x)), Linewidth: 2);
                 Title($"Regularized Gamma Functions (a={a})");
                 Legend(["GammaP", "GammaQ"]);
                 SaveAs("IncGamma.png");
@@ -120,7 +120,7 @@
                 // This will work perfectly for all values
                 ColVec y_gammaln = LnGamma(x);
                 
-                Plot(x, Hcart(y_gammaln, y_log_gamma), Linewidth: 2);
+                Plot(x, Hcat(y_gammaln, y_log_gamma), Linewidth: 2);
                 Title("LnGamma Function");
                 Xlabel("x"); Ylabel("Ln(Gamma(x))");
                 Legend(["gammaln(x)", "log(gamma(x)) - Note the break at x=171"]);

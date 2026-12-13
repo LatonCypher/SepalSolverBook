@@ -59,8 +59,8 @@ namespace ConsoleApp1.TrainingFiles
                     body.Y = y[0] - 0.5;
                     Spring.Ydata = Linspace(-3, y[0]-0.5, 321);
                     Marker.Ydata = my0 + y[0];
-                    plt.Xdata = Vcart(2, plt.Xdata + 0.02);
-                    plt.Ydata = Vcart(y[0] + 1, plt.Ydata);
+                    plt.Xdata = Vcat(2, plt.Xdata + 0.02);
+                    plt.Ydata = Vcat(y[0] + 1, plt.Ydata);
                     return GetFrame(800, 560);
                 }
                 AnimationMaker(AnimFunc, "Damper-Simulation.gif", 30, 600);
@@ -150,20 +150,20 @@ namespace ConsoleApp1.TrainingFiles
                     (vα, vβ) = PkTrans(θ); M = R * M;
                     Ta.X = t + offset; Ta.Y = vα;
                     Tb.X = t + offset; Tb.Y = vβ;
-                    Va.Ydata = Vcart(Va.Ydata, vα);
-                    Va.Xdata = Vcart(Va.Xdata, t);
-                    Vb.Ydata = Vcart(Vb.Ydata, vβ);
-                    Vb.Xdata = Vcart(Vb.Xdata, t);
+                    Va.Ydata = Vcat(Va.Ydata, vα);
+                    Va.Xdata = Vcat(Va.Xdata, t);
+                    Vb.Ydata = Vcat(Vb.Ydata, vβ);
+                    Vb.Xdata = Vcat(Vb.Xdata, t);
 
                     Tq.X = t + offset; Tq.Y = vq;
                     Td.X = t + offset; Td.Y = -vd;
-                    Vq.Ydata = Vcart(Vq.Ydata, vq);
-                    Vq.Xdata = Vcart(Vq.Xdata, t);
-                    Vd.Ydata = Vcart(Vd.Ydata, -vd);
-                    Vd.Xdata = Vcart(Vd.Xdata, t);
+                    Vq.Ydata = Vcat(Vq.Ydata, vq);
+                    Vq.Xdata = Vcat(Vq.Xdata, t);
+                    Vd.Ydata = Vcat(Vd.Ydata, -vd);
+                    Vd.Xdata = Vcat(Vd.Xdata, t);
 
-                    Vr.Ydata = Vcart(Vr.Ydata, vβ);
-                    Vr.Xdata = Vcart(Vr.Xdata, vα);
+                    Vr.Ydata = Vcat(Vr.Ydata, vβ);
+                    Vr.Xdata = Vcat(Vr.Xdata, vα);
 
                     Vs.X2 = vα; Vs.Y2 = vβ; Vra.X2 = vα; Vrb.Y2 = vβ;
                     Pra.Xdata = x = [vα, vα]; Pra.Ydata = y = [vβ, 0];
@@ -321,12 +321,12 @@ namespace ConsoleApp1.TrainingFiles
                         (ColVec X, ColVec Y) = BarsCoords[j];
                         (Bars[j].Xdata, Bars[j].Ydata) =
                             BarsTrans(AngPos_ip1[j], Points[j], X, Y);
-                        AngPlot[j].Xdata = Vcart(0, AngPlot[j].Xdata + 1.0/30);
-                        AngPlot[j].Ydata = Vcart(AngPos_ip1[j], AngPlot[j].Ydata);
-                        VelPlot[j].Xdata = Vcart(0, VelPlot[j].Xdata + 1.0/30);
-                        VelPlot[j].Ydata = Vcart(Vel[j], VelPlot[j].Ydata);
-                        AccPlot[j].Xdata = Vcart(0, AccPlot[j].Xdata + 1.0/30);
-                        AccPlot[j].Ydata = Vcart(Acc[j], AccPlot[j].Ydata);
+                        AngPlot[j].Xdata = Vcat(0, AngPlot[j].Xdata + 1.0/30);
+                        AngPlot[j].Ydata = Vcat(AngPos_ip1[j], AngPlot[j].Ydata);
+                        VelPlot[j].Xdata = Vcat(0, VelPlot[j].Xdata + 1.0/30);
+                        VelPlot[j].Ydata = Vcat(Vel[j], VelPlot[j].Ydata);
+                        AccPlot[j].Xdata = Vcat(0, AccPlot[j].Xdata + 1.0/30);
+                        AccPlot[j].Ydata = Vcat(Acc[j], AccPlot[j].Ydata);
                     }
                     return GetFrame(1000, 500);
                 }
@@ -409,10 +409,10 @@ namespace ConsoleApp1.TrainingFiles
                 double L1 = 1.0;     // length of pendulum 1 in m
                 double L2 = 0.5;     // length of pendulum 1 in m
                 ColVec t1 = Linspace(0, pi), t2 = t1 + pi,
-                    Bar1X = Vcart(0.1*Cos(t1), 0.1*Cos(t2) ),
-                    Bar1Y = Vcart(0.1*Sin(t1), 0.1*Sin(t2) - L1 ),
-                    Bar2X = Vcart(0.1*Cos(t1), 0.1*Cos(t2) ),
-                    Bar2Y = Vcart(0.1*Sin(t1), 0.1*Sin(t2) - L2 );
+                    Bar1X = Vcat(0.1*Cos(t1), 0.1*Cos(t2) ),
+                    Bar1Y = Vcat(0.1*Sin(t1), 0.1*Sin(t2) - L1 ),
+                    Bar2X = Vcat(0.1*Cos(t1), 0.1*Cos(t2) ),
+                    Bar2Y = Vcat(0.1*Sin(t1), 0.1*Sin(t2) - L2 );
 
 
                 //Dynamics of double pendulum
@@ -1055,8 +1055,8 @@ namespace ConsoleApp1.TrainingFiles
                     body.Y = y[0] - 0.5;
                     Spring.Ydata = Linspace(-3, y[0]-0.5, 321);
                     Marker.Ydata = my + y[0];
-                    plt.Xdata = Vcart(2, plt.Xdata + 0.02);
-                    plt.Ydata = Vcart(y[0] + 1, plt.Ydata);
+                    plt.Xdata = Vcat(2, plt.Xdata + 0.02);
+                    plt.Ydata = Vcat(y[0] + 1, plt.Ydata);
                     return GetFrame(800, 560);
                 }
                 AnimationMaker(AnimFunc, "Damper-Simulation.gif", 30, 600);
@@ -1101,8 +1101,8 @@ namespace ConsoleApp1.TrainingFiles
                 (ColVec T, Matrix Z, _) = Ode43a(dydt, Mass, y0, tspan, options);
                 ColVec X = Z["", 0], Y = Z["", 2], theta = Z["", 4];
                 ColVec s = Sin(theta), c = Cos(theta);
-                Matrix xvals = Hcart(X, X + L * c).T, 
-                    yvals = Hcart(Y, Y + L * s).T;
+                Matrix xvals = Hcat(X, X + L * c).T, 
+                    yvals = Hcat(Y, Y + L * s).T;
                 double xmin = xvals.Min()-1, ymin = yvals.Min()-1, 
                     xmax = xvals.Max()+1, ymax = yvals.Max()+1;
                 HoldOn();
@@ -1169,8 +1169,8 @@ namespace ConsoleApp1.TrainingFiles
                 (ColVec T, Matrix Z, _) = Ode45(dydt, y0, tspan, options);
                 ColVec X = Z["", 0], Y = Z["", 2], theta = Z["", 4];
                 ColVec s = Sin(theta), c = Cos(theta);
-                Matrix xvals = Hcart(X, X + L * c).T, 
-                    yvals = Hcart(Y, Y + L * s).T;
+                Matrix xvals = Hcat(X, X + L * c).T, 
+                    yvals = Hcat(Y, Y + L * s).T;
                 double xmin = xvals.Min()-1, ymin = yvals.Min()-1,
                     xmax = xvals.Max()+1, ymax = yvals.Max()+1;
                 HoldOn();
@@ -1231,8 +1231,8 @@ namespace ConsoleApp1.TrainingFiles
                 Console.WriteLine(Z);
                 ColVec X = Z["", 0], Y = Z["", 1], theta = Z["", 2];
                 ColVec s = Sin(theta), c = Cos(theta);
-                Matrix xvals = Hcart(X, X + L * c).T, 
-                    yvals = Hcart(Y, Y + L * s).T;
+                Matrix xvals = Hcat(X, X + L * c).T, 
+                    yvals = Hcat(Y, Y + L * s).T;
                 double xmin = xvals.Min()-1, ymin = yvals.Min()-1, 
                     xmax = xvals.Max()+1, ymax = yvals.Max()+1;
                 HoldOn();
@@ -1614,7 +1614,7 @@ namespace ConsoleApp1.TrainingFiles
         {
             // Add column of ones for the intercept
             ColVec ones = Ones(y.Numel);
-            Matrix A = Hcart(ones, X);
+            Matrix A = Hcat(ones, X);
 
             //Using ATAp = ATy to evaluate the parameters
             Matrix AT = A.T;

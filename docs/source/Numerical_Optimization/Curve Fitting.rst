@@ -411,20 +411,33 @@ Ouput
 
                                                Norm of      First-order 
     Iteration   Func-count       Resnorm          step       optimality 
-        0            5          1.7282e0                       3.5439e0 
-        1           11         8.0299e-1     2.5476e-1         1.4653e0 
-        2           17         5.3322e-1     2.3672e-1        2.9584e-1 
-        3           23         4.5477e-1     5.2676e-1        1.4544e-1 
-        4           29         2.7192e-1      2.0367e0        6.9345e-1 
-        5           35         1.1216e-1      3.0365e0        7.2821e-1 
-        6           41         5.6648e-3     4.2817e-1        9.2438e-2 
-        7           47         4.5361e-3     4.3231e-1        1.1712e-1 
-        8           53         4.0636e-3     3.5456e-1        9.4998e-2 
-        9           59         3.5630e-3     2.3244e-1        4.5998e-2 
-       10           65         3.4228e-3     1.0547e-1        9.8722e-3 
-       11           71         3.4161e-3     2.4285e-2        5.2712e-4 
-       12           77         3.4161e-3     2.0079e-3        3.6052e-6 
-       13           83         3.4161e-3     4.4841e-5        1.7781e-9 
+        0            5          1.7656e0                       3.5974e0 
+        1           11         8.1424e-1     2.5843e-1         1.4853e0 
+        2           17         5.3770e-1     2.3858e-1        2.9906e-1 
+        3           23         4.6038e-1     5.2170e-1        1.4328e-1 
+        4           29         2.7808e-1      2.0376e0        6.9100e-1 
+        5           35         1.2043e-1      3.1155e0        7.4366e-1 
+        6           41         6.1226e-3     5.4942e-1        7.5840e-2 
+        7           48         4.1409e-3     2.1829e-1        3.7139e-2 
+        8           55         3.8472e-3     1.6641e-1        2.0271e-2 
+        9           62         3.6887e-3     1.2314e-1        1.1806e-2 
+       10           68         3.6414e-3     2.6177e-1        5.1730e-2 
+       11           75         3.3871e-3     1.4141e-1        1.7546e-2 
+       12           82         3.3178e-3     1.0806e-1        1.0350e-2 
+       13           89         3.2774e-3     8.3933e-2        6.3875e-3 
+       14           95         3.2750e-3     1.8048e-1        2.9202e-2 
+       15          102         3.1994e-3     1.1122e-1        1.1192e-2 
+       16          109         3.1786e-3     8.3453e-2        6.3242e-3 
+       17          116         3.1675e-3     6.5074e-2        3.8400e-3 
+       18          123         3.1606e-3     5.2652e-2        2.5082e-3 
+       19          129         3.1585e-3     1.1095e-1        1.1035e-2 
+       20          136         3.1472e-3     7.2167e-2        4.4956e-3 
+       21          143         3.1439e-3     5.1986e-2        2.3235e-3 
+       22          149         3.1437e-3     8.4768e-2        6.1600e-3 
+       23          155         3.1417e-3     7.5199e-2        4.6914e-3 
+       24          161         3.1402e-3     3.0921e-2        7.6224e-4 
+       25          167         3.1401e-3     4.5999e-3        1.6608e-5 
+       26          173         3.1401e-3     1.6354e-4        2.0732e-8 
 
 .. figure:: images/Bi_Exponential_Fitting.gif
    :align: center
@@ -477,7 +490,7 @@ Bi-exponential sums are ill-conditioned because the basis vectors :math:`e^{\the
 
 Example: Non-Linear Regression with Confidence Shading
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Fitting single-exponential decay models to experimental measurements requires quantifying the uncertainty associated with the estimated curve. In this example, `Lsqcurvefit` computes optimal decay parameters, and the point-wise prediction error :math:`\sigma_y` is interpolated over the observation domain with `Interp1`. A continuous confidence region is constructed via closed-polygon vertex concatenation using `Vcart` and shaded using `Fill`.
+Fitting single-exponential decay models to experimental measurements requires quantifying the uncertainty associated with the estimated curve. In this example, `Lsqcurvefit` computes optimal decay parameters, and the point-wise prediction error :math:`\sigma_y` is interpolated over the observation domain with `Interp1`. A continuous confidence region is constructed via closed-polygon vertex concatenation using `Vcat` and shaded using `Fill`.
 
 
 .. math::

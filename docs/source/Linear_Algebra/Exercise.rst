@@ -348,4 +348,75 @@ and right-hand-side vector :math:`b`.
 3. Compare the numerical solution against the exact analytical solution
 :math:`T_{\text{exact}}(x, y) = \sin(\pi x)\sin(\pi y)` and report the
 maximum nodal error and solver runtime.
+Exercise 21: Fill-In Reduction Comparison on the Bucky Graph (Guided)
+---------------------------------------------------------------------
 
+Quantify how symmetric graph reorderings reduce nonzero fill-in during
+sparse Cholesky factorization :math:`A = L L^T` on the shifted
+Buckminsterfullerene adjacency matrix :math:`B = \text{Bucky}() + 4 I_{60}`.
+
+
+.. code-block:: csharp
+
+   // Step 1: Construct B = Bucky() + 4 * Speye(60) and compute the Reverse Cuthill-McKee
+   //         permutation r = Symrcm(B) and Approximate Minimum Degree permutation p = Symamd(B).
+
+   // Step 2: Form permuted sparse matrices R = B[r, r] and S = B[p, p], then call
+   //         MakeChol() on B, R, and S.
+
+   // Step 3: Compare the nonzero counts (nnz) of B.L_chol, R.L_chol, and S.L_chol,
+   //         and visualize the fill-in patterns using Spy(L, 1e-15).
+
+   // Step 4: Verify that S.L_chol * S.L_chol.T reconstructs S to within 1e-14.
+
+
+Exercise 22: Sparse LU Factorization and Partial Pivoting Verification
+----------------------------------------------------------------------
+
+Factor the unshifted Buckminsterfullerene matrix :math:`B = \text{Bucky}()` using
+``B.MakeLU()``. Extract the lower triangular factor ``L = B.L_lu``, upper
+triangular factor ``U = B.U_lu``, and pivot permutation ``pi = B.pi``.
+Verify the pivoted decomposition identity :math:`\|P B - L U\|_F < 10^{-14}`,
+solve :math:`B x = \mathbf{1}_{60}` using the sparse factors, and inspect the
+sparsity patterns of ``L`` and ``U`` with ``Spy``.
+
+Exercise 23: Scaling of Conjugate Gradient (ConjGrad) on Large SPD Systems (Guided)
+-----------------------------------------------------------------------------------
+
+Solve a large symmetric positive-definite tridiagonal system :math:`A x = b` of
+size :math:`N = 25\,000` assembled in coordinate (COO) format using SepalSolver's
+Conjugate Gradient solver (``ConjGrad``), and examine how condition number
+affects iteration count.
+
+
+.. code-block:: csharp
+
+   // Step 1: Assemble an N x N (N = 25000) SPD tridiagonal SparseMatrix A in COO format
+   //         with main diagonal entries d_i = 4.0 (well-conditioned) and off-diagonal
+   //         entries -1.0, and right-hand side b = Ones(N).
+
+   // Step 2: Time ConjGrad(A, b, 1e-8, 2000) using tic() and toc(), and compute the
+   //         relative residual norm ||A * x - b||_2 / ||b||_2.
+
+   // Step 3: Repeat the experiment with main diagonal entries d_i = 2.001 (ill-conditioned
+   //         discrete 1D Laplacian with large condition number) and compare the iteration
+   //         count and runtime against the well-conditioned case.
+
+
+Exercise 24: Solving Non-Symmetric Advection-Diffusion Systems with GenMinRes
+-----------------------------------------------------------------------------
+
+Discretize the 1D steady-state advection-diffusion equation
+:math:`-\nu u''(x) + c u'(x) = 1` on :math:`x \in [0, 1]` with
+:math:`u(0) = u(1) = 0`, diffusivity :math:`\nu = 0.01`, and advection speed
+:math:`c = 2.0` on an interior grid of :math:`N = 2000` nodes using upwind
+finite differences, yielding a non-symmetric tridiagonal ``SparseMatrix`` :math:`A`.
+
+Your workflow must:
+1. Assemble the non-symmetric :math:`2000 \times 2000` ``SparseMatrix`` :math:`A`
+and verify that :math:`\|A - A^T\|_F > 0` (confirming why ``ConjGrad`` is
+inapplicable).
+2. Solve :math:`A u = b` using ``GenMinRes(A, b, 1e-8, 2000)`` timed with
+``tic()`` and ``toc()``.
+3. Compare the iterative solution against a direct sparse solve and plot the
+boundary-layer profile :math:`u(x)` near :math:`x = 1`.

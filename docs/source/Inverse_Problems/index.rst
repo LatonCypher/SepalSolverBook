@@ -11,3 +11,5 @@ In this chapter, we will explore the mathematical foundations of inverse problem
 
 .. toctree::
 
+   Mathematical Foundations and Ill-Posedness
+   Linear Inverse Problems and Classical Regularization
