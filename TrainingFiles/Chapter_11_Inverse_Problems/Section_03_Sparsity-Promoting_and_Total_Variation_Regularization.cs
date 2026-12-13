@@ -28,10 +28,10 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
             /// <math>
             ///     x_{\text{TV}} = \arg\min_{x} \left\{ \frac{1}{2}\|A x - b_{\text{obs}}\|_2^2 + \lambda \sum_{i=1}^{n-1} \sqrt{(x_{i+1} - x_i)^2 + \beta^2} \right\}
             /// </math>
-            /// where :math:`\beta > 0` (e.g., :math:`\beta = 10^{-6}`) is a small Charbonnier smoothing parameter ensuring differentiability at zero jumps.
+            /// where :math:`\beta > 0` (e.g., :math:`\beta = 10^{-5}`) is a small Charbonnier smoothing parameter ensuring differentiability at zero jumps.
             ///
             /// **3. Iteratively Reweighted Least Squares (IRLS)**
-            /// Both :math:`L_1` and smoothed TV problems can be solved efficiently by solving a sequence of weighted :math:`L_2` Tikhonov subproblems where the diagonal weight matrix :math:`W^{(k)}` updates at each iteration :math:`k`:
+            /// Both :math:`L_1` (:math:`L = I`) and smoothed TV (:math:`L = D_1`) problems can be solved by solving a sequence of weighted :math:`L_2` Tikhonov subproblems where the diagonal weight matrix :math:`W^{(k)}` updates at each iteration :math:`k`:
             /// <math>
             ///     W_{ii}^{(k)} = \frac{1}{\sqrt{\left(L x^{(k)}\right)_i^2 + \beta^2}}, \qquad
             ///     \left(A^T A + \lambda L^T W^{(k)} L\right) x^{(k+1)} = A^T b_{\text{obs}}
@@ -50,38 +50,31 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 ColVec xGrid = Linspace(0, 1, n);
                 double h = 1.0 / (n - 1);
 
-                // Build blurring operator A
-                Matrix A = Zeros(n, n);
-                for (int i = 0; i < n; i++)
-                    for (int j = 0; j < n; j++)
-                        A[i, j] = h * Exp(-Pow((xGrid[i] - xGrid[j]) / 0.05, 2)) / (0.05 * Sqrt(pi));
+                // Build Gaussian blurring operator A
+                var (Xi, Xj) = Meshgrid(xGrid);
+                Matrix A = h * Exp(-((Xi - Xj) / 0.05).Pow(2)) / (0.05 * Sqrt(pi));
 
-                // Piecewise-constant blocky truth
+                // Piecewise-constant blocky truth using logical indexing
                 ColVec xTrue = Zeros(n);
-                for (int i = 0; i < n; i++)
-                {
-                    if (xGrid[i] > 0.2 && xGrid[i] < 0.45) xTrue[i] = 2.0;
-                    else if (xGrid[i] >= 0.45 && xGrid[i] < 0.75) xTrue[i] = 0.8;
-                }
-                ColVec noise = Randn(n);
-                ColVec bNoisy = A * xTrue + 0.015 * noise;
+                xTrue[(xGrid > 0.2) & (xGrid < 0.45)] = 2.0;
+                xTrue[(xGrid >= 0.45) & (xGrid < 0.75)] = 0.8;
 
-                // First-difference operator D1 of size (n-1) x n
-                Matrix D1 = Zeros(n - 1, n);
-                for (int i = 0; i < n - 1; i++) { D1[i, i] = -1.0; D1[i, i + 1] = 1.0; }
+                ColVec RandomNoise = Randn(n);
+                ColVec bNoisy = A * xTrue + 0.015 * RandomNoise;
+
+                // First-difference operator D1 via Diff(Eye(n))
+                Matrix D1 = Diff(Eye(n));
 
                 // Solve TV regularization via 15 iterations of IRLS
                 double lambda = 5e-4, beta = 1e-5;
                 ColVec xTV = Zeros(n);
                 Matrix AtA = A.T * A;
                 ColVec Atb = A.T * bNoisy;
-                ColVec ones = Ones(n - 1);
 
                 for (int iter = 0; iter < 15; iter++)
                 {
                     ColVec dx = D1 * xTV;
-                    ColVec w = ones.Div(Sqrt(dx.Pow(2) + beta * beta));
-                    Matrix W = Diag(w);
+                    Matrix W = Diag(1.0 / Sqrt(dx.Pow(2) + beta * beta));
                     xTV = Mldivide(AtA + lambda * (D1.T * W * D1), Atb);
                 }
 
@@ -90,13 +83,15 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 Plot(xGrid, xTV, "r-");
                 Legend(["True Blocky Profile", "Total Variation (IRLS)"]);
                 Title("Edge-Preserving Total Variation Inversion");
+                Xlabel("Spatial Position x");
+                Ylabel("Property Value");
                 HoldOff();
             }
             /// </code>
             /// </example>
             ///
             /// <example 2> Sparse Impulse Deconvolution via Box-Constrained L₁ Optimization (Fmincon)
-            /// Recover sparse non-negative arrival spikes using variable splitting :math:`x \ge 0` inside ``Fmincon``:
+            /// Recover sparse non-negative arrival spikes using :math:`x \ge 0` inside ``Fmincon`` (for general signed signals, split :math:`x = x^+ - x^-` with :math:`x^+, x^- \ge 0` and :math:`\|x\|_1 = \sum (x_i^+ + x_i^-)`):
             ///
             /// <code>
             {
@@ -106,17 +101,17 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 xSparseTrue[28] = 2.0;
                 xSparseTrue[41] = 4.2;
 
-                Matrix A = Randn(30, n);
-                A /= Sqrt(30.0);
-                ColVec noise = Randn(30);
-                ColVec bObs = A * xSparseTrue + 0.05 * noise;
+                Matrix A = Randn(30, n); A /= Sqrt(30.0);
+                ColVec RandomNoise = Randn(30);
+                ColVec bObs = A * xSparseTrue + 0.05 * RandomNoise;
 
                 double lam = 0.15;
                 Func<ColVec, double> obj = x => 0.5 * Pow((A * x - bObs).Norm(), 2) + lam * Sum(x);
 
                 // Non-negativity lower bound lb = 0 enforces |x_i| = x_i
-                var Output = Fmincon(obj, Zeros(n), lb: Zeros(n));
+                var Output = Bfgs(obj, Zeros(n), lb: Zeros(n));
                 ColVec xEst = Output.x;
+
                 Console.WriteLine($"Recovered spike at index 10: {xEst[10]:F3} (true: 3.500)");
                 Console.WriteLine($"Recovered spike at index 28: {xEst[28]:F3} (true: 2.000)");
                 Console.WriteLine($"Recovered spike at index 41: {xEst[41]:F3} (true: 4.200)");

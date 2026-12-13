@@ -52,17 +52,11 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 ColVec t = Linspace(-pi / 2 + h / 2, pi / 2 - h / 2, n);
 
                 // Construct discrete Shaw kernel matrix A_ij = (cos(t_i) + cos(t_j))^2 * (sin(u)/u)^2 * h
-                Matrix A = Zeros(n, n);
-                for (int i = 0; i < n; i++)
-                {
-                    for (int j = 0; j < n; j++)
-                    {
-                        double u = pi * (Sin(t[i]) + Sin(t[j]));
-                        double sinc = Abs(u) < 1e-12 ? 1.0 : Sin(u) / u;
-                        double c = Cos(t[i]) + Cos(t[j]);
-                        A[i, j] = c * c * sinc * sinc * h;
-                    }
-                }
+                var (Ti, Tj) = Meshgrid(t);
+                Matrix U = pi * (Sin(Ti) + Sin(Tj));
+                Matrix Sinc = Sin(U) / U;
+                Sinc[Abs(U) < 1e-12] = 1.0;
+                Matrix A = (Cos(Ti) + Cos(Tj)).Pow(2).Times(Sinc.Pow(2)) * h;
 
                 // True bimodal source signal and exact noise-free data
                 ColVec xTrue = 2.0 * Exp(-6.0 * (t - 0.8).Pow(2)) + Exp(-2.0 * (t + 0.5).Pow(2));

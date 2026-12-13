@@ -343,6 +343,7 @@ with initial pressure :math:`p(x, 0) = 300\text{ bar}`, constant bottomhole
 pressure at :math:`x = 0`, and no-flow boundary at :math:`x = 500\text{ m}`.
 
 Your workflow must:
+
 1. Implement the forward simulator using ``var (_, U) = Pdepe(...)`` returning
 concatenated transient pressures at two observation wells (:math:`x = 125\text{ m}`
 and :math:`x = 375\text{ m}`) over 10 days via ``Vcat``.
