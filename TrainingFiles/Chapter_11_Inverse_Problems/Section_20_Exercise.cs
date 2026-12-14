@@ -338,7 +338,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
             ///    ``Lsqcurvefit`` with ``lb: Repmat(5.0, 5)``, ``ub: Repmat(500.0, 5)``,
             ///    and an augmented prior penalty around ``Repmat(100.0, 5)``.
             ///    
-            /// 3. Compute the :math:`95\%` posterior confidence intervals for all five recovered
+            /// 3. Compute the :math:`95\%` posterior confidence intervals for all four recovered
             ///    permeabilities and plot the matched pressure histories against field observations
             ///    using ``Plot`` and ``Legend([...])``.
             ///

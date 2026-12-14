@@ -26,8 +26,12 @@
       "DocumentGroups": [
         {
           "DockedHeight": 456,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -36,15 +40,11 @@
               "RelativeDocumentMoniker": "TrainingFiles\\Chapter_11_Inverse_Problems\\Section_20_Exercise.cs",
               "ToolTip": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\SepalSolverBook\\TrainingFiles\\Chapter_11_Inverse_Problems\\Section_20_Exercise.cs",
               "RelativeToolTip": "TrainingFiles\\Chapter_11_Inverse_Problems\\Section_20_Exercise.cs",
-              "ViewState": "AgIAAEUBAAAAAAAAAAAAAEUBAABXAAAAAAAAAA==",
+              "ViewState": "AgIAAEgBAAAAAAAAAAAuwFQBAABXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-14T07:32:37.534Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
               "$type": "Document",
