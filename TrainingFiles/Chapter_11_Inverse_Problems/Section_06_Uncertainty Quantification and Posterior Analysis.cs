@@ -80,22 +80,17 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
             ///
             /// <code>
             {
-                int n = 40;
-                ColVec grid = Linspace(0, 1, n);
+                int n = 40, m = n - 2;
+                ColVec xGrid = Linspace(0, 1, n);
                 double h = 1.0 / (n - 1);
 
-                Matrix A = Zeros(n, n);
-                for (int i = 0; i < n; i++)
-                    for (int j = 0; j < n; j++)
-                        A[i, j] = h * Exp(-Pow((grid[i] - grid[j]) / 0.08, 2)) / (0.08 * Sqrt(pi));
-
-                Matrix D2 = Zeros(n - 2, n);
-                for (int i = 0; i < n - 2; i++)
-                {
-                    D2[i, i] = 1.0;
-                    D2[i, i + 1] = -2.0;
-                    D2[i, i + 2] = 1.0;
-                }
+                var (Xi, Xj) = Meshgrid(xGrid);
+                Matrix A = 12.5 * h/Sqrt(pi) * Exp(-((Xi - Xj) / 0.08).Pow(2));
+                
+                Matrix D2 = Zeros(m, n);
+                D2[(0..).Step(m + 1)] = 1;
+                D2[(m..).Step(m + 1)] = -2;
+                D2[((2 * m)..).Step(m + 1)] = 1;
 
                 double lambda = 0.05;
                 Matrix AtA = A.T * A;
@@ -105,9 +100,9 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 ColVec centerKernel = R[20, ..].T;
                 ColVec boundaryKernel = R[2, ..].T;
 
-                Plot(grid, centerKernel, "b-");
+                Plot(xGrid, centerKernel, "b-");
                 HoldOn();
-                Plot(grid, boundaryKernel, "r--");
+                Plot(xGrid, boundaryKernel, "r--");
                 Legend(["Center Averaging Kernel (i=20)", "Boundary Averaging Kernel (i=2)"]);
                 Title("Model Resolution Matrix Rows");
                 HoldOff();

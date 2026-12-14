@@ -1,6 +1,7 @@
 ﻿using ConsoleApp1;
 
 {
+    
     currenctdirectory = "C:\\Users\\lateef.a.kareem\\Documents";
     Writer.Run();
     {

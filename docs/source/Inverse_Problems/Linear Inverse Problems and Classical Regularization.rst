@@ -59,23 +59,15 @@ Applied Examples
       double h = 1.0 / (n - 1);
    
       // Gaussian blurring forward operator
-      Matrix A = Zeros(n, n);
-      for (int i = 0; i < n; i++)
-          for (int j = 0; j < n; j++)
-              A[i, j] = h * Exp(-Pow((xGrid[i] - xGrid[j]) / 0.08, 2)) / (0.08 * Sqrt(pi));
-   
+      var (Xi, Xj) = Meshgrid(xGrid);
+      Matrix A = (12.5 * h / Sqrt(pi)) * Exp(-(12.5 * (Xi - Xj)).Pow(2));
       ColVec xTrue = Sin(pi * xGrid) + 0.5 * Sin(3 * pi * xGrid);
       ColVec noise = Randn(n);
       ColVec bNoisy = A * xTrue + 0.02 * noise;
    
       // Build second-derivative finite-difference matrix D2 of size (n-2) x n
-      Matrix D2 = Zeros(n - 2, n);
-      for (int i = 0; i < n - 2; i++)
-      {
-          D2[i, i] = 1.0;
-          D2[i, i + 1] = -2.0;
-          D2[i, i + 2] = 1.0;
-      }
+      ColVec c = Ones(n - 2);
+      Matrix D2 = Diag(c) + Diag(-2*c, 1) + Diag(c, 2);
    
       double lambda = 0.05;
       // Solve stacked least-squares problem: [A; lambda * D2] * x = [bNoisy; 0]
@@ -100,7 +92,7 @@ Ouput
    
    .. terminal::
    
-      Smooth Tikhonov Relative Error: 0.0833
+      ⚠️ Runtime Error: Matrices dimensions must be the same
 
 
 .. admonition:: Example 2 :  L-Curve Sweep for Optimal Regularization Parameter Selection

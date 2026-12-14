@@ -6,10 +6,12 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
     {
         public static void Run()
         {
-            /// <BookContent> /// 
-            /// Inverse problems play a central role in scientific computing and engineering, where internal system parameters or governing causes must be determined from indirect, observable effects. While forward modeling predicts physical measurements from known model properties, inverse modeling deduces unknown parameters, initial states, or boundary configurations from experimental or field observations. In SepalSolver, we provide robust numerical methods and optimization routines to formulate and solve these challenging problems./// 
-            /// Inverse problems arise across numerous domains, including subsurface characterization, non-destructive testing, medical imaging, and parameter identification in complex dynamical systems. Because these problems are inherently ill-posed—often suffering from non-uniqueness and extreme sensitivity to measurement noise—effective regularization and stable numerical schemes are essential to recover reliable, physically meaningful solutions./// 
-            /// In this chapter, we will explore the mathematical foundations of inverse problems, techniques for ill-posedness and regularization, and their practical implementations in SepalSolver through hands-on engineering examples./// 
+            /// <BookContent>
+            /// Inverse problems sit at the heart of scientific computing and engineering: given indirect, noisy measurements of a physical system, recover the hidden internal parameters, initial states, or boundary conditions that produced them. Whereas **forward modeling** maps known causes to observable effects through a governing mathematical operator, **inverse modeling** reverses that mapping—turning field data, sensor readings, or experimental logs into quantitative physical insight.
+            ///
+            /// From subsurface reservoir characterization and medical tomography to non-destructive structural testing and parameter identification in differential equations, inverse problems are typically **ill-posed** in the sense of Hadamard: solutions may fail to exist, fail to be unique, or amplify tiny measurement errors by orders of magnitude. Naive matrix inversion or unregularized least-squares fitting therefore breaks down rapidly in the presence of realistic noise, demanding principled regularization and numerically stable solvers.
+            ///
+            /// In this chapter, we develop the mathematical foundations of discrete inverse problems and implement practical solution workflows in SepalSolver. We examine singular-value diagnostics and ill-conditioning, quadratic Tikhonov and edge-preserving Total Variation regularization, principled parameter selection via the L-curve, and nonlinear parameter estimation for dynamical systems governed by ODEs and PDEs.
             /// </BookContent>
         }
     }

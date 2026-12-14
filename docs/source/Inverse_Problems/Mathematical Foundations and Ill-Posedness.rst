@@ -80,7 +80,8 @@ Ouput
    
    .. terminal::
    
-      ⚠️ Runtime Error: Unable to cast object of type 'System.Double[,]' to type 'System.Double[]'.
+      Condition number of A: 4.6150E+007
+      Relative error (naive): 2.3358E-012
 
 
 .. admonition:: Example 2 :  Inspecting the Discrete Picard Condition via SVD
