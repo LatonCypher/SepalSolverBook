@@ -107,6 +107,53 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
             /// </code>
             /// </example>
             ///
+            /// <example 3> MultiZone History Matching.
+            /// Here is an example of history matching a multi-zone reservoir permeability model using ``Lsqcurvefit`` with PDE forward modeling via ``Pdepe``:
+            /// 
+            /// <code>
+            {
+                ColVec ReservoirSimulator(ColVec Perm, ColVec indvar)
+                {
+                    double L = 500;
+                    ColVec x = Linspace(0, L, 5);
+                    double dx = L / 4;
+                    double pref = 1.00;
+                    double ct = 1e-5;
+                    double BHP = 100;
+                    double alpha = 8.527e-3; // Metric Darcy unit conversion (mD, cP, bar, m, days)
+
+                    double[] Porosity = [0.25, 0.23, 0.24, 0.21];
+                    double K(double x) => Perm[Min(3, (int)(x / dx))];
+                    double Phi(double x) => Porosity[Min(3, (int)(x / dx))];
+                    double Mu(double p) => 2.02 * (1 + 1e-6 * (p - pref));
+                    ColVec t = Linspace(0, 5, 11); // Time output points: 0 to 10 days
+
+                    (ColVec T, Matrix P) = Pdepe(
+                        m: 0, // Cartesian geometry
+                        pdefun: (x, t, p, dpdx) => (Phi(x) * ct, alpha * K(x) / Mu(p) * dpdx, 0),
+                        icfun: x => 300, // Initial reservoir pressure: 300 bar
+                        bcfun: (xl, pl, xr, pr, t) => (pl - BHP, 0, 0, 1), // Left: P = 100 bar; Right: no-flow (dp/dx = 0)
+                        x: x,
+                        t: t);
+
+                    return Vcat(P[.., 1],  // Pressure at x = 125 m (bar)
+                                P[.., 3]); // Pressure at x = 375 m (bar)
+                }
+                rgnseed = 96;
+                ColVec Permeability = [250, 270, 130, 270];
+                double noiseStd = 1.0; // Measurement noise std dev in bar
+                ColVec indvar = Linspace(0, 21, 22);
+                ColVec Noise = Randn(22);
+                ColVec MeasuredPressure = ReservoirSimulator(Permeability, indvar) + noiseStd * Noise;
+                var opts = OptimSet(Display: true);
+                var output = Lsqcurvefit(ReservoirSimulator, Repmat(100, 4), indvar, MeasuredPressure,
+                    null, null, Repmat(5, 4), Repmat(500, 4), opts);
+                Plot(indvar, MeasuredPressure); HoldOn();
+                Plot(indvar, output.y_hat);
+                SaveAs("HistoryMatching.png");
+            }
+            /// </code>
+            /// </example>
             /// </BookContent>
         }
     }

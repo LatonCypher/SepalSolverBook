@@ -111,3 +111,4 @@ Content
    Numerical_Optimization/index
    Partial_Differential_Equations/index
    Inverse_Problems/index
+   Neural_Networks/index

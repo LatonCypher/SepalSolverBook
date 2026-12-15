@@ -1,7 +1,7 @@
 ﻿using ConsoleApp1;
+using Tensorflow;
 
 {
-    
     currenctdirectory = "C:\\Users\\lateef.a.kareem\\Documents";
     Writer.Run();
     {

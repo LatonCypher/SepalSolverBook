@@ -349,8 +349,8 @@ concatenated transient pressures at two observation wells (:math:`x = 125\text{ 
 and :math:`x = 375\text{ m}`) over 10 days via ``Vcat``.
 
 2. Invert for the 4 zone permeabilities from noisy well-gauge data using
-``Lsqcurvefit`` with ``lb: Repmat(5.0, 5)``, ``ub: Repmat(500.0, 5)``,
-and an augmented prior penalty around ``Repmat(100.0, 5)``.
+``Lsqcurvefit`` with ``lb: Repmat(5.0, 4)``, ``ub: Repmat(500.0, 4)``,
+and an augmented prior penalty around ``Repmat(100.0, 4)``.
 
 3. Compute the :math:`95\%` posterior confidence intervals for all four recovered
 permeabilities and plot the matched pressure histories against field observations
