@@ -238,7 +238,7 @@ Ouput
       Summary of statistics by Ode43a
               305 successful steps
               90 failed attempts
-              7766 function evaluations
+              7765 function evaluations
               395 partial derivatives
               1551 LU decompositions
               3829 solutions of linear systems
@@ -832,7 +832,7 @@ Ouput
    Summary of statistics by Ode43a
            1082 successful steps
            47 failed attempts
-           32153 function evaluations
+           32152 function evaluations
            1129 partial derivatives
            4516 LU decompositions
            20845 solutions of linear systems

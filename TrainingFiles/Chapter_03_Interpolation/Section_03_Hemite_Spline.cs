@@ -131,10 +131,8 @@
                     for (int i = 0; i < xq.Length; i++)
                     {
                         while (xq[i] > x[j]) j++;
-
                         double x0 = x[j-1], x1 = x[j], y0 = y[j-1], y1 = y[j], m0 = dy[j-1], m1 = dy[j];
                         double dx = x1 - x0, t = (xq[i] - x0) / dx, t2 = t * t, t3 = t2 * t;
-
                         double h00 = 2 * t3 - 3 * t2 + 1,
                                h10 = t3 - 2 * t2 + t,
                                h01 = -2 * t3 + 3 * t2,

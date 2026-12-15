@@ -112,6 +112,30 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
             /// 
             /// <code>
             {
+                double[] HermiteFun(double[] x, double[] y, double[] xq)
+                {
+                    var N = Enumerable.Range(0, x.Length - 2);
+                    double[] dy = [(y[1] - y[0]) / (x[1] - x[0]),
+            ..N.Select(n=>(y[n+2] - y[n]) / (x[n+2] - x[n])),
+                       (y[^1] - y[^2]) / (x[^1] - x[^2])];
+                    double[] yq = new double[xq.Length];
+                    int j = 1;
+                    for (int i = 0; i < xq.Length; i++)
+                    {
+                        while (xq[i] > x[j]) j++;
+
+                        double x0 = x[j - 1], x1 = x[j], y0 = y[j - 1], y1 = y[j], m0 = dy[j - 1], m1 = dy[j];
+                        double dx = x1 - x0, t = (xq[i] - x0) / dx, t2 = t * t, t3 = t2 * t;
+
+                        double h00 = 2 * t3 - 3 * t2 + 1,
+                               h10 = t3 - 2 * t2 + t,
+                               h01 = -2 * t3 + 3 * t2,
+                               h11 = t3 - t2;
+                        yq[i] = h00 * y0 + h10 * dx * m0 + h01 * y1 + h11 * dx * m1;
+                    }
+                    return yq;
+                }
+
                 ColVec ReservoirSimulator(ColVec Perm, ColVec indvar)
                 {
                     double L = 500;
@@ -148,9 +172,21 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 var opts = OptimSet(Display: true);
                 var output = Lsqcurvefit(ReservoirSimulator, Repmat(100, 4), indvar, MeasuredPressure,
                     null, null, Repmat(5, 4), Repmat(500, 4), opts);
-                Plot(indvar, MeasuredPressure); HoldOn();
-                Plot(indvar, output.y_hat);
-                SaveAs("HistoryMatching.png");
+
+                double[] t = [.. indvar[..11]],
+                    y = [.. output.y_hat[..11]],
+                    tq = Linspace(t[0], t[^1]);
+
+                Subplot(2, 1, 0);
+                Scatter(t, MeasuredPressure[..11], "fob", 10); HoldOn();
+                Plot(tq, HermiteFun(t, y, tq), Linewidth: 3);
+                Title("Reservoir Pressure Data at 125m");
+                Subplot(2, 1, 1);
+                y = [.. output.y_hat[11..]];
+                Scatter(t, MeasuredPressure[11..], "fob", 10); HoldOn();
+                Plot(tq, HermiteFun(t, y, tq), Linewidth: 3);
+                Title("Reservoir Pressure Data at 375m");
+                SaveAs("HistoryMatching.png", 600, 800);
             }
             /// </code>
             /// </example>
