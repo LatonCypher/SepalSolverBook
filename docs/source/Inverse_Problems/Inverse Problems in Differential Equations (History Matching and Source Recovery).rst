@@ -53,10 +53,10 @@ Applied Examples
               -k[0] * y[0],
               k[0] * y[0] - k[1] * y[1],
               k[1] * y[1]],
-              [0.0, tSample.Max()], y0);
+              y0, [0.0, tSample.Max()]);
    
           // Evaluate species B onto measurement timestamps
-          return Deval(sol, tSample);
+          return Deval(sol, tSample)[.., 1];
       };
    
       // Generate synthetic noisy observations of B(t)
@@ -64,16 +64,15 @@ Applied Examples
       ColVec bObs = forwardB([1.2, 0.4], tMeas) + 0.015 * noise;
    
       // Invert for [k1, k2] from initial guess [0.5, 0.8]
-      var Output = Lsqcurvefit(forwardB, [0.5, 0.8], tMeas, bObs, lb: [0.01, 0.01], ub: [5.0, 5.0]);
+      var Output = Lsqcurvefit((x, indvar) => forwardB(x, indvar), [0.5, 0.8], tMeas, bObs, lb: [0.01, 0.01], ub: [5.0, 5.0]);
       ColVec kEst = Output.x;
       Console.WriteLine($"Recovered kinetics: k1 = {kEst[0]:F4} (true 1.2), k2 = {kEst[1]:F4} (true 0.4)");
    
-      Plot(tMeas, bObs, "ko");
-      HoldOn();
-      Plot(tMeas, forwardB(kEst, tMeas), "b-");
+      Scatter(tMeas, bObs, "fko"); HoldOn();
+      Plot(tMeas, forwardB(kEst, tMeas), "b-"); HoldOff();
       Legend(["Measured B(t)", "Calibrated ODE Trajectory"]);
-      Title("Kinetic Rate Identification from Partial Observations");
-      HoldOff();
+      Title("Kinetic_Rate_Identification_from_Partial_Observations");
+      SaveAs("Kinetic_Rate_Identification_from_Partial_Observations.png");
    
    
    
@@ -83,7 +82,12 @@ Ouput
    
    .. terminal::
    
-      ⚠️ Runtime Error: Vectors must have the same length
+      Recovered kinetics: k1 = 1.2254 (true 1.2), k2 = 0.3967 (true 0.4)
+   
+   .. figure:: images/Kinetic_Rate_Identification_from_Partial_Observations.png
+      :align: center
+      :alt: Kinetic_Rate_Identification_from_Partial_Observations.png
+   
 
 
 .. admonition:: Example 2 :  Recovering Spatially Varying Thermal Diffusivity in a 1D Rod via Pdepe
@@ -131,5 +135,5 @@ Ouput
    
    .. terminal::
    
-      Inverted conductivities: [1.000, 1.000, 1.000]
+      ⚠️ Runtime Error: Illegal value at parameter 4
 

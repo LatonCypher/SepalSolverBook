@@ -112,15 +112,15 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
             /// 
             /// <code>
             {
-                double[] HermiteFun(double[] x, double[] y, double[] xq)
+                ColVec HermiteFun(ColVec x, ColVec y, ColVec xq)
                 {
-                    var N = Enumerable.Range(0, x.Length - 2);
+                    var N = Enumerable.Range(0, x.Numel - 2);
                     double[] dy = [(y[1] - y[0]) / (x[1] - x[0]),
-            ..N.Select(n=>(y[n+2] - y[n]) / (x[n+2] - x[n])),
-                       (y[^1] - y[^2]) / (x[^1] - x[^2])];
-                    double[] yq = new double[xq.Length];
+                                    ..N.Select(n=>(y[n+2] - y[n]) / (x[n+2] - x[n])),
+                                   (y[^1] - y[^2]) / (x[^1] - x[^2])];
+                    double[] yq = new double[xq.Numel];
                     int j = 1;
-                    for (int i = 0; i < xq.Length; i++)
+                    for (int i = 0; i < xq.Numel; i++)
                     {
                         while (xq[i] > x[j]) j++;
 
@@ -135,8 +135,8 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                     }
                     return yq;
                 }
-
-                ColVec ReservoirSimulator(ColVec Perm, ColVec indvar)
+                int[] idx = [1, 3]; // Pressure measurement locations (125m and 375m)
+                Matrix ReservoirSimulator(ColVec Perm, ColVec t)
                 {
                     double L = 500;
                     ColVec x = Linspace(0, L, 5);
@@ -150,7 +150,6 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                     double K(double x) => Perm[Min(3, (int)(x / dx))];
                     double Phi(double x) => Porosity[Min(3, (int)(x / dx))];
                     double Mu(double p) => 2.02 * (1 + 1e-6 * (p - pref));
-                    ColVec t = Linspace(0, 5, 11); // Time output points: 0 to 10 days
 
                     (ColVec T, Matrix P) = Pdepe(
                         m: 0, // Cartesian geometry
@@ -160,30 +159,28 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                         x: x,
                         t: t);
 
-                    return Vcat(P[.., 1],  // Pressure at x = 125 m (bar)
-                                P[.., 3]); // Pressure at x = 375 m (bar)
+                    return P[.., idx]; // Pressure at x = 375 m (bar)
                 }
                 rgnseed = 96;
                 ColVec Permeability = [250, 270, 130, 270];
                 double noiseStd = 1.0; // Measurement noise std dev in bar
-                ColVec indvar = Linspace(0, 21, 22);
-                ColVec Noise = Randn(22);
-                ColVec MeasuredPressure = ReservoirSimulator(Permeability, indvar) + noiseStd * Noise;
+                ColVec t = Linspace(0, 5, 11); // Time output points: 0 to 10 days
+                Matrix Noise = Randn(11, 2);
+                Matrix MeasuredPressure = ReservoirSimulator(Permeability, t) + noiseStd * Noise;
                 var opts = OptimSet(Display: true);
-                var output = Lsqcurvefit(ReservoirSimulator, Repmat(100, 4), indvar, MeasuredPressure,
+                var output = Lsqcurvefit(ReservoirSimulator, Repmat(100, 4), t, MeasuredPressure,
                     null, null, Repmat(5, 4), Repmat(500, 4), opts);
 
-                double[] t = [.. indvar[..11]],
-                    y = [.. output.y_hat[..11]],
+                double[] y = [.. output.y_hat[.., 0]],
                     tq = Linspace(t[0], t[^1]);
 
                 Subplot(2, 1, 0);
-                Scatter(t, MeasuredPressure[..11], "fob", 10); HoldOn();
+                Scatter(t, MeasuredPressure[.., 0], "fob", 10); HoldOn();
                 Plot(tq, HermiteFun(t, y, tq), Linewidth: 3);
                 Title("Reservoir Pressure Data at 125m");
                 Subplot(2, 1, 1);
-                y = [.. output.y_hat[11..]];
-                Scatter(t, MeasuredPressure[11..], "fob", 10); HoldOn();
+                y = [.. output.y_hat[.., 1]];
+                Scatter(t, MeasuredPressure[.., 1], "fob", 10); HoldOn();
                 Plot(tq, HermiteFun(t, y, tq), Linewidth: 3);
                 Title("Reservoir Pressure Data at 375m");
                 SaveAs("HistoryMatching.png", 600, 800);

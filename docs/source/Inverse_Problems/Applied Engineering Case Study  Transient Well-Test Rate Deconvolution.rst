@@ -155,5 +155,5 @@ Ouput
    
    .. terminal::
    
-      Matched Permeabilities (mD): k1=500.00, k2=414.85, k3=5.00
+      Matched Permeabilities (mD): k1=9.05, k2=23.63, k3=500.00
 

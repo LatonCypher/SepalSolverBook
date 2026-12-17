@@ -9,8 +9,8 @@
       "ConsoleApp1/1.0.0": {
         "dependencies": {
           "Microsoft.CodeAnalysis.CSharp.Scripting": "5.12.0",
-          "SepalSolver": "1.3.7.3",
-          "SepalSolver.PlotLib": "1.3.7.3"
+          "SepalSolver": "1.3.8.3",
+          "SepalSolver.PlotLib": "1.3.8.3"
         },
         "runtime": {
           "ConsoleApp1.dll": {}
@@ -1370,7 +1370,7 @@
           }
         }
       },
-      "SepalSolver/1.3.7.3": {
+      "SepalSolver/1.3.8.3": {
         "dependencies": {
           "Highs.Native": "1.16.1",
           "MKL.NET": "1.7.0",
@@ -1390,13 +1390,13 @@
         },
         "runtime": {
           "lib/net10.0/SepalSolver.dll": {
-            "assemblyVersion": "1.3.7.3",
-            "fileVersion": "1.3.7.3",
+            "assemblyVersion": "1.3.8.3",
+            "fileVersion": "1.3.8.3",
             "localPath": "SepalSolver.dll"
           }
         }
       },
-      "SepalSolver.PlotLib/1.3.7.3": {
+      "SepalSolver.PlotLib/1.3.8.3": {
         "dependencies": {
           "CSharpMath": "0.5.1",
           "CSharpMath.SkiaSharp": "0.5.1",
@@ -1404,12 +1404,12 @@
           "Magick.NET-Q16-AnyCPU": "14.17.1",
           "Magick.NET.Core": "14.17.1",
           "ScottPlot": "5.1.59",
-          "SepalSolver": "1.3.7.3"
+          "SepalSolver": "1.3.8.3"
         },
         "runtime": {
           "lib/net10.0/SepalSolver.PlotLib.dll": {
-            "assemblyVersion": "1.3.7.3",
-            "fileVersion": "1.3.7.3",
+            "assemblyVersion": "1.3.8.3",
+            "fileVersion": "1.3.8.3",
             "localPath": "SepalSolver.PlotLib.dll"
           }
         }
@@ -1986,19 +1986,19 @@
       "path": "scottplot/5.1.59",
       "hashPath": "scottplot.5.1.59.nupkg.sha512"
     },
-    "SepalSolver/1.3.7.3": {
+    "SepalSolver/1.3.8.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-W0GJRp3mO/P2+A61dbaO6LGUriDN1ygPdqhDHvy5JpPItr+x8GpCfmKij+3SBaT1lBQVaaFHzSoesx73cFL88w==",
-      "path": "sepalsolver/1.3.7.3",
-      "hashPath": "sepalsolver.1.3.7.3.nupkg.sha512"
+      "sha512": "sha512-TrBnYdUyFDx+wsbUay3Uf+R+TpOE7Pm7ih4p/ukBTYznokiXxX9P+luD/uYu4uVl10TT+kqZXVWzeL6hj6p15w==",
+      "path": "sepalsolver/1.3.8.3",
+      "hashPath": "sepalsolver.1.3.8.3.nupkg.sha512"
     },
-    "SepalSolver.PlotLib/1.3.7.3": {
+    "SepalSolver.PlotLib/1.3.8.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-kX3kBl9jStH0LFQLYkSVwt0m1X7p6ZfW2ZvRLZhfJOP0hNL1XLIb36Q6ExAm081GDrv2JNTEyKgeMCnXp6nBog==",
-      "path": "sepalsolver.plotlib/1.3.7.3",
-      "hashPath": "sepalsolver.plotlib.1.3.7.3.nupkg.sha512"
+      "sha512": "sha512-t3Sja7ku5LKLjvFoaqmw3TcSX36ylqWCn/NigikCAuSZTS5Z6s/PKsBQPUllgyN6C6kvPUibMklFOdWs0jDz3g==",
+      "path": "sepalsolver.plotlib/1.3.8.3",
+      "hashPath": "sepalsolver.plotlib.1.3.8.3.nupkg.sha512"
     },
     "Serilog/2.10.0": {
       "type": "package",

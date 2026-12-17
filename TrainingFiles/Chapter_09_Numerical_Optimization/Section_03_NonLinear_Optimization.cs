@@ -181,11 +181,83 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
                 ColVec lb = [-2.0, -2.0], ub = [2.0, 2.0];
 
                 // Configure GA options
-                var opts = OptimSet(PopulationSize: 100, MaxIter: 200);
+
+                var opts = OptimSet(
+                    Display: true,
+                    PopulationSize: 80,
+                    MaxIter: 150,
+                    MaxFunEvals: 80 * 150,
+                    MaxStallGenerations: 30,
+                    FuncTol: 1e-6
+                );
+
+                var (xBest, isConverged, fval, ineq, eq) = Ga(fun,lb, ub,   options: opts);
 
                 // Solve for global minimum within bounds
-                var result = Ga(fun, lb: lb, ub: ub, options: opts);
-                Console.WriteLine($"x = {result.x.T}");
+                Console.WriteLine($"\nConverged: {isConverged}");
+                Console.WriteLine($"Best x:    [{xBest[0]:F6}, {xBest[1]:F6}]  (Exact: [1, 1])");
+                Console.WriteLine($"Best f(x): {fval:F6}                 (Exact: 0)");
+                
+            }
+            /// </code>
+            /// </example>
+            /// 
+            ////// <example 7> Constrained Global Optimization with Genetic Algorithm
+            ///
+            /// When optimization variables are subject to nonlinear inequality constraints
+            /// g(x) &lt;= 0, the Genetic Algorithm (GA) enforces feasibility via direct
+            /// constraint-domination ranking—evaluating the objective only on feasible
+            /// candidates and driving the population toward the active constraint boundary
+            /// without requiring derivatives or penalty-weight tuning.
+            ///
+            /// <math>
+            ///     \min_{x_0, x_1} \; (x_0 - 2)^2 + (x_1 - 1)^2
+            /// </math>
+            /// <math>
+            ///     g_0(x) = x_0^2 + x_1^2 - 1 \le 0, \quad g_1(x) = x_0 - 2x_1^2 - 0.5 \le 0
+            /// </math>
+            /// <math>
+            ///     -2.0 \le x_0 \le 3.0, \quad -2.0 \le x_1 \le 3.0
+            /// </math>
+            ///
+            /// <code>
+            {
+                // Define the objective function: squared distance to (2, 1)
+                static double fun(ColVec x) => Pow(x[0] - 2.0, 2) + Pow(x[1] - 1.0, 2);
+
+                // Define nonlinear inequality constraints: g(x) <= 0
+                static ColVec funInEq(ColVec x) =>
+                [
+                    x[0] * x[0] + x[1] * x[1] - 1.0,      // Inside unit circle
+                    x[0] - 2.0 * x[1] * x[1] - 0.5        // Left of parabola
+                ];
+
+                ColVec lb = [-2.0, -2.0], ub = [3.0, 3.0];
+
+                // Configure GA options
+                var opts = OptimSet(
+                    Display: true,
+                    PopulationSize: 80,
+                    MaxIter: 150,
+                    MaxFunEvals: 80 * 150,
+                    MaxStallGenerations: 30,
+                    FuncTol: 1e-6
+                );
+
+                // Solve for constrained global minimum within bounds
+                var (xBest, isConverged, fval, ineq, eq) = Ga(
+                    fun,
+                    lb,
+                    ub,
+                    funInEq: funInEq,
+                    options: opts
+                );
+
+                Console.WriteLine($"\nConverged: {isConverged}");
+                Console.WriteLine($"Best x:    [{xBest[0]:F6}, {xBest[1]:F6}]  (Exact: [0.894427, 0.447214])");
+                Console.WriteLine($"Best f(x): {fval:F6}                 (Exact: 1.527864)");
+                Console.WriteLine($"g0(x):     {ineq[0]:E3}  (<= 0)");
+                Console.WriteLine($"g1(x):     {ineq[1]:E3}  (<= 0)");
             }
             /// </code>
             /// </example>

@@ -70,7 +70,7 @@ Ouput
    
    .. terminal::
    
-       midvoltage = 1.0365000000000002
+       midvoltage = 1.0364999999999998
 
 
 .. admonition:: Example 2 :  Structural Deformation Mapping
@@ -179,7 +179,7 @@ Ouput
    .. terminal::
    
       Interpolation by Polynomial Fitting
-      Specific volume at T = 1350 and P = 0.0373 is 28.05358118503139
+      Specific volume at T = 1350 and P = 0.0373 is 28.05358118503137
       Interpolation by Bilinear Interpolation
       Specific volume at T = 1350 and P = 0.0373 is 20.413475
       Interpolation by Polynomial Fitting-Using Narrow Region

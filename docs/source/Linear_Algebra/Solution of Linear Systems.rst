@@ -183,7 +183,7 @@ Ouput
 
 .. terminal::
 
-   m = 0.8099999999999999, e = 6.700000000000002
+   m = 0.8100000000000002, e = 6.699999999999978
 
 .. figure:: images/LeastSquare-Solution.png
    :align: center

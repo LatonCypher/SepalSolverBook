@@ -51,7 +51,7 @@ Ouput
    
    .. terminal::
    
-      Coefficients: [1.0000, 0.0000, 0.0000]
+      Coefficients: [1.0000, -0.0000, 0.0000]
    
    .. figure:: images/Polyfit_Example1.png
       :align: center
@@ -81,7 +81,7 @@ Ouput
    
    .. terminal::
    
-      Spring Constant k: 99.80000000000003 N/m
+      Spring Constant k: 99.8 N/m
 
 
 .. admonition:: Example 3 :  Handling Noise in Experimental Data 
@@ -106,7 +106,7 @@ Ouput
    
    .. terminal::
    
-      Quadratic term (should be small): -0.04285714285714191
+      Quadratic term (should be small): -0.04285714285714312
 
 Usage Warning
 ^^^^^^^^^^^^^
@@ -155,9 +155,9 @@ Ouput
    .. terminal::
    
       Linear fit : [6.0000, -2.0000] 
-      Residual: 1008.4903581267214
+      Residual: 1008.4903581267222
       Quaratic fit : [1.0000,-0.0000,5.0000] 
-      Residual: 846.5558445323921
+      Residual: 846.5558445323951
    
    .. figure:: images/Polyfit_Example_4.png
       :align: center
