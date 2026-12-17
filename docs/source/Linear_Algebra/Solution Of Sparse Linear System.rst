@@ -137,7 +137,7 @@ Ouput
    
    .. terminal::
    
-      ConjGrad converged in 0.1747 sec
+      ConjGrad converged in 0.3197 sec
 
 
 .. admonition:: Example 4 :  Solving a Large Sparse System with GMRES (GenMinRes)
@@ -176,5 +176,5 @@ Ouput
    
    .. terminal::
    
-      GenMinRes converged in 7.0761 sec
+      GenMinRes converged in 15.1525 sec
 

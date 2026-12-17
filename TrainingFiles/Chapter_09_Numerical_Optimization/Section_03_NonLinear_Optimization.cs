@@ -84,37 +84,8 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
             /// </example>
             /// 
             /// 
-            /// <example 3> Rosenbrock function with constraint 
             ///
-            /// The goal is to find the parameter vector :math:`\mathbf{x} = [x_0, x_1]^T` that
-            /// minimizes the non-convex Rosenbrock objective function:
-            ///
-            /// <math>
-            ///     \min_{\mathbf{x}} f(x_0, x_1) = 100(x_1 - x_0^2)^2 + (1 - x_0)^2
-            /// </math>
-            ///
-            /// subject to the non-linear inequality constraint restricting the domain to the unit disk:
-            ///
-            /// <math>
-            ///     g(\mathbf{x}) = x_0^2 + x_1^2 - 1 \le 0
-            /// </math>
-            ///
-            /// * Initial Guess: :math:`\mathbf{x}_0 = (0, 0)`
-            ///
-            /// <code>
-            {
-                // Define the objective function
-                static double fun(ColVec x) => 100 * Pow(x[1] - x[0] * x[0], 2) + Pow(1 - x[0], 2);
-                // Define Inequality constraint
-                static ColVec Ineq(ColVec x) => Pow(x[0], 2) + Pow(x[1], 2) - 1;
-                ColVec x0 = [0, 0];
-                var result = Fmincon(fun, x0, Ineq);
-                Console.WriteLine($"x = {result.x.T}");
-            }
-            /// </code> 
-            /// </example>
-            ///
-            /// <example 4> Rosenbrock function with constraint, Lower and Upperbound </example>
+            /// <example 3> Rosenbrock function with constraint, Lower and Upperbound </example>
             ///
             /// Minimizes the Rosenbrock objective subject to a shifted circular inequality constraint combined with explicit lower (lb) and upper (ub) parameter boundaries:
             ///
@@ -144,7 +115,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
             /// </example>
             /// 
             /// 
-            /// <example 5> Unconstrained Derivative-Free Optimization with Fminsearch 
+            /// <example 4> Unconstrained Derivative-Free Optimization with Fminsearch 
             ///
             /// When gradient information is unavailable or the objective is non-differentiable, optimzation can still be performed using Fminsearch.
             /// 
@@ -165,7 +136,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
             /// </code>
             /// </example>
             /// 
-            /// <example 6> Global Stochastic Optimization with Genetic Algorithm 
+            /// <example 5> Global Stochastic Optimization with Genetic Algorithm 
             ///
             /// For non-convex or multimodal objective functions where gradient-based solvers risk getting trapped in local minima, the Genetic Algorithm (GA) uses population-based operators to explore bounded search spaces without requiring an initial guess.
             ///
@@ -187,7 +158,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
                     PopulationSize: 80,
                     MaxIter: 150,
                     MaxFunEvals: 80 * 150,
-                    MaxStallGenerations: 30,
+                    MaxStallGenerations: 50,
                     FuncTol: 1e-6
                 );
 
@@ -202,7 +173,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
             /// </code>
             /// </example>
             /// 
-            ////// <example 7> Constrained Global Optimization with Genetic Algorithm
+            ////// <example 6> Constrained Global Optimization with Genetic Algorithm
             ///
             /// When optimization variables are subject to nonlinear inequality constraints
             /// g(x) &lt;= 0, the Genetic Algorithm (GA) enforces feasibility via direct

@@ -82,7 +82,7 @@ Ouput
    
    .. terminal::
    
-      Recovered kinetics: k1 = 1.2254 (true 1.2), k2 = 0.3967 (true 0.4)
+      Recovered kinetics: k1 = 1.2926 (true 1.2), k2 = 0.4012 (true 0.4)
    
    .. figure:: images/Kinetic_Rate_Identification_from_Partial_Observations.png
       :align: center
