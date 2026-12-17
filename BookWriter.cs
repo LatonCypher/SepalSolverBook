@@ -477,7 +477,9 @@ namespace ConsoleApp1
                         if (line.Contains("AnimateHistory"))
                             Imagelines.AddRange(GetAnimationHistoryReference(line));
                     }
-                    Codelines.AddRange(Writer.CodeRunner([.. Codelines.Skip(2)]));
+                    var codeoutput = Writer.CodeRunner([.. Codelines.Skip(2)]).
+                        SkipWhile(str=>str == "Model has either no columns or no rows");
+                    Codelines.AddRange(codeoutput);
                     Codelines.AddRange(Imagelines);
                 }
                 Replace(bookContent, startIndex, Length + 1, Codelines);
