@@ -206,15 +206,15 @@ namespace ConsoleApp1
             string outputPath = DocFolder + classname + ".rst";
             string[] Content = File.ReadAllLines(inputPath);
 
-            using (StreamWriter writer = new(outputPath))
-            {
-                if (classname != "Exercise")
-                {
-                    writer.WriteLine(classname);
-                    writer.WriteLine(new string('=', classname.Length));
-                    writer.WriteLine("");
-                }
-            }
+            //using (StreamWriter writer = new(outputPath))
+            //{
+            //    if (classname != "Exercise")
+            //    {
+            //        writer.WriteLine(classname);
+            //        writer.WriteLine(new string('=', classname.Length));
+            //        writer.WriteLine("");
+            //    }
+            //}
 
             // Extract BookContent block
             List<string> bookContent = [..Content.SkipWhile(line=> !line.Contains("/// <BookContent>")).
