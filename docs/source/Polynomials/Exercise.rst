@@ -1,3 +1,6 @@
+Exercise
+********
+
 
 Exercises: Polynomials
 ======================

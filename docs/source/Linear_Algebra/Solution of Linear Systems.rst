@@ -1,3 +1,6 @@
+Solution of Linear Systems
+**************************
+
 Solving a system of linear equations is the most fundamental task in
 computational science. The goal is to find the vector :math:x that
 satisfies the relationship between the coefficient matrix :math:A

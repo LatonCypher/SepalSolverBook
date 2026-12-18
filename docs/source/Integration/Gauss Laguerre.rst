@@ -1,3 +1,6 @@
+Gauss Laguerre
+**************
+
 Gauss-Laguerre Quadrature is a numerical integration technique designed to evaluate semi-infinite definite integrals featuring exponential decay weight functions.
 Unlike Gauss-Legendre quadrature which targets finite intervals, Gauss-Laguerre quadrature naturally handles integration domains from zero to infinity by weighting samples according to the Laguerre polynomials.
 Mathematical Foundation

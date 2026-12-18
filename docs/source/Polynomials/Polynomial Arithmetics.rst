@@ -1,3 +1,6 @@
+Polynomial Arithmetics
+**********************
+
 Polynomial Arithmetic
 ---------------------
 In SepalSolver, polynomials are not just static formulas; they are dynamic objects that can be added, subtracted, multiplied, and divided. By representing polynomials as an array of doubles in descending order, we can leverage classical signal processing algorithms, such as convolution, to perform these operations with high numerical efficiency.

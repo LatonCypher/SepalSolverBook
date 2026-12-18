@@ -1,3 +1,6 @@
+Polynomial Integration
+**********************
+
 
 While numerical quadrature methods approximate definite integrals by sampling a function at discrete nodes, **Polynomial Integration** computes the exact analytical antiderivative directly from a polynomial's coefficient vector.
 Because polynomials are closed under integration, this algebraic approach introduces zero truncation error and executes in :math:`O(n)` time, making it the fastest and most accurate method whenever an integrand is—or can be closely approximated by—a polynomial.

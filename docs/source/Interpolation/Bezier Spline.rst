@@ -1,3 +1,6 @@
+Bezier Spline
+*************
+
 
 Bézier Splines
 --------------

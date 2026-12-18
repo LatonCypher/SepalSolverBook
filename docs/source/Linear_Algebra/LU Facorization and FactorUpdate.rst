@@ -1,3 +1,6 @@
+LU Facorization and FactorUpdate
+********************************
+
 
 1. LU Factorization: The Matrix Backbone
 ----------------------------------------

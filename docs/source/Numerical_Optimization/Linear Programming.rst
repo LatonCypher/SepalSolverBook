@@ -1,3 +1,6 @@
+Linear Programming
+******************
+
 
 
 The Linear Programming (LP) method approaches optimization problems where both the objective function and all constraints are linear functions of the decision variables.

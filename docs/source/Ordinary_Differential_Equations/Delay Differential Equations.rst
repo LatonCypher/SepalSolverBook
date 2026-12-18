@@ -1,3 +1,6 @@
+Delay Differential Equations
+****************************
+
 1. What is a Delay Differential Equation (DDE)?
 -----------------------------------------------
 A Delay Differential Equation (DDE) is a differential equation in which the derivative of the unknown function at any given time depends on the state of the system at earlier times. While standard ODEs assume instantaneous reactions, real-world physical, biological, and engineering systems inherently experience transport delays, reaction lags, and latency.

@@ -1,3 +1,6 @@
+Exercise
+********
+
 
 Exercises: Basic Operations and Syntax
 ======================================

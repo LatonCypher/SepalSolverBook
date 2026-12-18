@@ -1,3 +1,6 @@
+Large NonLinear Systems
+***********************
+
 Solving large nonlinear systems of equations is a central problem in numerical
 analysis. Iterative methods, particularly Newton’s method, are widely employed
 due to their rapid convergence properties. At the core of these methods lies
@@ -121,7 +124,7 @@ Ouput
      -0.4164
    
    2.5270816596766633E-08
-   Elapsed time: 1.5780794 seconds
+   Elapsed time: 1.8531737 seconds
 
 While finite difference approximations are convenient, they are computationally 
 expensive, introduce numerical errors, and fail to exploit structural
@@ -199,7 +202,7 @@ Ouput
      -0.4164
    
    3.420135685938544E-15
-   Elapsed time: 0.0488445 seconds
+   Elapsed time: 0.0299632 seconds
 
 Examples 3: Solving Large Sparse Systems Using Analytical Jacobians
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -280,7 +283,7 @@ Ouput
      -0.4164
    
    7.448429925158487E-15
-   Elapsed time: 0.0147471 seconds
+   Elapsed time: 0.0263735 seconds
 
 
 Examples 4: Solving Large Sparse Systems Using Analytical Jacobians
@@ -367,4 +370,4 @@ Ouput
     1 
    
    0
-   Elapsed time: 0.0210005 seconds
+   Elapsed time: 0.0310025 seconds

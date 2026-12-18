@@ -1,3 +1,6 @@
+Implicit Differential Equations
+*******************************
+
 Implicit differential equations (IDEs) are a fascinating, if slightly rebellious, branch of calculus. While most standard differential equations are "explicit"—meaning you can neatly isolate the derivative on one side—IDEs keep things tangled.
 
 Think of it like the difference between a recipe that says "Add 2 cups of flour"(explicit) and one that says "The amount of flour plus the amount of sugar must equal 5 cups" (implicit). You know the relationship, but you have to do some work to find the specific values.

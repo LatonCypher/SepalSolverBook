@@ -1,3 +1,6 @@
+GaussChebyshev
+**************
+
 
 Gauss-Chebyshev Quadrature provides specialized closed-form integration rules on :math:`[-1, 1]` for integrands weighted by square-root boundary terms.
 SepalSolver implements both variants: **GaussChebf** (first kind, weight :math:`(1 - x^2)^{-1/2}` for inverse square-root endpoint singularities) and **GaussChebg** (second kind, weight :math:`\sqrt{1 - x^2}` for semicircular weights).

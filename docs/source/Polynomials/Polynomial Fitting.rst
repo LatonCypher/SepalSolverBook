@@ -1,3 +1,6 @@
+Polynomial Fitting
+******************
+
 Polynomial Fitting (Polyfit)
 ----------------------------
 In engineering and data science, we often encounter discrete data points that represent a physical process. Polynomial Fitting is the mathematical technique used to find a continuous function—specifically a polynomial—that minimizes the discrepancy between the curve and the observed data. In SepalSolver, we use the Least Squares approach to determine these coefficients. 

@@ -1,3 +1,6 @@
+Linear Interpolation
+********************
+
 
 Linear Interpolation
 --------------------

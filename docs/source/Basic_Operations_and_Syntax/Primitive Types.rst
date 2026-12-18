@@ -1,3 +1,6 @@
+Primitive Types
+***************
+
 Primitive Types in C#
 ---------------------
 In C#, primitive types are the basic data types provided by the language. 

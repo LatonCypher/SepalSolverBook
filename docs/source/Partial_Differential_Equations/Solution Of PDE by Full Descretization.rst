@@ -1,3 +1,6 @@
+Solution Of PDE by Full Descretization
+**************************************
+
 
 The Full Discretization Method (often referred to as direct Finite Difference Methods for space-time grids) approaches partial differential equations (PDEs) by discretizing both the spatial and temporal dimensions simultaneously onto a discrete grid.
 

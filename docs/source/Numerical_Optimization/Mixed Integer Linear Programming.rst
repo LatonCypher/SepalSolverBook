@@ -1,3 +1,6 @@
+Mixed Integer Linear Programming
+********************************
+
 Mixed Integer Programming
 -------------------------
 The Mixed-Integer Linear Programming (MILP) method extends linear programming by requiring a subset (or all) of the decision variables to take integer values.

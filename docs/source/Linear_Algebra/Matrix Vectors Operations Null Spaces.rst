@@ -1,3 +1,6 @@
+Matrix Vectors Operations Null Spaces
+*************************************
+
 Arithemetic Operations on Vectors and Matrices
 ----------------------------------------------
 The SepalSolver comes with overloaded operators to allow easy arithmetic operations on Vectors and matrices. 

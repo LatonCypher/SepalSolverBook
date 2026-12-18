@@ -1,3 +1,6 @@
+Collections and Linq
+********************
+
 Collections and LINQ in C#
 --------------------------
 In numerical programming, we rarely work with single values.Collections allow us to group related data—such as a vector of residuals or a list of material properties.LINQ(Language Integrated Query) provides a powerful, declarative way to filter, transform, and analyze these collections without writing complex loops.

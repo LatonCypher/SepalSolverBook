@@ -1,3 +1,6 @@
+Gauss Hermite
+*************
+
 
 Gauss-Hermite Quadrature is a numerical integration technique tailored for evaluating definite integrals over the entire real line :math:`(-\infty, \infty)` with a Gaussian exponential decay weight function.
 Rather than truncating infinite limits artificially, Gauss-Hermite quadrature places evaluation nodes strategically around the origin where the Gaussian bell curve concentrates its mass.

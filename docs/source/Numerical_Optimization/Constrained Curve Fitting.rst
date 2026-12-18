@@ -1,4 +1,7 @@
 Constrained Curve Fitting
+*************************
+
+Constrained Curve Fitting
 -------------------------
 Constrained curve fitting is a mathematical optimization technique used to construct a model curve that best fits empirical observations while strictly satisfying auxiliary constraints on the parameter domain. 
 

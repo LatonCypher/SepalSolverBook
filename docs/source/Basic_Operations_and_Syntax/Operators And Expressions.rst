@@ -1,3 +1,6 @@
+Operators And Expressions
+*************************
+
 Collections and LINQ in C#
 --------------------------
 In numerical programming, we rarely work with single values. Collections

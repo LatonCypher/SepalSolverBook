@@ -1,3 +1,6 @@
+Error Functions
+***************
+
 
 Error Function (:math:`\erf(x)`)
 --------------------------------

@@ -1,4 +1,7 @@
 Curve Fitting
+*************
+
+Curve Fitting
 -------------
 Curve fitting is a mathematical technique used to construct a curve that best fits a series of data points. It is widely applied in data analysis, statistics, and machine learning to model relationships between variables.
 
@@ -408,20 +411,20 @@ Ouput
 
                                                Norm of      First-order 
     Iteration   Func-count       Resnorm          step       optimality 
-        0            5          1.7205e0                       3.5454e0 
-        1           10         7.9096e-1     2.5566e-1         1.4677e0 
-        2           15         5.2041e-1     2.3577e-1        2.9627e-1 
-        3           20         4.4406e-1     5.1748e-1        1.4146e-1 
-        4           25         2.6561e-1      1.9981e0        6.8041e-1 
-        5           30         1.1262e-1      3.0193e0        7.2769e-1 
-        6           35         5.9175e-3     4.3815e-1        9.1727e-2 
-        7           40         5.0158e-3     4.5899e-1        1.3628e-1 
-        8           45         4.5339e-3     3.8851e-1        1.1931e-1 
-        9           50         3.8694e-3     2.8468e-1        7.1714e-2 
-       10           55         3.5520e-3     1.6075e-1        2.3542e-2 
-       11           60         3.5145e-3     5.4066e-2        2.6477e-3 
-       12           65         3.5141e-3     7.7313e-3        5.4231e-5 
-       13           70         3.5141e-3     3.6928e-4        1.2498e-7 
+        0            5          1.6996e0                       3.5672e0 
+        1           10         7.7338e-1     2.5469e-1         1.4685e0 
+        2           15         5.0441e-1     2.3378e-1        2.9608e-1 
+        3           20         4.2983e-1     5.0951e-1        1.3823e-1 
+        4           25         2.5601e-1      1.9553e0        6.6877e-1 
+        5           30         1.0903e-1      2.9663e0        7.2301e-1 
+        6           35         5.1910e-3     3.9879e-1        9.4525e-2 
+        7           40         4.0257e-3     4.0789e-1        1.0821e-1 
+        8           45         3.7012e-3     3.5241e-1        9.5927e-2 
+        9           50         3.2222e-3     2.4070e-1        5.0711e-2 
+       10           55         3.0565e-3     1.1738e-1        1.2585e-2 
+       11           60         3.0458e-3     3.0585e-2        8.6001e-4 
+       12           65         3.0457e-3     3.0900e-3        8.7931e-6 
+       13           70         3.0457e-3     1.0173e-4        9.5518e-9 
 
 .. figure:: images/Bi_Exponential_Fitting.gif
    :align: center

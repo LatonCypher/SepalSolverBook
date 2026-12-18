@@ -1,3 +1,6 @@
+Trapezoidal Method
+******************
+
 Trapezoidal Integration in SepalSolver
 --------------------------------------
 The Trapezoidal Rule is a numerical method used to approximate the definiintegral of a function. It works by approximating the region under the graph of the function :math: f(x) as a trapezoid and calculating its area.

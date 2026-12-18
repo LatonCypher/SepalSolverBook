@@ -113,9 +113,9 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 HoldOn();
                 SemiLogy(idx, utb, "g-s");
                 SemiLogy(idx, ratios, "r-^");
-                Legend(["Singular Values sigma_i", "|u_i^T b_obs|", "|u_i^T b_obs| / sigma_i"]);
-                Title("Discrete Picard Plot");
-                HoldOff();
+                Legend(["Singular~Values ~\\sigma_i", "|u_i^T b_{obs}|", "|u_i^T b_{obs}| / \\sigma_i"], Latex);
+                Title("Discrete Picard Plot"); HoldOff();
+                SaveAs("Singlar_Values.png");
             }
             /// </code>
             /// </example>

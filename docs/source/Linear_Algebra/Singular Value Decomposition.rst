@@ -1,3 +1,6 @@
+Singular Value Decomposition
+****************************
+
 Singular Value Decomposition(SVD) is arguably the most powerful tool in linear algebra. It provides a way to factorize any matrix—regardless of whether it is square, symmetric, or even full rank—into three distinct, meaningful components.
 
 **Definition**

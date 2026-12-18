@@ -1,3 +1,6 @@
+Sparse Matrices
+***************
+
 A **sparse matrix** is a type of matrix in which most of the elements are zero.
 This contrasts with a **dense matrix**, where most elements are non-zero.
 Sparse matrices are common in scientific computing, data science, and machine 

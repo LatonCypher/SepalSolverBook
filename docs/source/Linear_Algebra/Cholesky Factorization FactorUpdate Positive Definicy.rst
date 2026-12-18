@@ -1,3 +1,6 @@
+Cholesky Factorization FactorUpdate Positive Definicy
+*****************************************************
+
 The **Cholesky factorization** (also called Cholesky decomposition) is a matrix decomposition technique used in linear algebra. It applies to Hermitian, positive-definite matrices (in the real case, symmetric positive-definite matrices).
 
 Definition

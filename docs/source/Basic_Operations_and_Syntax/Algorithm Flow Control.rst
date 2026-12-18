@@ -1,4 +1,7 @@
 Algorithm Flow Control
+**********************
+
+Algorithm Flow Control
 ----------------------
 Algorithms are rarely linear. In numerical analysis, we must make decisions
 based on error thresholds and repeat operations until a solution converges.

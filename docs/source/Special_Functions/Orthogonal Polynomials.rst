@@ -1,3 +1,6 @@
+Orthogonal Polynomials
+**********************
+
 
 Legendre Functions
 ------------------
