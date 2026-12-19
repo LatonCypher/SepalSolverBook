@@ -9,8 +9,8 @@
       "ConsoleApp1/1.0.0": {
         "dependencies": {
           "Microsoft.CodeAnalysis.CSharp.Scripting": "5.12.0",
-          "SepalSolver": "1.3.9",
-          "SepalSolver.PlotLib": "1.3.9"
+          "SepalSolver": "1.3.9.1",
+          "SepalSolver.PlotLib": "1.3.9.1"
         },
         "runtime": {
           "ConsoleApp1.dll": {}
@@ -1370,33 +1370,7 @@
           }
         }
       },
-      "SepalSolver/1.3.9": {
-        "dependencies": {
-          "Highs.Native": "1.16.1",
-          "MKL.NET": "1.7.0",
-          "MKL.NET.win-x64": "2022.0.0.115",
-          "Microsoft.CodeAnalysis.CSharp": "5.12.0",
-          "Microsoft.CodeAnalysis.Common": "5.12.0",
-          "Microsoft.Data.Analysis": "0.24.0",
-          "Microsoft.ML": "6.0.0",
-          "Microsoft.ML.CpuMath": "6.0.0",
-          "Microsoft.ML.FastTree": "6.0.0",
-          "Microsoft.ML.ImageAnalytics": "6.0.0",
-          "Microsoft.ML.LightGbm": "6.0.0",
-          "Microsoft.ML.TensorFlow": "6.0.0",
-          "Microsoft.ML.TorchSharp": "0.24.0",
-          "System.Drawing.Common": "11.0.0",
-          "TorchSharp-cpu": "0.107.0"
-        },
-        "runtime": {
-          "lib/net10.0/SepalSolver.dll": {
-            "assemblyVersion": "1.3.9.0",
-            "fileVersion": "1.3.9.0",
-            "localPath": "SepalSolver.dll"
-          }
-        }
-      },
-      "SepalSolver.PlotLib/1.3.9": {
+      "SepalSolver.PlotLib/1.3.9.1": {
         "dependencies": {
           "CSharpMath": "0.5.1",
           "CSharpMath.SkiaSharp": "0.5.1",
@@ -1404,12 +1378,12 @@
           "Magick.NET-Q16-AnyCPU": "14.17.1",
           "Magick.NET.Core": "14.17.1",
           "ScottPlot": "5.1.59",
-          "SepalSolver": "1.3.9"
+          "SepalSolver": "1.3.9.1"
         },
         "runtime": {
           "lib/net10.0/SepalSolver.PlotLib.dll": {
-            "assemblyVersion": "1.3.9.0",
-            "fileVersion": "1.3.9.0",
+            "assemblyVersion": "1.3.9.1",
+            "fileVersion": "1.3.9.1",
             "localPath": "SepalSolver.PlotLib.dll"
           }
         }
@@ -1689,6 +1663,31 @@
         "dependencies": {
           "TorchSharp": "0.107.0",
           "libtorch-cpu": "2.10.0"
+        }
+      },
+      "SepalSolver/1.3.9.1": {
+        "dependencies": {
+          "Highs.Native": "1.16.1",
+          "MKL.NET": "1.7.0",
+          "MKL.NET.win-x64": "2022.0.0.115",
+          "Microsoft.CodeAnalysis.CSharp": "5.12.0",
+          "Microsoft.CodeAnalysis.Common": "5.12.0",
+          "Microsoft.Data.Analysis": "0.24.0",
+          "Microsoft.ML": "6.0.0",
+          "Microsoft.ML.CpuMath": "6.0.0",
+          "Microsoft.ML.FastTree": "6.0.0",
+          "Microsoft.ML.ImageAnalytics": "6.0.0",
+          "Microsoft.ML.LightGbm": "6.0.0",
+          "Microsoft.ML.TensorFlow": "6.0.0",
+          "Microsoft.ML.TorchSharp": "0.24.0",
+          "System.Drawing.Common": "11.0.0",
+          "TorchSharp-cpu": "0.107.0"
+        },
+        "runtime": {
+          "SepalSolver.dll": {
+            "assemblyVersion": "1.3.9.1",
+            "fileVersion": "1.3.9.1"
+          }
         }
       }
     }
@@ -1986,19 +1985,12 @@
       "path": "scottplot/5.1.59",
       "hashPath": "scottplot.5.1.59.nupkg.sha512"
     },
-    "SepalSolver/1.3.9": {
+    "SepalSolver.PlotLib/1.3.9.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-s3MnxK2GGsa7I5nTF76boOEQLHYf1J+DibRfPJT/uoS3vSBLyzB+TUUFi5JeBK95+jnLUw3QUwzU+AgI1e578A==",
-      "path": "sepalsolver/1.3.9",
-      "hashPath": "sepalsolver.1.3.9.nupkg.sha512"
-    },
-    "SepalSolver.PlotLib/1.3.9": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-RrE1yHpWGSXLzUgTjObPpH0JyN8NLhYcLEtdxfIU4uRAHUS+jkIlAlc1n4BznqrMQfZBW2y0E9dy7his4dfS8w==",
-      "path": "sepalsolver.plotlib/1.3.9",
-      "hashPath": "sepalsolver.plotlib.1.3.9.nupkg.sha512"
+      "sha512": "sha512-Vtym6F3sQrlgCTvJxEooHk04s7gAl6B/LROk9unwg8HT0WJEEu2M+goxU5yDBfVfoHkZ1CJGIc5ohV2uilKL3w==",
+      "path": "sepalsolver.plotlib/1.3.9.1",
+      "hashPath": "sepalsolver.plotlib.1.3.9.1.nupkg.sha512"
     },
     "Serilog/2.10.0": {
       "type": "package",
@@ -2097,6 +2089,11 @@
       "sha512": "sha512-dzpTJgT62/T1mf0gQnXOE5vnwbRjMiy2lD0Pct8pM1i0RYX/xn+gQFMFSmyWTu3jzuMiSaqrb0cB73BUo2mVPw==",
       "path": "torchsharp-cpu/0.107.0",
       "hashPath": "torchsharp-cpu.0.107.0.nupkg.sha512"
+    },
+    "SepalSolver/1.3.9.1": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
     }
   }
 }

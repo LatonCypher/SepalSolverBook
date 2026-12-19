@@ -1,58 +1,5 @@
 ﻿using ConsoleApp1;
-using FFmpeg.AutoGen;
 {
-    {
-        RowVec f = [8, 1];
-        int[] intCon = [1]; // 1-based index for x2 (confirm against your Intlinprog build)
-
-        Matrix A = new double[,]
-        {
-            { -1, -2 },
-            { -4, -1 },
-            {  2,  1 }
-        };
-        ColVec b = [14, -33, 20];
-
-        var result = Intlinprog(f, intCon, A, b);
-        Console.WriteLine(result);
-    }
-    {
-        RowVec f = [-3, -2, -1];
-        int[] intCon = [2];
-
-        Matrix A = new double[,] { { 1, 1, 1 } };
-        ColVec b = [7];
-
-        Matrix Aeq = new double[,] { { 4, 2, 1 } };
-        ColVec beq = [12];
-
-        ColVec Lb = [0, 0, 0];
-        ColVec Ub = [double.PositiveInfinity, double.PositiveInfinity, 1];
-
-        var result = Intlinprog(f, intCon, A, b, Aeq, beq, Lb, Ub);
-        Console.WriteLine(result);
-    }
-    {
-        RowVec f = [2, 10, 13, 17, 7, 5, 7, 3];
-        Indexer idx = 0..8;
-
-        Matrix Aeq = new double[,]
-        {
-            { 22, 13, 26, 33, 21,  3, 14, 26 },
-            { 39, 16, 22, 28, 26, 30, 23, 24 },
-            { 18, 14, 29, 27, 30, 38, 26, 26 },
-            { 41, 26, 28, 36, 18, 38, 16, 26 }
-        };
-        ColVec beq = [7872, 10466, 11322, 12058];
-
-        ColVec Lb = Zeros(8);
-        ColVec Ub = Repmat(inf, 8);
-
-        // Without initial point (verify whether your overload accepts null/empty A and b)
-        var opts = OptimSet(Display: true);
-        var resultWithoutX0 = Intlinprog(f, 0..8, null, null, Aeq, beq, Lb, Ub, opts);
-        Console.WriteLine(resultWithoutX0);
-    }
     currenctdirectory = "C:\\Users\\lateef.a.kareem\\Documents";
     Writer.Run();
     {

@@ -66,10 +66,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
                 ColVec b = [2, 1, 2, 1, -1, 2];
                 RowVec f = [-1, -1.0 / 3];
 
-                // 0-based index of variables that must be integers (x1 is integer)
-                int[] intCon = [0];
-
-                var result = Intlinprog(f, intCon, A, b);
+                var result = Intlinprog(f, [0], A, b);
                 Console.WriteLine(result);
             }
             /// </code>
@@ -93,12 +90,11 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
 
                 ColVec b = [2, 1, 2, 1, -1, 2];
                 RowVec f = [-1, -1.0 / 3];
-                int[] intCon = [0, 1]; // Both x1 and x2 must be integer values
 
                 Matrix Aeq = new double[,] { { 1, 1.0 / 4 } };
                 ColVec beq = [1.0 / 2];
 
-                var result = Intlinprog(f, intCon, A, b, Aeq, beq);
+                var result = Intlinprog(f, [0, 1], A, b, Aeq, beq);
                 Console.WriteLine(result);
             }
             /// </code>
@@ -123,13 +119,12 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
 
                 ColVec b = [2, 1, 2, 1, -1, 2];
                 RowVec f = [-1, -1.0 / 3];
-                int[] intCon = [0, 1];
 
                 Matrix Aeq = new double[,] { { 1, 1.0 / 4 } };
                 ColVec beq = [1.0 / 2];
                 ColVec Lb = [-1, -0.5], Ub = [1.5, 1.25];
 
-                var result = Intlinprog(f, intCon, A, b, Aeq, beq, Lb, Ub);
+                var result = Intlinprog(f, [0, 1], A, b, Aeq, beq, Lb, Ub);
                 Console.WriteLine(result);
             }
             /// </code>
@@ -144,7 +139,6 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
             /// <code>
             {
                 RowVec f = [8, 1];
-                int[] intCon = [1]; // 0-based index for x2
 
                 Matrix A = new double[,]
                 {
@@ -154,7 +148,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
                 };
                 ColVec b = [14, -33, 20];
 
-                var result = Intlinprog(f, intCon, A, b);
+                var result = Intlinprog(f, [1], A, b);
                 Console.WriteLine(result);
             }
             /// </code>
@@ -169,7 +163,6 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
             /// <code>
             {
                 RowVec f = [-3, -2, -1];
-                int[] intCon = [2]; // 0-based index for x3
 
                 Matrix A = new double[,] { { 1, 1, 1 } };
                 ColVec b = [7];
@@ -180,7 +173,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
                 ColVec Lb = Zeros(3);
                 ColVec Ub = [inf, inf, 1]; // Enforces x3 is binary
 
-                var result = Intlinprog(f, intCon, A, b, Aeq, beq, Lb, Ub);
+                var result = Intlinprog(f, [2], A, b, Aeq, beq, Lb, Ub);
                 Console.WriteLine(result);
             }
             /// </code>
@@ -213,14 +206,34 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
                 var opts = OptimSet(Display: true);
                 var resultWithoutX0 = Intlinprog(f, [.. idx], null, null, Aeq, beq, Lb, Ub, opts);
                 Console.WriteLine(resultWithoutX0);
+            }
+            /// </code>
+            /// Here is the diagnostics when we supply an initial guess via the Optimset
+            /// 
+            /// <code>
+            {
+                RowVec f = [2, 10, 13, 17, 7, 5, 7, 3];
+                Indexer idx = 0..8;
+
+                Matrix Aeq = new double[,]
+                {
+                    { 22, 13, 26, 33, 21,  3, 14, 26 },
+                    { 39, 16, 22, 28, 26, 30, 23, 24 },
+                    { 18, 14, 29, 27, 30, 38, 26, 26 },
+                    { 41, 26, 28, 36, 18, 38, 16, 26 }
+                };
+                ColVec beq = [7872, 10466, 11322, 12058];
+
+                ColVec Lb = Zeros(8);
+                ColVec Ub = Repmat(inf, 8);
 
                 // Solve with an initial feasible point (warm start)
+                var opts = OptimSet(Display: true);
                 opts.x0 = [16, 60, 12, 0, 0, 86, 34, 219];
                 var resultWithX0 = Intlinprog(f, [.. idx], null, null, Aeq, beq, Lb, Ub, opts);
                 Console.WriteLine(resultWithX0);
             }
             /// </code>
-            ///
             /// </BookContent>
 
         }
