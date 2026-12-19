@@ -281,6 +281,81 @@ Compare solving an 8-variable equality-constrained integer program both without 
    var resultWithoutX0 = Intlinprog(f, [.. idx], null, null, Aeq, beq, Lb, Ub, opts);
    Console.WriteLine(resultWithoutX0);
 
+
+
+
+Ouput
+
+
+.. terminal::
+
+   MIP has 4 rows; 8 cols; 32 nonzeros; 8 integer variables (0 binary)
+   Coefficient ranges:
+     Matrix  [3e+00, 4e+01]
+     Cost    [2e+00, 2e+01]
+     Bound   [0e+00, 0e+00]
+     RHS     [8e+03, 1e+04]
+   Presolving model
+   4 rows, 8 cols, 32 nonzeros 0s
+   4 rows, 8 cols, 27 nonzeros 0s
+   Presolve reductions: rows 4(-0); columns 8(-0); nonzeros 27(-5) 
+   Objective function is integral with scale 1
+   
+   Solving MIP model with:
+      4 rows
+      8 cols (0 binary, 8 integer, 0 implied int., 0 continuous, 0 domain fixed)
+      27 nonzeros
+      Thread count: 16 available cores, 16 logical processors, using up to 16 workers across 16 threads.
+   
+   Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+        I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+        S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+        Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+   
+           Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+   Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+   
+            0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.0s
+            0       0         0   0.00%   1554.047531     inf                  inf        0      0      4         4     0.0s
+    T    8968     169      3390  80.43%   1676.395637     1854               9.58%      363     12  19506     10662     1.5s
+         9885       0      3803 100.00%   1854            1854               0.00%      257     13   9882     11597     1.9s
+   
+   Solving report
+     Status            Optimal
+     Primal bound      1854
+     Dual bound        1854
+     Gap               0% (tolerance: 0.01%)
+     P-D integral      1.50
+     Solution status   feasible
+                       1854 (objective)
+                       2.84217094304e-14 (integrality violation)
+     Timing            1.88
+                       0.00 (Presolve)
+                           MIP    time [calls] = 0.00 [1]
+                           subMIP time [calls] = 0.00 [4]
+                       1.87 (Solve)
+                           MIP    time [calls] = 1.79 [1]
+                           subMIP time [calls] = 0.08 [3]
+                       0.00 (Postsolve)
+                           MIP    time [calls] = 0.00 [1]
+                           subMIP time [calls] = 0.00 [4]
+     Max sub-MIP depth 4
+     Nodes             9885
+     Repair LPs        0
+     LP iterations     11597
+                       353 (strong br.)
+                       147 (separation)
+                       1242 (heuristics)
+   
+     24.0000
+     15.0000
+     19.0000
+     11.0000
+      3.0000
+     99.0000
+      4.0000
+    226.0000
+   
 Here is the diagnostics when we supply an initial guess via the Optimset
 
 
@@ -307,3 +382,79 @@ Here is the diagnostics when we supply an initial guess via the Optimset
    var resultWithX0 = Intlinprog(f, [.. idx], null, null, Aeq, beq, Lb, Ub, opts);
    Console.WriteLine(resultWithX0);
 
+
+
+
+Ouput
+
+
+.. terminal::
+
+   MIP has 4 rows; 8 cols; 32 nonzeros; 8 integer variables (0 binary)
+   Coefficient ranges:
+     Matrix  [3e+00, 4e+01]
+     Cost    [2e+00, 2e+01]
+     Bound   [0e+00, 0e+00]
+     RHS     [8e+03, 1e+04]
+   Assessing feasibility of MIP solution using primal feasibility and integrality tolerances of 1e-06: feasible
+   Presolving model
+   4 rows, 8 cols, 32 nonzeros 0s
+   4 rows, 8 cols, 27 nonzeros 0s
+   Presolve reductions: rows 4(-0); columns 8(-0); nonzeros 27(-5) 
+   Objective function is integral with scale 1
+   
+   Solving MIP model with:
+      4 rows
+      8 cols (0 binary, 8 integer, 0 implied int., 0 continuous, 0 domain fixed)
+      27 nonzeros
+      Thread count: 16 available cores, 16 logical processors, using up to 16 workers across 16 threads.
+   
+   Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+        I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+        S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+        Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+   
+           Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+   Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+   
+            0       0         0   0.00%   0               2113             100.00%        0      0      0         0     0.0s
+            0       0         0   0.00%   1554.047531     2113              26.45%        0      0      4         4     0.0s
+    T    2401      75       912  92.84%   1610.379328     1854              13.14%      382     16   6666      6530     0.6s
+         2785       0      1096 100.00%   1854            1854               0.00%      413     16  13624      8531     0.9s
+   
+   Solving report
+     Status            Optimal
+     Primal bound      1854
+     Dual bound        1854
+     Gap               0% (tolerance: 0.01%)
+     P-D integral      0.18
+     Solution status   feasible
+                       1854 (objective)
+                       5.99520433298e-14 (integrality violation)
+     Timing            0.93
+                       0.01 (Presolve)
+                           MIP    time [calls] = 0.00 [1]
+                           subMIP time [calls] = 0.01 [13]
+                       0.92 (Solve)
+                           MIP    time [calls] = 0.57 [1]
+                           subMIP time [calls] = 0.35 [12]
+                       0.00 (Postsolve)
+                           MIP    time [calls] = 0.00 [1]
+                           subMIP time [calls] = 0.00 [13]
+     Max sub-MIP depth 6
+     Nodes             2785
+     Repair LPs        0
+     LP iterations     8531
+                       377 (strong br.)
+                       133 (separation)
+                       1474 (heuristics)
+   
+     24.0000
+     15.0000
+     19.0000
+     11.0000
+      3.0000
+     99.0000
+      4.0000
+    226.0000
+   

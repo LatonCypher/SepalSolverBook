@@ -231,6 +231,6 @@ Ouput
    
    .. terminal::
    
-      Full GenCholesky: 0.007 sec
-      FactorUpdate:     0.029 sec
+      Full GenCholesky: 0.010 sec
+      FactorUpdate:     0.018 sec
 
