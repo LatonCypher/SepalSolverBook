@@ -94,8 +94,8 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 ColVec tObs = L_ray * sTrue + 1e-4 * noise;
 
                 double lam = 1e-2;
-                Func<ColVec, double> misfit = s =>
-                    0.5 * Pow((L_ray * s - tObs).Norm(), 2) + 0.5 * lam * Pow((s - 4.0e-4).Norm(), 2);
+                double misfit(ColVec s) =>
+                    0.5 * ((L_ray * s - tObs).SumSq() + lam * (s - 4.0e-4).SumSq());
 
                 ColVec lb = Repmat(1.5e-4, nCells),
                        ub = Repmat(1.0e-3, nCells),
