@@ -325,7 +325,6 @@
             throw new InvalidOperationException("Inconsistent initial algebraic residual detected!");
         #endregion
         
-
         #region 4. ODE RHS FUNCTION DEFINITION
         ColVec Fun(double t, ColVec y)
         {
@@ -1083,42 +1082,42 @@
         //SaveAs("BolujiData.png");
     }
     {
-        //// Vehicle parameters
-        //double ms = 320.0;   // Sprung quarter-chassis mass (kg)
-        //double mu = 45.0;    // Unsprung wheel assembly mass (kg)
-        //double ks = 16000.0; // Suspension spring rate (N/m)
-        //double kt = 120000.0;// Tire stiffness (N/m)
-        //double cs = 1350.0;  // Shock absorber damping rate (N.s/m)
+        // Vehicle parameters
+        double ms = 320.0;   // Sprung quarter-chassis mass (kg)
+        double mu = 45.0;    // Unsprung wheel assembly mass (kg)
+        double ks = 16000.0; // Suspension spring rate (N/m)
+        double kt = 120000.0;// Tire stiffness (N/m)
+        double cs = 1350.0;  // Shock absorber damping rate (N.s/m)
 
-        //// State vector y: [zs (m), vs (m/s), zu (m), vu (m/s)]
-        //Func<double, double[], double[]> quarterCarODE = (t, y) =>
-        //{
-        //    // Road obstacle profile: 10cm pothole bump between 0.4s and 0.6s
-        //    double z_road = (t >= 0.4 && t <= 0.6) ? 0.10 : 0.0;
+        // State vector y: [zs (m), vs (m/s), zu (m), vu (m/s)]
+        Func<double, ColVec, ColVec> quarterCarODE = (t, y) =>
+        {
+            // Road obstacle profile: 10cm pothole bump between 0.4s and 0.6s
+            double z_road = (t >= 0.4 && t <= 0.6) ? 0.10 : 0.0;
 
-        //    double zs = y[0], vs = y[1];
-        //    double zu = y[2], vu = y[3];
+            double zs = y[0], vs = y[1], zu = y[2], vu = y[3];
 
-        //    double d2zs_dt2 = (-ks * (zs - zu) - cs * (vs - vu)) / ms;
-        //    double d2zu_dt2 = (ks * (zs - zu) + cs * (vs - vu) - kt * (zu - z_road)) / mu;
+            double d2zs_dt2 = (-ks * (zs - zu) - cs * (vs - vu)) / ms;
+            double d2zu_dt2 = (ks * (zs - zu) + cs * (vs - vu) - kt * (zu - z_road)) / mu;
 
-        //    return [ vs, d2zs_dt2, vu, d2zu_dt2 ];
-        //};
+            return [vs, d2zs_dt2, vu, d2zu_dt2];
+        };
 
-        //double[] y0 = Zeros(4);
-        //double[] tSpan = Linspace(0.0, 3.0, 400);
+        double[] y0 = Zeros(4);
+        double[] tSpan = Linspace(0.0, 3.0, 400);
 
-        //var sol = Ode45(quarterCarODE, y0, tSpan);
+        var (T, Y) = Ode45(quarterCarODE, y0, tSpan);
 
-        //// Plot vehicle response
-        //Figure(width: 850, height: 450);
-        //Plot(sol.T, sol.Y[.., [0,2]], Linewidth: 2);
-        //Title("Quarter-Car Suspension Dynamic Response");
-        //Xlabel("Time (s)"); Ylabel("Displacement (m)");
-        //Legend(["Cabin Chassis Displacement (zs)", "Wheel Hub Displacement (zu)"]);
-        //GridOn();
-        //SaveAs("suspension_response.png");
-        //Console.WriteLine("[Solved] Quarter-car suspension simulation complete.");
+        // Plot vehicle response
+        int[] indx = [0,2]; // Indices for zs and zu]
+        Figure(width: 850, height: 450);
+        Plot(T, Y[.., indx], Linewidth: 2);
+        Title("Quarter-Car Suspension Dynamic Response");
+        Xlabel("Time (s)"); Ylabel("Displacement (m)");
+        Legend(["Cabin Chassis Displacement (zs)", "Wheel Hub Displacement (zu)"]);
+        GridOn();
+        SaveAs("suspension_response.png");
+        Console.WriteLine("[Solved] Quarter-car suspension simulation complete.");
     }
     {
         //// Grid and domain discretization
@@ -1311,100 +1310,100 @@
         CloseFig();
     }
     {
-        //int n = 5; double G = 1.0, starMass = 200, bodyMass = 0.05, spread = 3.0;
-        //double[] masses = [starMass, .. Enumerable.Repeat(bodyMass, n)];
-        //Indexer idx = 0..4; double massratio = bodyMass / starMass, maxR = 0;
-        //ColVec InitialConditions(int n, double G, double starMass, double spread)
-        //{
-        //    int N = n + 1; ColVec y0 = new double[4 * N];
-        //    for (int i = 1; i <= n; i++)
-        //    {
-        //        double r = spread * (0.2 + 0.8 * ((double)i / n));
-        //        double theta = rgn.NextDouble() * 2.0 * pi, 
-        //            ecc = 0.1+0.8* rgn.NextDouble();
-        //        double x = r * Cos(theta), y = r * Sin(theta);
-        //        double v = Sqrt(G* starMass *(1.0 + ecc) / r);
-        //        double vx = -v * Sin(theta), vy = v * Cos(theta);
-        //        y0[4 * i + idx] = new([x, y, vx, vy]);
-        //        y0[2] -= massratio * vx; y0[3] -= massratio * vy;
-        //        double ra = r * (1.0 + ecc) / (1.0 - ecc);
-        //        maxR = Max(maxR, ra); 
-        //    }
-        //    return y0;
-        //}
+        int n = 5; double G = 1.0, starMass = 200, bodyMass = 0.05, spread = 3.0;
+        double[] masses = [starMass, .. Enumerable.Repeat(bodyMass, n)];
+        Indexer idx = 0..4; double massratio = bodyMass / starMass, maxR = 0;
+        ColVec InitialConditions(int n, double G, double starMass, double spread)
+        {
+            int N = n + 1; ColVec y0 = new double[4 * N];
+            for (int i = 1; i <= n; i++)
+            {
+                double r = spread * (0.2 + 0.8 * ((double)i / n));
+                double theta = rgn.NextDouble() * 2.0 * pi,
+                    ecc = 0.1 + 0.8 * rgn.NextDouble();
+                double x = r * Cos(theta), y = r * Sin(theta);
+                double v = Sqrt(G * starMass * (1.0 + ecc) / r);
+                double vx = -v * Sin(theta), vy = v * Cos(theta);
+                y0[4 * i + idx] = new([x, y, vx, vy]);
+                y0[2] -= massratio * vx; y0[3] -= massratio * vy;
+                double ra = r * (1.0 + ecc) / (1.0 - ecc);
+                maxR = Max(maxR, ra);
+            }
+            return y0;
+        }
 
-        //ColVec f(double t, ColVec q)
-        //{
-        //    int N = masses.Length;
-        //    ColVec dq = Zeros(q.Numel);
-        //    dq[(0..).Step(4)] = q[(2..).Step(4)];
-        //    dq[(1..).Step(4)] = q[(3..).Step(4)];
-        //    for (int i = 0; i < N; i++)
-        //    {
-        //        for (int j = i + 1; j < N; j++)
-        //        {
-        //            double dx = q[4 * j] - q[4 * i],
-        //                   dy = q[4 * j + 1] - q[4 * i + 1];
-        //            double inv = G / Pow(dx * dx + dy * dy, 1.5);
-        //            dq[4 * i + 2] += inv * masses[j] * dx;
-        //            dq[4 * i + 3] += inv * masses[j] * dy;
-        //            dq[4 * j + 2] -= inv * masses[i] * dx;
-        //            dq[4 * j + 3] -= inv * masses[i] * dy;
-        //        }
-        //    }
-        //    return dq;
-        //}
+        ColVec f(double t, ColVec q)
+        {
+            int N = masses.Length;
+            ColVec dq = Zeros(q.Numel);
+            dq[(0..).Step(4)] = q[(2..).Step(4)];
+            dq[(1..).Step(4)] = q[(3..).Step(4)];
+            for (int i = 0; i < N; i++)
+            {
+                for (int j = i + 1; j < N; j++)
+                {
+                    double dx = q[4 * j] - q[4 * i],
+                           dy = q[4 * j + 1] - q[4 * i + 1];
+                    double inv = G / Pow(dx * dx + dy * dy, 1.5);
+                    dq[4 * i + 2] += inv * masses[j] * dx;
+                    dq[4 * i + 3] += inv * masses[j] * dy;
+                    dq[4 * j + 2] -= inv * masses[i] * dx;
+                    dq[4 * j + 3] -= inv * masses[i] * dy;
+                }
+            }
+            return dq;
+        }
 
-        //// Circular orbits, then the momentum removed so nothing drifts away
-        //ColVec Y = InitialConditions(n, G, starMass, spread); maxR *= 0.7; 
+        // Circular orbits, then the momentum removed so nothing drifts away
+        ColVec Y = InitialConditions(n, G, starMass, spread); maxR *= 0.7;
 
-        //Figure(800, 800);
-        //var myPlot = GetCurrentAxis(); SetDarkTheme(myPlot);
-        //Title("Five bodies around a star"); Xlabel("x"); Ylabel("y");
+        Figure(800, 800);
+        var myPlot = GetCurrentAxis(); SetDarkTheme(myPlot);
+        Title("Five bodies around a star"); Xlabel("x"); Ylabel("y");
 
-        //var Sun = Scatter(Y[0], Y[1], "foy", 40); HoldOn(); GridOn();
-        //ScatterHandle[] Planets = [..Enumerable.Range(1,n).Select(j =>
-        //    Scatter(Y[4*j], Y[4*j+1], "fo", 15))];
-        //Axis([-maxR, maxR, -maxR, maxR]); HoldOff();
+        var Sun = Scatter(Y[0], Y[1], "foy", 40); HoldOn(); GridOn();
+        ScatterHandle[] Planets = [..Enumerable.Range(1,n).Select(j =>
+            Scatter(Y[4*j], Y[4*j+1], "fo", 15))];
+        Axis([-maxR, maxR, -maxR, maxR]); HoldOff();
 
-        //byte[] Animfun(int i)
-        //{
-        //    Y = rk4(f, 0, Y, 0.03);
-        //    Sun.Xdata = Y[0]; Sun.Ydata = Y[1];
-        //    for (int j = 1; j <= n; j++)
-        //    {
-        //        Planets[j - 1].Xdata = Y[4 * j + 0];
-        //        Planets[j - 1].Ydata = Y[4 * j + 1];
-        //    }
-        //    return GetFrame();
-        //}
-        //AnimationMaker(Animfun, "N-Panet_Solar_System.gif", 30, 901);
-        //CloseFig();
+        byte[] Animfun(int i)
+        {
+            Y = rk4(f, 0, Y, 0.03);
+            Sun.Xdata = Y[0]; Sun.Ydata = Y[1];
+            for (int j = 1; j <= n; j++)
+            {
+                Planets[j - 1].Xdata = Y[4 * j + 0];
+                Planets[j - 1].Ydata = Y[4 * j + 1];
+            }
+            return GetFrame();
+        }
+        AnimationMaker(Animfun, "N-Panet_Solar_System.gif", 30, 901);
+        CloseFig();
     }
     {
-        //HoldOn();
-        //var Wall = Rectangle([-0.5, -1.5, 0.5, 3], 0.2);
-        //Wall.FillColor = [0.8, 0.8, 0.8];
-        //var Block = Rectangle([5, -1, 2, 2], 0.2);
-        //Block.FillColor = [0, 0.2, 1];
-        //ColVec x = Linspace(0, 5, 21),
-        //    y = 0.5 * Sin(2 * pi * x);
-        //y[1] = 0; y[^2] = 0;
-        //var Spring = Plot(x, y, "k", 5);
-        //Axis([-2, 8, -2, 2]);
-        //AxisOff(); AxisEqual(); HoldOff();
-        //double tn = 0, dt = 0.03;
-        //ColVec xn = Zeros(2); xn[0] = Block.X - 3;
-        //ColVec Dynamic(double t, ColVec x) =>
-        //    new double[] { x[1], -10 * x[0] };
-        //byte[] AnimFunc(int i)
-        //{
-        //    xn = rk4(Dynamic, tn, xn, dt); tn += dt;
-        //    Block.X = xn[0] + 3; Spring.Xdata = x * Block.X / 5;
-        //    return GetFrame(500, 300);
-        //}
-        //AnimationMaker(AnimFunc, "Vibration.gif", 30, 130);
-        //CloseFig();
+        HoldOn();
+        var Wall = Rectangle([-0.5, -1.5, 0.5, 3], 0.2);
+        Wall.FillColor = [0.8, 0.8, 0.8];
+        var Block = Rectangle([5, -1, 2, 2], 0.2);
+        Block.FillColor = [0, 0.2, 1];
+        ColVec x = Linspace(0, 5, 21),
+            y = 0.5 * Sin(2 * pi * x);
+        y[1] = 0; y[^2] = 0;
+        var Spring = Plot(x, y, "k", 5);
+        Axis([-2, 8, -2, 2]);
+        AxisOff(); AxisEqual(); HoldOff();
+        double tn = 0, dt = 0.03;
+        ColVec xn = Zeros(2); xn[0] = Block.X - 3;
+        ColVec Dynamic(double t, ColVec x) =>
+            new double[] { x[1], -10 * x[0] };
+        byte[] AnimFunc(int i)
+        {
+            xn = rk4(Dynamic, tn, xn, dt); tn += dt;
+            Block.X = xn[0] + 3; Spring.Xdata = x * Block.X / 5;
+            return GetFrame(500, 300);
+        }
+        AnimationMaker(AnimFunc, "Vibration.gif", 30, 130);
+        CloseFig();
     }
     {
         // Damping Systems

@@ -1316,7 +1316,37 @@
           }
         }
       },
-      "SepalSolver.PlotLib/1.3.9.1": {
+      "SepalSolver/1.3.9.3": {
+        "type": "package",
+        "dependencies": {
+          "Highs.Native": "1.16.1",
+          "MKL.NET": "1.7.0",
+          "MKL.NET.win-x64": "2022.0.0.115",
+          "Microsoft.CodeAnalysis.CSharp": "5.12.0",
+          "Microsoft.CodeAnalysis.Common": "5.12.0",
+          "Microsoft.Data.Analysis": "0.24.0",
+          "Microsoft.ML": "6.0.0",
+          "Microsoft.ML.CpuMath": "6.0.0",
+          "Microsoft.ML.FastTree": "6.0.0",
+          "Microsoft.ML.ImageAnalytics": "6.0.0",
+          "Microsoft.ML.LightGbm": "6.0.0",
+          "Microsoft.ML.TensorFlow": "6.0.0",
+          "Microsoft.ML.TorchSharp": "0.24.0",
+          "System.Drawing.Common": "11.0.0",
+          "TorchSharp-cpu": "0.107.0"
+        },
+        "compile": {
+          "lib/net10.0/SepalSolver.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/SepalSolver.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "SepalSolver.PlotLib/1.3.9.3": {
         "type": "package",
         "dependencies": {
           "CSharpMath": "0.5.1",
@@ -1325,7 +1355,7 @@
           "Magick.NET-Q16-AnyCPU": "14.17.1",
           "Magick.NET.Core": "14.17.1",
           "ScottPlot": "5.1.59",
-          "SepalSolver": "1.3.9.1"
+          "SepalSolver": "1.3.9.3"
         },
         "compile": {
           "lib/net10.0/SepalSolver.PlotLib.dll": {}
@@ -1659,33 +1689,6 @@
         "build": {
           "buildTransitive/net8.0/TorchSharp-cpu.props": {},
           "buildTransitive/net8.0/TorchSharp-cpu.targets": {}
-        }
-      },
-      "SepalSolver/1.3.9.1": {
-        "type": "project",
-        "framework": ".NETCoreApp,Version=v10.0",
-        "dependencies": {
-          "Highs.Native": "1.16.1",
-          "MKL.NET": "1.7.0",
-          "MKL.NET.win-x64": "2022.0.0.115",
-          "Microsoft.CodeAnalysis.CSharp": "5.12.0",
-          "Microsoft.CodeAnalysis.Common": "5.12.0",
-          "Microsoft.Data.Analysis": "0.24.0",
-          "Microsoft.ML": "6.0.0",
-          "Microsoft.ML.CpuMath": "6.0.0",
-          "Microsoft.ML.FastTree": "6.0.0",
-          "Microsoft.ML.ImageAnalytics": "6.0.0",
-          "Microsoft.ML.LightGbm": "6.0.0",
-          "Microsoft.ML.TensorFlow": "6.0.0",
-          "Microsoft.ML.TorchSharp": "0.24.0",
-          "System.Drawing.Common": "11.0.0",
-          "TorchSharp-cpu": "0.107.0"
-        },
-        "compile": {
-          "bin/placeholder/SepalSolver.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/SepalSolver.dll": {}
         }
       }
     }
@@ -2845,15 +2848,29 @@
         "scottplot.nuspec"
       ]
     },
-    "SepalSolver.PlotLib/1.3.9.1": {
-      "sha512": "Vtym6F3sQrlgCTvJxEooHk04s7gAl6B/LROk9unwg8HT0WJEEu2M+goxU5yDBfVfoHkZ1CJGIc5ohV2uilKL3w==",
+    "SepalSolver/1.3.9.3": {
+      "sha512": "atYh9v1scqY7xgJ+V4+DSBWRWXdr24OLwEiuR929zDV8v3r1iUcfFvCDxcdOK4fuAE4/Bj48Run3aghM2XE2JQ==",
       "type": "package",
-      "path": "sepalsolver.plotlib/1.3.9.1",
+      "path": "sepalsolver/1.3.9.3",
+      "files": [
+        ".nupkg.metadata",
+        "README.md",
+        "lib/net10.0/SepalSolver.dll",
+        "lib/net10.0/SepalSolver.xml",
+        "sepalsolver.1.3.9.3.nupkg.sha512",
+        "sepalsolver.nuspec",
+        "sepalsolver.png"
+      ]
+    },
+    "SepalSolver.PlotLib/1.3.9.3": {
+      "sha512": "AqVSawT/mqqanL/s6IoCEbyQXxLr/tLac+lkMENYnVwDq5RPuMwOTrReBpHTIy83q8+IFYkKNtR0EH4UZYgTEQ==",
+      "type": "package",
+      "path": "sepalsolver.plotlib/1.3.9.3",
       "files": [
         ".nupkg.metadata",
         "README.md",
         "lib/net10.0/SepalSolver.PlotLib.dll",
-        "sepalsolver.plotlib.1.3.9.1.nupkg.sha512",
+        "sepalsolver.plotlib.1.3.9.3.nupkg.sha512",
         "sepalsolver.plotlib.nuspec"
       ]
     },
@@ -3286,19 +3303,13 @@
         "torchsharp-cpu.0.107.0.nupkg.sha512",
         "torchsharp-cpu.nuspec"
       ]
-    },
-    "SepalSolver/1.3.9.1": {
-      "type": "project",
-      "path": "../sepalsolver/SepalSolver/SepalSolver.csproj",
-      "msbuildProject": "../sepalsolver/SepalSolver/SepalSolver.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
       "Microsoft.CodeAnalysis.CSharp.Scripting >= 5.12.0",
       "Microsoft.CodeAnalysis.Scripting >= 5.12.0",
-      "SepalSolver >= 1.3.9.1",
-      "SepalSolver.PlotLib >= 1.3.9.1"
+      "SepalSolver.PlotLib >= 1.3.9.3"
     ]
   },
   "packageFolders": {
@@ -3334,11 +3345,7 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {
-            "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\sepalsolver\\SepalSolver\\SepalSolver.csproj": {
-              "projectPath": "C:\\Users\\lateef.a.kareem\\Documents\\GitHub\\sepalsolver\\SepalSolver\\SepalSolver.csproj"
-            }
-          }
+          "projectReferences": {}
         }
       },
       "warningProperties": {
@@ -3368,7 +3375,7 @@
           },
           "SepalSolver.PlotLib": {
             "target": "Package",
-            "version": "[1.3.9.1, )"
+            "version": "[1.3.9.3, )"
           }
         },
         "imports": [

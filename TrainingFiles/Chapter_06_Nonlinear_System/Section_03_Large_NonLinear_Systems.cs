@@ -1,6 +1,6 @@
 ﻿using static SepalSolver.Ode;
 
-namespace ConsoleApp1.TrainingFiles.Chapter_06_Solution_of_Nonlinear_System
+namespace ConsoleApp1.TrainingFiles.Chapter_06_Nonlinear_System
 {
     internal class Section_03_Large_NonLinear_Systems
     {
