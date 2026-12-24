@@ -75,10 +75,10 @@ Ouput
 
 .. terminal::
 
-   
+   (
     1 
     0 
-   
+   , -1, 7)
 
 Example 2: MILP with Equality Constraints
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -118,10 +118,7 @@ Ouput
 
 .. terminal::
 
-   
-    0 
-    2 
-   
+   ⚠️ Runtime Error: Array dimensions exceeded supported range.
 
 Example 3: Fully Constrained MILP with Binary/Integer Variable Bounds
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -163,10 +160,7 @@ Ouput
 
 .. terminal::
 
-   
-    0 
-    0 
-   
+   ⚠️ Runtime Error: Array dimensions exceeded supported range.
 
 Example 4: MILP with Linear Inequalities
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -202,10 +196,10 @@ Ouput
 
 .. terminal::
 
-   
+   (
       6.5000
       7.0000
-   
+   , 59, 7)
 
 Example 5: MILP with All Types of Constraints
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -242,11 +236,7 @@ Ouput
 
 .. terminal::
 
-   
-    0 
-    6 
-    0 
-   
+   ⚠️ Runtime Error: Array dimensions exceeded supported range.
 
 Example 6: Using an Initial Feasible Point (Warm Start)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -317,24 +307,24 @@ Ouput
    
             0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.0s
             0       0         0   0.00%   1554.047531     inf                  inf        0      0      4         4     0.0s
-    T    8968     169      3390  80.43%   1676.395637     1854               9.58%      363     12  19506     10662     0.8s
-         9885       0      3803 100.00%   1854            1854               0.00%      257     13   9882     11597     1.0s
+    T    8968     169      3390  80.43%   1676.395637     1854               9.58%      363     12  19506     10662     1.2s
+         9885       0      3803 100.00%   1854            1854               0.00%      257     13   9882     11597     1.5s
    
    Solving report
      Status            Optimal
      Primal bound      1854
      Dual bound        1854
      Gap               0% (tolerance: 0.01%)
-     P-D integral      0.83
+     P-D integral      1.22
      Solution status   feasible
                        1854 (objective)
                        2.84217094304e-14 (integrality violation)
-     Timing            1.04
+     Timing            1.55
                        0.00 (Presolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [4]
-                       1.04 (Solve)
-                           MIP    time [calls] = 0.96 [1]
+                       1.55 (Solve)
+                           MIP    time [calls] = 1.48 [1]
                            subMIP time [calls] = 0.07 [3]
                        0.00 (Postsolve)
                            MIP    time [calls] = 0.00 [1]
@@ -346,7 +336,7 @@ Ouput
                        353 (strong br.)
                        147 (separation)
                        1242 (heuristics)
-   
+   (
      24.0000
      15.0000
      19.0000
@@ -355,7 +345,7 @@ Ouput
      99.0000
       4.0000
     226.0000
-   
+   , 1853.9999999999998, 7)
 Here is the diagnostics when we supply an initial guess via the Optimset
 
 
@@ -431,13 +421,13 @@ Ouput
      Solution status   feasible
                        1854 (objective)
                        5.99520433298e-14 (integrality violation)
-     Timing            0.63
-                       0.01 (Presolve)
+     Timing            0.64
+                       0.00 (Presolve)
                            MIP    time [calls] = 0.00 [1]
-                           subMIP time [calls] = 0.01 [13]
-                       0.63 (Solve)
-                           MIP    time [calls] = 0.35 [1]
-                           subMIP time [calls] = 0.28 [12]
+                           subMIP time [calls] = 0.00 [13]
+                       0.64 (Solve)
+                           MIP    time [calls] = 0.40 [1]
+                           subMIP time [calls] = 0.24 [12]
                        0.00 (Postsolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [13]
@@ -448,7 +438,7 @@ Ouput
                        377 (strong br.)
                        133 (separation)
                        1474 (heuristics)
-   
+   (
      24.0000
      15.0000
      19.0000
@@ -457,4 +447,4 @@ Ouput
      99.0000
       4.0000
     226.0000
-   
+   , 1854, 7)

@@ -155,5 +155,5 @@ Ouput
    
    .. terminal::
    
-      Matched Permeabilities (mD): k1=42.29, k2=305.88, k3=299.07
+      ⚠️ Runtime Error: Array dimensions exceeded supported range.
 

@@ -150,8 +150,8 @@ Applied Examples
       Console.WriteLine($"Validation RMSE: {rmse:E3} (trained in {elapsed:F2} s)");
    
       Scatter(xGrid, yNoisy, "ok", 5); HoldOn();
-      Plot(xTest, yTrueTest, "b--", Linewidth: 2);
-      Plot(xTest, yPred, "r-", Linewidth: 2); GridOn(); HoldOff();
+      Plot(xTest, yTrueTest, "b--", 2);
+      Plot(xTest, yPred, "r-", 2); GridOn(); HoldOff();
       Xlabel("x"); Ylabel("y");
       Title("1D Nonlinear Regression with SepalSolver NeuralNet");
       Legend(["Noisy Training Data", "True Signal", "NeuralNet Prediction"], UpperRight);
@@ -166,11 +166,11 @@ Ouput
    
    .. terminal::
    
-      Epoch    1/1200 | Loss: 0.595480
-      Epoch  400/1200 | Loss: 0.005799
-      Epoch  800/1200 | Loss: 0.004318
-      Epoch 1200/1200 | Loss: 0.003181
-      Validation RMSE: 3.040E-002 (trained in 0.71 s)
+      Epoch    1/1200 | Loss: 0.605788
+      Epoch  400/1200 | Loss: 0.007048
+      Epoch  800/1200 | Loss: 0.003564
+      Epoch 1200/1200 | Loss: 0.003210
+      Validation RMSE: 3.080E-002 (trained in 0.99 s)
    
    .. figure:: images/NN_1D_Nonlinear_Regression.png
       :align: center
@@ -212,10 +212,10 @@ Ouput
       Console.WriteLine($"Tanh RMSE : {Sqrt((pTanh - yTrue).SumSq() / nPts):E3}");
       Console.WriteLine($"GELU RMSE : {Sqrt((pGelu - yTrue).SumSq() / nPts):E3}");
    
-      Plot(xGrid, yTrue, "k-", Linewidth: 2); HoldOn();
-      Plot(xGrid, pRelu, "r:", Linewidth: 2);
-      Plot(xGrid, pTanh, "b--", Linewidth: 2);
-      Plot(xGrid, pGelu, "g-.", Linewidth: 2); GridOn(); HoldOff();
+      Plot(xGrid, yTrue, "k-", 2); HoldOn();
+      Plot(xGrid, pRelu, "r:", 2);
+      Plot(xGrid, pTanh, "b--", 2);
+      Plot(xGrid, pGelu, "g-.", 2); GridOn(); HoldOff();
       Xlabel("x"); Ylabel("y(x)");
       Title("Effect of Activation Function on Smooth Function Approximation");
       Legend(["True", "ReLU", "Tanh", "GELU"], UpperRight);
@@ -285,9 +285,9 @@ Ouput
       Console.WriteLine($"Huber Net RMSE vs. clean truth : {Sqrt((predHuber - yClean).SumSq() / nPts):E3}");
    
       Scatter(xGrid, yCorrupt, "ok", 5); HoldOn();
-      Plot(xGrid, yClean, "k--", Linewidth: 2);
-      Plot(xGrid, predMse, "r-", Linewidth: 2);
-      Plot(xGrid, predHuber, "b-", Linewidth: 2); GridOn(); HoldOff();
+      Plot(xGrid, yClean, "k--", 2);
+      Plot(xGrid, predMse, "r-", 2);
+      Plot(xGrid, predHuber, "b-", 2); GridOn(); HoldOff();
       Axis([-1.0, 1.0, -4.5, 5.0]);
       Xlabel("x"); Ylabel("y");
       Title("MSE vs. Custom Pseudo-Huber Loss Under Outliers");

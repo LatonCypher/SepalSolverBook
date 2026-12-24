@@ -350,8 +350,8 @@ Ouput
           Console.WriteLine($"t = {t:F2}: max |u_PINN - u_exact| = {Abs(uPn - uEx).Max():E3}");
       }
    
-      Plot(xEval, Upinn, "-", Linewidth: 3); HoldOn();
-      Plot(xEval, Uexact, "k--", Linewidth: 2); GridOn(); HoldOff();
+      Plot(xEval, Upinn, "-", 3); HoldOn();
+      Plot(xEval, Uexact, "k--", 2); GridOn(); HoldOff();
       Xlabel("Position x"); Ylabel("Temperature u(x, t)");
       Title("1D Heat Equation: Space-Time PINN (solid) vs. Exact (dashed)");
       Legend(tSnaps.Select(t => $"t = {t:F2}"), UpperRight);
@@ -525,7 +525,7 @@ Ouput
           double tD = tBar * tDMax;
    
           using var scope = torch.NewDisposeScope();
-          var ptWell = torch.tensor(new[] { 0.0f, tBar }, [1, 2], dtype: torch.ScalarType.Float32, requires_grad: true);
+          var ptWell = torch.tensor([0.0f, tBar], [1, 2], dtype: torch.ScalarType.Float32, requires_grad: true);
           var pWellPred = pinnNet.forward(ptWell);
           var grad = ComputeAllPartials(pWellPred, ptWell);
           float dp_dx_bar = grad[0][0].item<float>();
@@ -545,7 +545,7 @@ Ouput
               using (torch.no_grad())
               {
                   var xBatch = torch.tensor(batchIn, [nxPlot, 2]);
-                  float[] pBarPred = pinnNet.forward(xBatch).data<float>().ToArray();
+                  float[] pBarPred = [.. pinnNet.forward(xBatch).data<float>()];
                   for (int i = 0; i < nxPlot; i++)
                   {
                       pPinnProf[i] = pwf + pBarPred[i] * (p0 - pwf);
@@ -562,8 +562,8 @@ Ouput
       Title("1D Reservoir Pressure: PINN (solid) vs. Exact (dashed)");
    
       Subplot(1, 2, 1);
-      Plot(testDays, qExactArr, "k-", Linewidth: 2); HoldOn();
-      Plot(testDays, qPinnArr, "r--", Linewidth: 2); GridOn(); HoldOff();
+      Plot(testDays, qExactArr, "k-", 2); HoldOn();
+      Plot(testDays, qPinnArr, "r--", 2); GridOn(); HoldOff();
       Axis([0, 30, 0, 5]);
       Xlabel("Time (days)"); Ylabel("Well Flow Rate (STB/day)");
       Title("Well Production Rate Decline (Darcy Autograd)");

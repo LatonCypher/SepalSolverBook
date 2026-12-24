@@ -128,5 +128,7 @@ Ouput
    
    .. terminal::
    
-      ⚠️ Runtime Error: Illegal value at parameter 4
+      Recovered spike at index 10: 3.280 (true: 3.500)
+      Recovered spike at index 28: 1.719 (true: 2.000)
+      Recovered spike at index 41: 4.306 (true: 4.200)
 

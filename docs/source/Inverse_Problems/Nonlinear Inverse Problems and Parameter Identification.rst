@@ -88,7 +88,7 @@ Ouput
    
    .. terminal::
    
-      Estimated parameters: [3.043, 0.617, 3.990]
+      ⚠️ Runtime Error: Array dimensions exceeded supported range.
 
 
 .. admonition:: Example 2 :  Cross-Well Seismic Travel-Time Tomography (Constrained Fmincon)

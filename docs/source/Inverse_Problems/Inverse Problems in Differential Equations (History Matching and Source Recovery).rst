@@ -82,7 +82,7 @@ Ouput
    
    .. terminal::
    
-      Recovered kinetics: k1 = 1.2926 (true 1.2), k2 = 0.4012 (true 0.4)
+      ⚠️ Runtime Error: Array dimensions exceeded supported range.
    
    .. figure:: images/Kinetic_Rate_Identification_from_Partial_Observations.png
       :align: center
@@ -135,5 +135,5 @@ Ouput
    
    .. terminal::
    
-      ⚠️ Runtime Error: Illegal value at parameter 4
+      ⚠️ Runtime Error: Array dimensions exceeded supported range.
 

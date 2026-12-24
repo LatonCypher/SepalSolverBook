@@ -90,16 +90,15 @@ Ouput
 
     Iteration    Func-count       f(x)      Norm of Step
         0            1          31.7962        start      
-        1           1001        3.98768       7.92421     
-        2           1002        0.65762       1.13502     
-        3           1003        0.02943       0.22302     
-        4           1004        0.00773       0.00828     
-        5           1005        0.00232       0.00181     
-        6           1006      4.585e-005     7.742e-004   
-        7           1007      1.117e-005     1.109e-005   
-        8           1008      1.841e-006     2.577e-006   
-        9           1009      1.071e-007     5.041e-007   
-        10          1010      2.527e-008     1.911e-008   
+        1           1000        3.98768       7.92421     
+        2           1001        0.65762       1.13502     
+        3           1002        0.02943       0.22302     
+        4           1003        0.00773       0.00828     
+        5           1004        0.00232       0.00181     
+        6           1005      4.585e-005     7.742e-004   
+        7           1006      1.117e-005     1.109e-005   
+        8           1007      1.841e-006     2.577e-006   
+        9           1008      1.071e-007     5.041e-007   
    x = 
      -0.5708
      -0.6819
@@ -123,8 +122,8 @@ Ouput
      -0.5960
      -0.4164
    
-   2.5270816596766633E-08
-   Elapsed time: 2.5587872 seconds
+   1.0714771382681209E-07
+   Elapsed time: 1.7907697 seconds
 
 While finite difference approximations are convenient, they are computationally 
 expensive, introduce numerical errors, and fail to exploit structural
@@ -177,7 +176,6 @@ Ouput
         2            9          0.11320       1.32541     
         3            13       1.317e-004      0.03979     
         4            17       1.002e-009     4.553e-005   
-        5            21       3.420e-015     3.361e-010   
    x = 
      -0.5708
      -0.6819
@@ -201,8 +199,8 @@ Ouput
      -0.5960
      -0.4164
    
-   3.420135685938544E-15
-   Elapsed time: 0.040171 seconds
+   1.002024440450232E-09
+   Elapsed time: 0.0546229 seconds
 
 Examples 3: Solving Large Sparse Systems Using Analytical Jacobians
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -258,7 +256,6 @@ Ouput
         2            3          0.11320       1.32541     
         3            4        1.317e-004      0.03979     
         4            5        1.065e-009     4.555e-005   
-        5            6        7.448e-015     3.582e-010   
    x = 
      -0.5708
      -0.6819
@@ -282,8 +279,8 @@ Ouput
      -0.5960
      -0.4164
    
-   7.448429925158487E-15
-   Elapsed time: 0.0273183 seconds
+   1.0645951775281114E-09
+   Elapsed time: 0.0200837 seconds
 
 
 Examples 4: Solving Large Sparse Systems Using Analytical Jacobians
@@ -345,7 +342,6 @@ Ouput
         0            1          365.800        start      
         1            2          1880.53       220.179     
         2            3             0          188.053     
-        3            4             0             0        
    x = 
     1 
     1 
@@ -370,4 +366,4 @@ Ouput
     1 
    
    0
-   Elapsed time: 0.0137395 seconds
+   Elapsed time: 0.0061911 seconds

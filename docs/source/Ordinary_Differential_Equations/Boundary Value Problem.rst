@@ -119,9 +119,9 @@ Ouput
    
    .. terminal::
    
-      Computed f''(0)   : 0.3320487
+      Computed f''(0)   : 0.3320497
       Blasius Benchmark : 0.3320573
-      Absolute Error    : 8.550E-006
+      Absolute Error    : 7.630E-006
    
    .. figure:: images/Blasius-Incompressible-Shooting.png
       :align: center

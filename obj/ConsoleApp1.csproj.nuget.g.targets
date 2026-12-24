@@ -7,7 +7,7 @@
     <Import Project="$(NuGetPackageRoot)libtorch-cpu-linux-x64\2.10.0\buildTransitive\netstandard2.0\libtorch-cpu-linux-x64.targets" Condition="Exists('$(NuGetPackageRoot)libtorch-cpu-linux-x64\2.10.0\buildTransitive\netstandard2.0\libtorch-cpu-linux-x64.targets')" />
     <Import Project="$(NuGetPackageRoot)libtorch-cpu\2.10.0\buildTransitive\netstandard2.0\libtorch-cpu.targets" Condition="Exists('$(NuGetPackageRoot)libtorch-cpu\2.10.0\buildTransitive\netstandard2.0\libtorch-cpu.targets')" />
     <Import Project="$(NuGetPackageRoot)torchsharp-cpu\0.107.0\buildTransitive\net8.0\TorchSharp-cpu.targets" Condition="Exists('$(NuGetPackageRoot)torchsharp-cpu\0.107.0\buildTransitive\net8.0\TorchSharp-cpu.targets')" />
-    <Import Project="$(NuGetPackageRoot)microsoft.codeanalysis.analyzers\5.9.0\buildTransitive\Microsoft.CodeAnalysis.Analyzers.targets" Condition="Exists('$(NuGetPackageRoot)microsoft.codeanalysis.analyzers\5.9.0\buildTransitive\Microsoft.CodeAnalysis.Analyzers.targets')" />
     <Import Project="$(NuGetPackageRoot)magick.net-q16-anycpu\14.17.1\buildTransitive\netstandard20\Magick.NET-Q16-AnyCPU.targets" Condition="Exists('$(NuGetPackageRoot)magick.net-q16-anycpu\14.17.1\buildTransitive\netstandard20\Magick.NET-Q16-AnyCPU.targets')" />
+    <Import Project="$(NuGetPackageRoot)microsoft.codeanalysis.analyzers\5.9.0\buildTransitive\Microsoft.CodeAnalysis.Analyzers.targets" Condition="Exists('$(NuGetPackageRoot)microsoft.codeanalysis.analyzers\5.9.0\buildTransitive\Microsoft.CodeAnalysis.Analyzers.targets')" />
   </ImportGroup>
 </Project>
