@@ -170,7 +170,7 @@ Ouput
       Epoch  400/1200 | Loss: 0.005799
       Epoch  800/1200 | Loss: 0.004318
       Epoch 1200/1200 | Loss: 0.003181
-      Validation RMSE: 3.040E-002 (trained in 0.60 s)
+      Validation RMSE: 3.040E-002 (trained in 0.71 s)
    
    .. figure:: images/NN_1D_Nonlinear_Regression.png
       :align: center

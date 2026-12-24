@@ -40,8 +40,14 @@ SepalSolver PINN API
 
 .. code-block:: csharp
 
-   // Compute exact partial derivative dy/dx (nest calls for higher-order derivatives)
-   torch.Tensor dydx = NeuralNet.ComputeGrad(torch.Tensor y, torch.Tensor x);
+   // Sample collocation and constant boundary/initial tensors
+   torch.Tensor xPts = SampleCollocationPoints(int count, float minVal = 0f, float maxVal = 1f);
+   torch.Tensor t0   = SampleConstantPoints(int count, float constantValue);
+  
+   // Compute exact partial derivatives (scalar or full [N, D] gradient / partials array)
+   torch.Tensor dydx       = NeuralNet.ComputeGrad(torch.Tensor y, torch.Tensor x);
+   torch.Tensor gradU      = ComputeGradient(torch.Tensor u, torch.Tensor x, bool createGraph = true);
+   torch.Tensor[] partials = ComputeAllPartials(torch.Tensor u, torch.Tensor x, bool createGraph = true);
   
    // Stage 1: Adam training; computeLoss receives pre-evaluated (uRes, uInit, uBounds)
    net.FitPINN(
@@ -387,5 +393,225 @@ Ouput
    .. figure:: images/PINN_1D_Heat_Equation.png
       :align: center
       :alt: PINN_1D_Heat_Equation.png
+   
+
+
+.. admonition:: Example 4 :  1D Reservoir Pressure Diffusivity and Well Rate Decline (Petroleum Engineering PINN)
+
+   Solve the dimensionless 1D transient reservoir diffusivity equation :math:`\frac{1}{t_{D,\max}}\frac{\partial \bar{p}}{\partial \bar{t}} = \frac{\partial^2 \bar{p}}{\partial \bar{x}^2}` on :math:`(\bar{x}, \bar{t}) \in [0, 1]^2` for a homogeneous reservoir (:math:`k = 120\text{ mD}`, :math:`\phi = 0.20`, :math:`\mu = 1.0\text{ cP}`, :math:`c_t = 10^{-5}\text{ psi}^{-1}`, :math:`x_e = 500\text{ m}`, :math:`p_0 = 25\text{ MPa}`, :math:`p_{wf} = 3\text{ MPa}`, :math:`t_{\max} = 30\text{ days}`) with initial condition :math:`\bar{p}(\bar{x}, 0) = 1`, constant bottom-hole wellbore pressure :math:`\bar{p}(0, \bar{t}) = 0`, and sealed outer no-flow boundary :math:`\frac{\partial \bar{p}}{\partial \bar{x}}(1, \bar{t}) = 0`. Using SepalSolver's built-in ``SampleCollocationPoints``, ``SampleConstantPoints``, ``ComputeGradient``, and ``ComputeAllPartials`` helpers, train a ``[2, 32, 32, 32, 1]`` PINN with Adam followed by conservative L-BFGS, recover the physical wellbore production rate :math:`q(t) = 0.001127\,\frac{k A}{\mu}\frac{\partial p}{\partial x}\big|_{x=0}` via automatic differentiation, and validate against the analytical Fourier series solution:
+   
+   
+   .. code-block:: csharp
+   
+      static double ComputePressure(double xBar, double tD, int terms = 200)
+      {
+          if (xBar <= 0.0 && tD > 0.0) return 0.0;
+          if (tD <= 0.0) return (xBar == 0.0) ? 0.0 : 1.0;
+          double sum = 0.0;
+          for (int n = 0; n < terms; n++)
+          {
+              double m = 2 * n + 1, lambda = m * pi / 2.0;
+              sum += Sin(lambda * xBar) * Exp(-lambda * lambda * tD) / m;
+          }
+          return 4.0 * sum / pi;
+      }
+   
+      static double ComputeWellGrad(double tD, int terms = 200)
+      {
+          double sum = 0.0;
+          for (int n = 0; n < terms; n++)
+          {
+              double m = 2 * n + 1, lambda = m * pi / 2.0;
+              sum += Exp(-lambda * lambda * tD);
+          }
+          return 2.0 * sum;
+      }
+   
+      rgnseed = 42;
+      torch.random.manual_seed(42);
+   
+      // 1. Reservoir and fluid parameters converted to oilfield units
+      double k_d = 120.0, tMax_d = 30.0, phi_d = 0.20, mu_d = 1.0, ct_d = 1e-5;
+      double xe_d = 500.0, p0_d = 25.0, pwf_d = 3.0, A_d = 1.0;
+   
+      float k = (float)k_d;
+      float tMax_hr = (float)(tMax_d * 24.0);              // 720 hr
+      float phi = (float)phi_d, mu = (float)mu_d, ct = (float)ct_d;
+      float xe = (float)(xe_d * 3.280839895);              // ft
+      float p0 = (float)(p0_d * 145.03773773);             // psia
+      float pwf = (float)(pwf_d * 145.03773773);           // psia
+      float A = (float)(A_d * 10.7639104167);              // ft^2
+   
+      const float C_FIELD = 0.0002637f;                    // Field diffusivity constant (t in hr)
+      const float C_DARCY = 0.001127f;                     // Linear Darcy constant (STB/day, Bo = 1)
+      float tDMax = (C_FIELD * k * tMax_hr) / (phi * mu * ct * (xe * xe));
+      Console.WriteLine($"Computed dimensionless time tD_max: {tDMax:F4}");
+   
+      // 2. Collocation, initial, and boundary sampling (offset slightly from (0, 0) corner jump)
+      int nRes = 2500, nInit = 500, nWell = 500, nOuter = 500;
+      const float eps = 1e-3f;
+      torch.Tensor xRes, xInit, xWell, xOuter;
+      {
+          using var x = SampleCollocationPoints(nRes, eps, 1.0f);
+          using var t = SampleCollocationPoints(nRes, eps, 1.0f);
+          xRes = torch.cat([x, t], dim: 1).requires_grad_(true);
+      }
+      {
+          using var x = SampleCollocationPoints(nInit, eps, 1.0f);
+          using var t = SampleConstantPoints(nInit, 0.0f);
+          xInit = torch.cat([x, t], dim: 1);
+      }
+      {
+          using var x = SampleConstantPoints(nWell, 0.0f);
+          using var t = SampleCollocationPoints(nWell, eps, 1.0f);
+          xWell = torch.cat([x, t], dim: 1);
+      }
+      {
+          using var x = SampleConstantPoints(nOuter, 1.0f);
+          using var t = SampleCollocationPoints(nOuter, 0.0f, 1.0f);
+          xOuter = torch.cat([x, t], dim: 1).requires_grad_(true);
+      }
+      torch.Tensor[] xBounds = [xWell, xOuter];
+   
+      // 3. Leak-free composite physics loss (PDE + IC + Well Dirichlet + Outer Neumann)
+      torch.Tensor pinnDiffusivityLoss(torch.Tensor pRes, torch.Tensor pInit, torch.Tensor[] pBounds)
+      {
+          using var scope = torch.NewDisposeScope();
+          var pWell = pBounds[0];
+          var pOuter = pBounds[1];
+   
+          var gradRes = ComputeGradient(pRes, xRes, createGraph: true);
+          var dp_dx = gradRes.slice(1, 0, 1, 1);
+          var dp_dt = gradRes.slice(1, 1, 2, 1);
+   
+          var gradRes2 = ComputeGradient(dp_dx, xRes, createGraph: true);
+          var d2p_dx2 = gradRes2.slice(1, 0, 1, 1);
+   
+          var lossRes = ((dp_dt / tDMax) - d2p_dx2).pow(2).mean();
+          var lossInit = (pInit - 1.0f).pow(2).mean();
+          var lossWell = pWell.pow(2).mean();
+   
+          var gradOuter = ComputeGradient(pOuter, xOuter, createGraph: true);
+          var lossOuter = gradOuter.slice(1, 0, 1, 1).pow(2).mean();
+   
+          var totalLoss = lossRes + 10.0f * lossInit + 10.0f * lossWell + lossOuter;
+          return totalLoss.MoveToOuterDisposeScope();
+      }
+   
+      // 4. Two-stage training: Adam exploration + conservative L-BFGS refinement
+      var pinnNet = new NeuralNet("Diffusivity1D_PINN", [2, 32, 32, 32, 1], ActivationType.Tanh, WeightInit.XavierNormal);
+      pinnNet.FitPINN(xRes, xInit, xBounds, pinnDiffusivityLoss,
+          new TrainSet { Epochs = 2500, LearningRate = 0.003, Printstride = 500, Verbose = true });
+      pinnNet.train();
+      pinnNet.FitPINN_LBFGS(xRes, xInit, xBounds, pinnDiffusivityLoss,
+          new TrainSet { Epochs = 80, LearningRate = 0.1, HistorySize = 50, Verbose = false });
+   
+      // 5. Verify pressure profiles and well rate decline against analytical Fourier solution
+      pinnNet.eval();
+      double[] testDays = Linspace(1.0, 30.0, 30);
+      double[] snapDays = [1, 2, 5, 10, 20, 30];
+      int nxPlot = 50;
+      ColVec xBarGrid = Linspace(0.0, 1.0, nxPlot);
+      ColVec position = xBarGrid * xe;
+      double[] qPinnArr = new double[testDays.Length];
+      double[] qExactArr = new double[testDays.Length];
+   
+      Figure(1100, 460);
+      Subplot(1, 2, 0); HoldOn();
+      for (int dIdx = 0; dIdx < testDays.Length; dIdx++)
+      {
+          double day = testDays[dIdx];
+          float tBar = (float)(day / tMax_d);
+          double tD = tBar * tDMax;
+   
+          using var scope = torch.NewDisposeScope();
+          var ptWell = torch.tensor(new[] { 0.0f, tBar }, [1, 2], dtype: torch.ScalarType.Float32, requires_grad: true);
+          var pWellPred = pinnNet.forward(ptWell);
+          var grad = ComputeAllPartials(pWellPred, ptWell);
+          float dp_dx_bar = grad[0][0].item<float>();
+   
+          qPinnArr[dIdx] = C_DARCY * (k * A / mu) * (dp_dx_bar * (p0 - pwf) / xe);
+          qExactArr[dIdx] = C_DARCY * (k * A / mu) * (ComputeWellGrad(tD) * (p0 - pwf) / xe);
+   
+          if (snapDays.Contains(day))
+          {
+              float[] batchIn = new float[nxPlot * 2];
+              for (int i = 0; i < nxPlot; i++)
+              {
+                  batchIn[2 * i] = (float)xBarGrid[i];
+                  batchIn[2 * i + 1] = tBar;
+              }
+              double[] pPinnProf = new double[nxPlot], pExactProf = new double[nxPlot];
+              using (torch.no_grad())
+              {
+                  var xBatch = torch.tensor(batchIn, [nxPlot, 2]);
+                  float[] pBarPred = pinnNet.forward(xBatch).data<float>().ToArray();
+                  for (int i = 0; i < nxPlot; i++)
+                  {
+                      pPinnProf[i] = pwf + pBarPred[i] * (p0 - pwf);
+                      pExactProf[i] = pwf + ComputePressure(xBarGrid[i], tD) * (p0 - pwf);
+                  }
+              }
+              Plot(position, pPinnProf, Linewidth: 2);
+              Plot(position, pExactProf, "k--", Linewidth: 1);
+              Console.WriteLine($"Day {day,2:F0}: q_PINN = {qPinnArr[dIdx],5:F3} vs. q_Exact = {qExactArr[dIdx],5:F3} STB/day");
+          }
+      }
+      GridOn(); HoldOff();
+      Xlabel("Distance x (ft)"); Ylabel("Pressure (psia)");
+      Title("1D Reservoir Pressure: PINN (solid) vs. Exact (dashed)");
+   
+      Subplot(1, 2, 1);
+      Plot(testDays, qExactArr, "k-", Linewidth: 2); HoldOn();
+      Plot(testDays, qPinnArr, "r--", Linewidth: 2); GridOn(); HoldOff();
+      Axis([0, 30, 0, 5]);
+      Xlabel("Time (days)"); Ylabel("Well Flow Rate (STB/day)");
+      Title("Well Production Rate Decline (Darcy Autograd)");
+      Legend(["Exact Analytical", "PINN (Adam + L-BFGS)"], UpperRight);
+      SaveAs("PINN_Reservoir_Diffusivity.png", 1100, 460);
+      CloseFig();
+   
+      pinnNet.Dispose(); xRes.Dispose(); xInit.Dispose(); xWell.Dispose(); xOuter.Dispose();
+   
+   
+   
+
+Ouput
+
+   
+   .. terminal::
+   
+      Computed dimensionless time tD_max: 4.2333
+      Epoch    1/2500 | PINN Loss: 1.1700E+001
+      Epoch  500/2500 | PINN Loss: 1.2572E-001
+      Epoch 1000/2500 | PINN Loss: 6.3841E-002
+      Epoch 1500/2500 | PINN Loss: 3.2929E-002
+      Epoch 2000/2500 | PINN Loss: 1.5494E-002
+      Epoch 2500/2500 | PINN Loss: 8.4823E-003
+      
+      --- Starting L-BFGS Fine-Tuning (MaxIter: 80) ---
+      [L-BFGS Iter    1/80] Composite Loss: 8.472102E-003
+      [L-BFGS Iter    8/80] Composite Loss: 1.520873E-002
+      [L-BFGS Iter   16/80] Composite Loss: 9.846298E-003
+      [L-BFGS Iter   24/80] Composite Loss: 8.755689E-003
+      [L-BFGS Iter   32/80] Composite Loss: 8.509247E-003
+      [L-BFGS Iter   40/80] Composite Loss: 8.453902E-003
+      [L-BFGS Iter   48/80] Composite Loss: 8.440415E-003
+      [L-BFGS Iter   56/80] Composite Loss: 8.434713E-003
+      [L-BFGS Iter   64/80] Composite Loss: 8.427639E-003
+      [L-BFGS Iter   72/80] Composite Loss: 8.419084E-003
+      [L-BFGS Iter   80/80] Composite Loss: 8.405933E-003
+      --- L-BFGS Fine-Tuning Completed ---
+      
+      Day  1: q_PINN = 4.013 vs. q_Exact = 4.246 STB/day
+      Day  2: q_PINN = 2.706 vs. q_Exact = 2.833 STB/day
+      Day  5: q_PINN = 1.007 vs. q_Exact = 0.993 STB/day
+      Day 10: q_PINN = 0.209 vs. q_Exact = 0.174 STB/day
+      Day 20: q_PINN = 0.003 vs. q_Exact = 0.005 STB/day
+      Day 30: q_PINN = -0.012 vs. q_Exact = 0.000 STB/day
+   
+   .. figure:: images/PINN_Reservoir_Diffusivity.png
+      :align: center
+      :alt: PINN_Reservoir_Diffusivity.png
    
 
