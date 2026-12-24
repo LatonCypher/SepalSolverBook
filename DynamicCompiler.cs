@@ -15,7 +15,8 @@ public static class DynamicRunner
                 typeof(Regex).Assembly,                       // System.Text.RegularExpressions
                 typeof(Process).Assembly,                     // System.Diagnostics
                 typeof(SepalSolver.Math).Assembly,            // Your SepalSolver DLL
-                typeof(Chart).Assembly                        // Your SepalSolver PlotLob DLL
+                typeof(Chart).Assembly,                       // Your SepalSolver PlotLib DLL
+                typeof(TorchSharp.torch).Assembly             // TorchSharp for NeuralNet & PINNs
             )
             // ADD IMPORTS (The 'using' statements)
             .AddImports(
@@ -27,6 +28,7 @@ public static class DynamicRunner
                 "System.Diagnostics",
                 "SepalSolver",
                 "SepalSolver.PlotLib",
+                "TorchSharp",
                 // STATIC IMPORTS (The 'using static' equivalent)
                 "SepalSolver.Math",
                 "SepalSolver.PlotLib.Chart",

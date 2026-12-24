@@ -7,6 +7,7 @@ global using System.Diagnostics;
 global using SepalSolver;
 //global using SepalPlot3D;
 global using SepalSolver.PlotLib;
+global using TorchSharp;
 global using static SepalSolver.Math;
 global using static SepalSolver.PlotLib.Chart;
 global using static SepalSolver.PlotLib.Interpreter;
