@@ -411,7 +411,7 @@ Ouput
 
                                                Norm of      First-order 
     Iteration   Func-count       Resnorm          step       optimality 
-        0            5          1.7177e0                       3.5558e0 
+        0            5          1.7155e0                       3.5007e0 
    ⚠️ Runtime Error: Array dimensions exceeded supported range.
 
 .. figure:: images/Bi_Exponential_Fitting.gif

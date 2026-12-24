@@ -103,10 +103,10 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
             ///
             /// <code>
             {
-                int N = 2001;
+                int N = 20001;
                 double tol = 1e-6, v = N / 2;
                 ColVec b = Ones(N);
-                int maxiter = 1000;
+                int maxiter = 10000;
 
                 List<double> V = [];
                 List<int> I = [], J = [];
@@ -132,10 +132,10 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
             ///
             /// <code>
             {
-                int N = 2001;
+                int N = 20001;
                 double tol = 1e-6, v = N / 2;
                 ColVec b = Ones(N);
-                int maxiter = 1000;
+                int maxiter = 10000;
 
                 List<double> V = [];
                 List<int> I = [], J = [];
@@ -156,6 +156,34 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
             /// </code>
             /// </example>
             ///
+            /// <example 5> Solving a Large SPD Sparse System with LU factorization
+            /// Assemble a :math:`20\,001 \times 20\,001` symmetric positive-definite tridiagonal sparse matrix in coordinate (COO) format and solve :math:`A x = b` iteratively using ``ConjGrad``:
+            ///
+            /// <code>
+            {
+                int N = 20001;
+                double tol = 1e-6, v = N / 2;
+                ColVec b = Ones(N);
+                int maxiter = 10000;
+
+                List<double> V = [];
+                List<int> I = [], J = [];
+                for (int i = 0; i < N;)
+                {
+                    V.Add(Abs(v--)); I.Add(i); J.Add(i);
+                    if (i > 0) { V.Add(1); I.Add(i); J.Add(i - 1); }
+                    if (++i < N) { V.Add(1); I.Add(i - 1); J.Add(i); }
+                }
+                SparseMatrix A = new(I, J, V, N, N);
+
+                tic();
+                var Output = Mldivide(A, b);
+                var t2 = toc();
+
+                Console.WriteLine($"Mldivide solved in {t2:F4} sec");
+            }
+            /// </code>
+            /// </example>
             /// </BookContent>
         }
     }

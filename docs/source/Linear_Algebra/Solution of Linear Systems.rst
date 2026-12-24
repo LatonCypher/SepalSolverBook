@@ -103,7 +103,7 @@ Ouput
       
       flag = 0
       iter = 9
-      res = 3.6283012552149844E-07
+      res = 3.628301255232485E-07
 
 
 .. admonition:: Example 2 :  Conjugate Gradient

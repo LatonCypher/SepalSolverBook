@@ -1316,7 +1316,7 @@
           }
         }
       },
-      "SepalSolver/1.4.0": {
+      "SepalSolver/1.4.1": {
         "type": "package",
         "dependencies": {
           "Highs.Native": "1.16.1",
@@ -1346,7 +1346,7 @@
           }
         }
       },
-      "SepalSolver.PlotLib/1.4.0": {
+      "SepalSolver.PlotLib/1.4.1": {
         "type": "package",
         "dependencies": {
           "CSharpMath": "0.5.1",
@@ -1354,7 +1354,8 @@
           "FFmpeg.AutoGen": "9.0.1.1",
           "Magick.NET-Q16-AnyCPU": "14.17.1",
           "Magick.NET.Core": "14.17.1",
-          "ScottPlot": "5.1.59"
+          "ScottPlot": "5.1.59",
+          "SepalSolver": "1.4.1"
         },
         "compile": {
           "lib/net10.0/SepalSolver.PlotLib.dll": {}
@@ -2847,29 +2848,29 @@
         "scottplot.nuspec"
       ]
     },
-    "SepalSolver/1.4.0": {
-      "sha512": "JPHEhERtikz2enal11rGecy1AfPt8Cq4Auntq6LNp8s1GEiYU22B3ZeCbpf2WY0bAO4KC0K4/CKazveKP2I7HA==",
+    "SepalSolver/1.4.1": {
+      "sha512": "+lrEdTm97keMZV/rYPJSQsSi31knWE8ebzJyOdPb38qpwIaZkl23QUw7KgfLSWgjemaoR2rDYDVSSTw77z0rBg==",
       "type": "package",
-      "path": "sepalsolver/1.4.0",
+      "path": "sepalsolver/1.4.1",
       "files": [
         ".nupkg.metadata",
         "README.md",
         "lib/net10.0/SepalSolver.dll",
         "lib/net10.0/SepalSolver.xml",
-        "sepalsolver.1.4.0.nupkg.sha512",
+        "sepalsolver.1.4.1.nupkg.sha512",
         "sepalsolver.nuspec",
         "sepalsolver.png"
       ]
     },
-    "SepalSolver.PlotLib/1.4.0": {
-      "sha512": "4RaAofTWjSZlco1BLNBqlgxvZxo1o5JDEOYZdDSxyFfFpIH/JZodzMIYUSRuAYIdy8UiPBv0N6Ktn+ZVKtVWNQ==",
+    "SepalSolver.PlotLib/1.4.1": {
+      "sha512": "ysySuqdOhjldK7Mi3yxBBQ9vE7Hl7w5n1f4+6ugxqSmmSSJiNlBuI0LMOhiYecp8AUnxx9hbPXvor4LS8hldMA==",
       "type": "package",
-      "path": "sepalsolver.plotlib/1.4.0",
+      "path": "sepalsolver.plotlib/1.4.1",
       "files": [
         ".nupkg.metadata",
         "README.md",
         "lib/net10.0/SepalSolver.PlotLib.dll",
-        "sepalsolver.plotlib.1.4.0.nupkg.sha512",
+        "sepalsolver.plotlib.1.4.1.nupkg.sha512",
         "sepalsolver.plotlib.nuspec"
       ]
     },
@@ -3308,8 +3309,8 @@
     "net10.0": [
       "Microsoft.CodeAnalysis.CSharp.Scripting >= 5.12.0",
       "Microsoft.CodeAnalysis.Scripting >= 5.12.0",
-      "SepalSolver >= 1.4.0",
-      "SepalSolver.PlotLib >= 1.4.0"
+      "SepalSolver >= 1.4.1",
+      "SepalSolver.PlotLib >= 1.4.1"
     ]
   },
   "packageFolders": {
@@ -3375,11 +3376,11 @@
           },
           "SepalSolver": {
             "target": "Package",
-            "version": "[1.4.0, )"
+            "version": "[1.4.1, )"
           },
           "SepalSolver.PlotLib": {
             "target": "Package",
-            "version": "[1.4.0, )"
+            "version": "[1.4.1, )"
           }
         },
         "imports": [

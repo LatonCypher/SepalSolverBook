@@ -63,11 +63,11 @@
             },
             "SepalSolver": {
               "target": "Package",
-              "version": "[1.4.0, )"
+              "version": "[1.4.1, )"
             },
             "SepalSolver.PlotLib": {
               "target": "Package",
-              "version": "[1.4.0, )"
+              "version": "[1.4.1, )"
             }
           },
           "imports": [
