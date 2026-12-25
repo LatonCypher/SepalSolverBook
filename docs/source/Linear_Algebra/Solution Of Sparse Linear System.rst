@@ -123,9 +123,9 @@ Applied Examples
    
    
    
-   .. figure:: images/LU Factorization_and_Pivot.png
+   .. figure:: images/LU_Factorization_and_Pivot.png
       :align: center
-      :alt: LU Factorization_and_Pivot.png
+      :alt: LU_Factorization_and_Pivot.png
    
 
 

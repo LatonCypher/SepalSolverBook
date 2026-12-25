@@ -110,7 +110,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
                 Subplot(3, 2, 4);
                 Spy(U, 1e-15);
                 Subplot(3, 2, 5);
-                SaveAs("LU Factorization_and_Pivot.png", 1000, 1000);
+                SaveAs("LU_Factorization_and_Pivot.png", 1000, 1000);
 
             }
             /// </code>
