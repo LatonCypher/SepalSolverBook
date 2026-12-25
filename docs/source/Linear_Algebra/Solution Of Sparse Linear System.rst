@@ -46,31 +46,46 @@ Applied Examples
    
    .. code-block:: csharp
    
-      SparseMatrix B = Bucky(), R, S;
+      SparseMatrix B = Bucky(), R, M;
       B = B + 4 * Speye(60);
    
       // Compute fill-reducing permutations
-      int[] r = Symrcm(B), p = Symamd(B);
+      int[] r = Symrcm(B), m = Symamd(B);
       R = B[r, r];
-      S = B[p, p];
+      M = B[m, m];
    
       // 1. Natural ordering Cholesky factorization
       B.MakeChol();
+      Subplot(3, 3, 0);
       Spy(B, 1e-15);
+      Subplot(3, 3, 1);
       Spy(B.L_chol, 1e-15);
+      Subplot(3, 3, 2);
       Spy(B.L_chol * B.L_chol.T, 1e-15);
    
       // 2. Reverse Cuthill-McKee (bandwidth reduction)
       R.MakeChol();
+      Subplot(3, 3, 3);
       Spy(R, 1e-15);
+      Subplot(3, 3, 4);
       Spy(R.L_chol, 1e-15);
+      Subplot(3, 3, 5);
       Spy(R.L_chol * R.L_chol.T, 1e-15);
    
       // 3. Approximate Minimum Degree (minimum fill-in)
-      S.MakeChol();
-      Spy(S, 1e-15);
-      Spy(S.L_chol, 1e-15);
-      Spy(S.L_chol * S.L_chol.T, 1e-15);
+      M.MakeChol();
+      Subplot(3, 3, 6);
+      Spy(M, 1e-15);
+      Subplot(3, 3, 7);
+      Spy(M.L_chol, 1e-15);
+      Subplot(3, 3, 8);
+      Spy(M.L_chol * M.L_chol.T, 1e-15);
+      SaveAs("Fill_in_Reducing_ReOrdering.png", 1000, 1000);
+   
+   
+   .. figure:: images/Fill_in_Reducing_ReOrdering.png
+      :align: center
+      :alt: Fill_in_Reducing_ReOrdering.png
    
    
    Inspecting the ``Spy`` plots confirms that ``Symrcm`` concentrates nonzeros into a narrow band along the diagonal, while ``Symamd`` minimizes the total nonzero count in ``L_chol``.
@@ -93,11 +108,24 @@ Applied Examples
    
       var pT = B.pi.T;
       Spy(L[pT, ..], 1e-15);
+      Subplot(3, 2, 0);
       Spy(U, 1e-15);
+      Subplot(3, 2, 1);
       Spy(pT * L * U, 1e-15);
+      Subplot(3, 2, 2);
       Spy(L[pT, ..] * U, 1e-15);
+      Subplot(3, 2, 3);
       Spy(L, 1e-15);
+      Subplot(3, 2, 4);
       Spy(U, 1e-15);
+      Subplot(3, 2, 5);
+      SaveAs("LU Factorization_and_Pivot.png", 1000, 1000);
+   
+   
+   
+   .. figure:: images/LU Factorization_and_Pivot.png
+      :align: center
+      :alt: LU Factorization_and_Pivot.png
    
 
 
@@ -137,7 +165,7 @@ Ouput
    
    .. terminal::
    
-      ConjGrad converged in 1.8498 sec
+      ConjGrad converged in 3.6370 sec
 
 
 .. admonition:: Example 4 :  Solving a Large Sparse System with GMRES (GenMinRes)
@@ -176,7 +204,7 @@ Ouput
    
    .. terminal::
    
-      GenMinRes converged in 45.5715 sec
+      GenMinRes converged in 85.9065 sec
 
 
 .. admonition:: Example 5 :  Solving a Large SPD Sparse System with LU factorization compared with preconditioned iterative solver
@@ -220,5 +248,5 @@ Ouput
    
    .. terminal::
    
-      Mldivide solved in 0.0127 sec
-      PreConditioned GenMinRes solved in 0.0293 sec
+      Mldivide solved in 0.0211 sec
+      PreConditioned GenMinRes solved in 0.0515 sec

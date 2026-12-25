@@ -43,31 +43,41 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
             ///
             /// <code>
             {
-                SparseMatrix B = Bucky(), R, S;
+                SparseMatrix B = Bucky(), R, M;
                 B = B + 4 * Speye(60);
 
                 // Compute fill-reducing permutations
-                int[] r = Symrcm(B), p = Symamd(B);
+                int[] r = Symrcm(B), m = Symamd(B);
                 R = B[r, r];
-                S = B[p, p];
+                M = B[m, m];
 
                 // 1. Natural ordering Cholesky factorization
                 B.MakeChol();
+                Subplot(3, 3, 0);
                 Spy(B, 1e-15);
+                Subplot(3, 3, 1);
                 Spy(B.L_chol, 1e-15);
+                Subplot(3, 3, 2);
                 Spy(B.L_chol * B.L_chol.T, 1e-15);
 
                 // 2. Reverse Cuthill-McKee (bandwidth reduction)
                 R.MakeChol();
+                Subplot(3, 3, 3);
                 Spy(R, 1e-15);
+                Subplot(3, 3, 4);
                 Spy(R.L_chol, 1e-15);
+                Subplot(3, 3, 5);
                 Spy(R.L_chol * R.L_chol.T, 1e-15);
 
                 // 3. Approximate Minimum Degree (minimum fill-in)
-                S.MakeChol();
-                Spy(S, 1e-15);
-                Spy(S.L_chol, 1e-15);
-                Spy(S.L_chol * S.L_chol.T, 1e-15);
+                M.MakeChol();
+                Subplot(3, 3, 6);
+                Spy(M, 1e-15);
+                Subplot(3, 3, 7);
+                Spy(M.L_chol, 1e-15);
+                Subplot(3, 3, 8);
+                Spy(M.L_chol * M.L_chol.T, 1e-15);
+                SaveAs("Fill_in_Reducing_ReOrdering.png", 1000, 1000);
             }
             /// </code>
             ///
@@ -89,11 +99,19 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
 
                 var pT = B.pi.T;
                 Spy(L[pT, ..], 1e-15);
+                Subplot(3, 2, 0);
                 Spy(U, 1e-15);
+                Subplot(3, 2, 1);
                 Spy(pT * L * U, 1e-15);
+                Subplot(3, 2, 2);
                 Spy(L[pT, ..] * U, 1e-15);
+                Subplot(3, 2, 3);
                 Spy(L, 1e-15);
+                Subplot(3, 2, 4);
                 Spy(U, 1e-15);
+                Subplot(3, 2, 5);
+                SaveAs("LU Factorization_and_Pivot.png", 1000, 1000);
+
             }
             /// </code>
             /// </example>
