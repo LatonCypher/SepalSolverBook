@@ -64,7 +64,8 @@ Applied Examples
       ColVec bObs = forwardB([1.2, 0.4], tMeas) + 0.015 * noise;
    
       // Invert for [k1, k2] from initial guess [0.5, 0.8]
-      var Output = Lsqcurvefit((x, indvar) => forwardB(x, indvar), [0.5, 0.8], tMeas, bObs, lb: [0.01, 0.01], ub: [5.0, 5.0]);
+      var Output = Lsqcurvefit((x, indvar) => forwardB(x, indvar), [0.5, 0.8], 
+          tMeas, bObs, lb: [0.01, 0.01], ub: [5.0, 5.0], options: OptimSet(Display: true));
       ColVec kEst = Output.x;
       Console.WriteLine($"Recovered kinetics: k1 = {kEst[0]:F4} (true 1.2), k2 = {kEst[1]:F4} (true 0.4)");
    
@@ -82,6 +83,15 @@ Ouput
    
    .. terminal::
    
+                                                  Norm of      First-order 
+       Iteration   Func-count       Resnorm          step       optimality 
+           0            3         7.6311e-1                      9.1136e-1 
+           1            8         5.4911e-1     7.6003e-1         3.7871e0 
+           2           11         2.8816e-2     1.9942e-1        4.9693e-1 
+           3           14         3.1673e-3     1.3062e-1        2.3360e-2 
+           4           17         3.0066e-3     2.1771e-2        3.1969e-4 
+           5           20         3.0065e-3     8.1111e-4        6.4823e-6 
+           6           23         3.0065e-3     1.7463e-5        1.3493e-7 
       Recovered kinetics: k1 = 1.2926 (true 1.2), k2 = 0.4012 (true 0.4)
    
    .. figure:: images/Kinetic_Rate_Identification_from_Partial_Observations.png
@@ -117,7 +127,9 @@ Ouput
       var Output = Lsqcurvefit(forwardTemp, [1.0, 1.0, 1.0], xSensors, tObs,
       lb: [0.1, 0.1, 0.1], ub: [5.0, 5.0, 5.0], options: OptimSet(Display: true));
       ColVec kInv = Output.x;
-      Console.WriteLine($"Inverted conductivities: [{kInv[0]:F3}, {kInv[1]:F3}, {kInv[2]:F3}] (true: [1.5, 0.6, 2.0])");
+      Console.WriteLine($"Inverted conductivities: " +
+          $"[{string.Join(", ", kInv.Select(x => x.ToString("F3")))}]" +
+          $" (true: [1.5, 0.6, 2.0])");
    
       Scatter(xSensors, tObs, "ko", 8); HoldOn();
       Plot(xSensors, forwardTemp(kInv, xSensors), "r-", 2); GridOn(); HoldOff();

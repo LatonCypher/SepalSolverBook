@@ -63,7 +63,8 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 ColVec bObs = forwardB([1.2, 0.4], tMeas) + 0.015 * noise;
 
                 // Invert for [k1, k2] from initial guess [0.5, 0.8]
-                var Output = Lsqcurvefit((x, indvar) => forwardB(x, indvar), [0.5, 0.8], tMeas, bObs, lb: [0.01, 0.01], ub: [5.0, 5.0]);
+                var Output = Lsqcurvefit((x, indvar) => forwardB(x, indvar), [0.5, 0.8], 
+                    tMeas, bObs, lb: [0.01, 0.01], ub: [5.0, 5.0], options: OptimSet(Display: true));
                 ColVec kEst = Output.x;
                 Console.WriteLine($"Recovered kinetics: k1 = {kEst[0]:F4} (true 1.2), k2 = {kEst[1]:F4} (true 0.4)");
 
@@ -101,7 +102,9 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 var Output = Lsqcurvefit(forwardTemp, [1.0, 1.0, 1.0], xSensors, tObs,
                 lb: [0.1, 0.1, 0.1], ub: [5.0, 5.0, 5.0], options: OptimSet(Display: true));
                 ColVec kInv = Output.x;
-                Console.WriteLine($"Inverted conductivities: [{kInv[0]:F3}, {kInv[1]:F3}, {kInv[2]:F3}] (true: [1.5, 0.6, 2.0])");
+                Console.WriteLine($"Inverted conductivities: " +
+                    $"[{string.Join(", ", kInv.Select(x => x.ToString("F3")))}]" +
+                    $" (true: [1.5, 0.6, 2.0])");
 
                 Scatter(xSensors, tObs, "ko", 8); HoldOn();
                 Plot(xSensors, forwardTemp(kInv, xSensors), "r-", 2); GridOn(); HoldOff();

@@ -68,7 +68,8 @@ Applied Examples
       ColVec lb = [0.0, 0.0, 0.1];
       ColVec ub = [10.0, 5.0, 15.0];
    
-      var Output = Lsqcurvefit(augModel, [1.5, 0.2, 3.0], tData, yAug, lb:lb, ub:ub);
+      var Output = Lsqcurvefit(augModel, [1.5, 0.2, 3.0], 
+          tData, yAug, lb:lb, ub:ub);
       ColVec mEst = Output.x;
       Console.WriteLine($"Estimated parameters: [{mEst[0]:F3}, {mEst[1]:F3}, {mEst[2]:F3}]");
    

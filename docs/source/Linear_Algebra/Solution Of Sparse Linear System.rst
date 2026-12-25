@@ -137,7 +137,7 @@ Ouput
    
    .. terminal::
    
-      ConjGrad converged in 1.9408 sec
+      ConjGrad converged in 2.8751 sec
 
 
 .. admonition:: Example 4 :  Solving a Large Sparse System with GMRES (GenMinRes)
@@ -176,7 +176,7 @@ Ouput
    
    .. terminal::
    
-      GenMinRes converged in 47.3590 sec
+      GenMinRes converged in 64.7377 sec
 
 
 .. admonition:: Example 5 :  Solving a Large SPD Sparse System with LU factorization
@@ -215,4 +215,4 @@ Ouput
    
    .. terminal::
    
-      Mldivide solved in 0.0125 sec
+      Mldivide solved in 0.0227 sec

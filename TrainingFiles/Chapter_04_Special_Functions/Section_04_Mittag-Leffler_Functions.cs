@@ -42,7 +42,7 @@
                 //Plotting E_{ a, 1}  (z) for varying alpha
                 ColVec z = Linspace(0, 4);
                 double[] alp = [0.5, 0.8, 1.0, 1.2];
-                Matrix Y = alp.Select(a => Arrayfun(x => MettagLeffler(a, 1, x), z)).ToList();
+                Matrix Y = Hcat(alp.Select(a => Arrayfun(x => MettagLeffler(a, 1, x), z)));
                 Plot(z, Y);
                 Legend(alp.Select(a=>"E_{" + a +",1}(x)"));
                 Title("Mittag-Leffler Function E_{\alpha, 1}(z)");
