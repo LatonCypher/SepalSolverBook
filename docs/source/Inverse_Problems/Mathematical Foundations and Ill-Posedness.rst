@@ -55,7 +55,7 @@ Applied Examples
       // Construct discrete Shaw kernel matrix A_ij = (cos(t_i) + cos(t_j))^2 * (sin(u)/u)^2 * h
       var (Ti, Tj) = Meshgrid(t);
       Matrix U = pi * (Sin(Ti) + Sin(Tj));
-      Matrix Sinc = Sin(U) / U;
+      Matrix Sinc = Sin(U).Div(U);
       Sinc[Abs(U) < 1e-12] = 1.0;
       Matrix A = (Cos(Ti) + Cos(Tj)).Pow(2).Times(Sinc.Pow(2)) * h;
    
@@ -80,8 +80,8 @@ Ouput
    
    .. terminal::
    
-      Condition number of A: 4.6150E+007
-      Relative error (naive): 2.3358E-012
+      Condition number of A: 1.7204E+018
+      Relative error (naive): 8.4532E+012
 
 
 .. admonition:: Example 2 :  Inspecting the Discrete Picard Condition via SVD

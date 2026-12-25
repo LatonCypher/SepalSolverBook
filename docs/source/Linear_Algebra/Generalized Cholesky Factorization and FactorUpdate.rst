@@ -131,7 +131,7 @@ Ouput
    
       // Solve H * x = b using the L and D factors
       ColVec b = [6.0, 11.0, 5.0];
-      ColVec x = Mldivide(L.T, Mldivide(D, Mldivide(L, b)));
+      ColVec x = Mldivide(L.T, Mldivide(D, Mldivide(L, b[H.pi])));
       Console.WriteLine($"Residual ||H*x - b|| = {(H * x - b).Norm():E4}");
    
    
@@ -148,7 +148,7 @@ Ouput
         -1.2000
          7.0000
       
-      Residual ||H*x - b|| = 2.4627E+001
+      Residual ||H*x - b|| = 2.0996E+000
 
 
 .. admonition:: Example 3 :  Rank-1 Update and Downdate via FactorUpdate
@@ -232,5 +232,5 @@ Ouput
    .. terminal::
    
       Full GenCholesky: 0.006 sec
-      FactorUpdate:     0.026 sec
+      FactorUpdate:     0.019 sec
 

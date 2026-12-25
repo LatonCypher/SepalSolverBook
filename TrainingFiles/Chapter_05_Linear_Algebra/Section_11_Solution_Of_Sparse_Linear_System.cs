@@ -156,7 +156,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
             /// </code>
             /// </example>
             ///
-            /// <example 5> Solving a Large SPD Sparse System with LU factorization
+            /// <example 5> Solving a Large SPD Sparse System with LU factorization compared with preconditioned iterative solver
             /// Assemble a :math:`20\,001 \times 20\,001` symmetric positive-definite tridiagonal sparse matrix in coordinate (COO) format and solve :math:`A x = b` iteratively using ``ConjGrad``:
             ///
             /// <code>
@@ -177,10 +177,15 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
                 SparseMatrix A = new(I, J, V, N, N);
 
                 tic();
-                var Output = Mldivide(A, b);
-                var t2 = toc();
+                var OutputLU = Mldivide(A, b);
+                var t1 = toc();
 
-                Console.WriteLine($"Mldivide solved in {t2:F4} sec");
+                Console.WriteLine($"Mldivide solved in {t1:F4} sec");
+                SparseMatrix M1 = Spdiag(Spdiag(A) + 1);
+                tic();
+                var OutputGMRES = GenMinRes(A, b, tol, maxiter, M1);
+                var t2 = toc();
+                Console.WriteLine($"PreConditioned GenMinRes solved in {t2:F4} sec");
             }
             /// </code>
             /// </example>

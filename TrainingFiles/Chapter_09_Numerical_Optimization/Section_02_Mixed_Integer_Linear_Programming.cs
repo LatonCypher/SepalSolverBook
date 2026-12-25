@@ -124,7 +124,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_09_Numerical_Optimization
                 ColVec beq = [1.0 / 2];
                 ColVec Lb = [-1, -0.5], Ub = [1.5, 1.25];
 
-                var result = Intlinprog(f, [0, 1], A, b, Aeq, beq, Lb, Ub);
+                var result = Intlinprog(f, [1], A, b, Aeq, beq, Lb, Ub);
                 Console.WriteLine(result);
             }
             /// </code>

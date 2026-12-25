@@ -54,7 +54,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 // Construct discrete Shaw kernel matrix A_ij = (cos(t_i) + cos(t_j))^2 * (sin(u)/u)^2 * h
                 var (Ti, Tj) = Meshgrid(t);
                 Matrix U = pi * (Sin(Ti) + Sin(Tj));
-                Matrix Sinc = Sin(U) / U;
+                Matrix Sinc = Sin(U).Div(U);
                 Sinc[Abs(U) < 1e-12] = 1.0;
                 Matrix A = (Cos(Ti) + Cos(Tj)).Pow(2).Times(Sinc.Pow(2)) * h;
 

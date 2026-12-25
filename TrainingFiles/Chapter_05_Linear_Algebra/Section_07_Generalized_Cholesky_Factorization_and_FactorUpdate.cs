@@ -112,7 +112,7 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algerba
 
                 // Solve H * x = b using the L and D factors
                 ColVec b = [6.0, 11.0, 5.0];
-                ColVec x = Mldivide(L.T, Mldivide(D, Mldivide(L, b)));
+                ColVec x = Mldivide(L.T, Mldivide(D, Mldivide(L, b[H.pi])));
                 Console.WriteLine($"Residual ||H*x - b|| = {(H * x - b).Norm():E4}");
             }
             /// </code>

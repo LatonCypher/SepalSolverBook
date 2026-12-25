@@ -137,7 +137,7 @@ Ouput
    
    .. terminal::
    
-      ConjGrad converged in 2.8751 sec
+      ConjGrad converged in 1.8498 sec
 
 
 .. admonition:: Example 4 :  Solving a Large Sparse System with GMRES (GenMinRes)
@@ -176,10 +176,10 @@ Ouput
    
    .. terminal::
    
-      GenMinRes converged in 64.7377 sec
+      GenMinRes converged in 45.5715 sec
 
 
-.. admonition:: Example 5 :  Solving a Large SPD Sparse System with LU factorization
+.. admonition:: Example 5 :  Solving a Large SPD Sparse System with LU factorization compared with preconditioned iterative solver
 
    Assemble a :math:`20\,001 \times 20\,001` symmetric positive-definite tridiagonal sparse matrix in coordinate (COO) format and solve :math:`A x = b` iteratively using ``ConjGrad``:
    
@@ -202,10 +202,15 @@ Ouput
       SparseMatrix A = new(I, J, V, N, N);
    
       tic();
-      var Output = Mldivide(A, b);
-      var t2 = toc();
+      var OutputLU = Mldivide(A, b);
+      var t1 = toc();
    
-      Console.WriteLine($"Mldivide solved in {t2:F4} sec");
+      Console.WriteLine($"Mldivide solved in {t1:F4} sec");
+      SparseMatrix M1 = Spdiag(Spdiag(A) + 1);
+      tic();
+      var OutputGMRES = GenMinRes(A, b, tol, maxiter, M1);
+      var t2 = toc();
+      Console.WriteLine($"PreConditioned GenMinRes solved in {t2:F4} sec");
    
    
    
@@ -215,4 +220,5 @@ Ouput
    
    .. terminal::
    
-      Mldivide solved in 0.0227 sec
+      Mldivide solved in 0.0127 sec
+      PreConditioned GenMinRes solved in 0.0293 sec
