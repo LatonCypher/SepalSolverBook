@@ -140,7 +140,10 @@ Ouput
    
    .. terminal::
    
-      ⚠️ Runtime Error: Array dimensions exceeded supported range.
+      (
+       0 
+       2 
+      , -0.6666666666666666, 7)
 
 
 .. admonition:: Example 3 :  Example 3: Fully Constrained Linear Program with Variable Bounds 
@@ -181,4 +184,7 @@ Ouput
    
    .. terminal::
    
-      ⚠️ Runtime Error: Array dimensions exceeded supported range.
+      (
+         0.1875
+         1.2500
+      , -0.6041666666666666, 7)

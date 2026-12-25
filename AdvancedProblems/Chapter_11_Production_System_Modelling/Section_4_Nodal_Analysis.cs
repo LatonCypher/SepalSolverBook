@@ -1,18 +1,4 @@
-﻿
-using FFmpeg.AutoGen;
-using HarfBuzzSharp;
-using ImageMagick;
-using ScottPlot;
-using ScottPlot.Colormaps;
-using ScottPlot.TickGenerators.TimeUnits;
-using SkiaSharp;
-using System.Drawing;
-using System.Reflection.Metadata;
-using System.Runtime.ConstrainedExecution;
-using System.Security.Cryptography;
-using static CSharpMath.Rendering.Text.TextAtom;
-
-namespace ConsoleApp1.TrainingFiles.Chapter_11_Production_System_Modelling
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_11_Production_System_Modelling
 {
     internal class Section_4_Nodal_Analysis
     {

@@ -118,7 +118,10 @@ Ouput
 
 .. terminal::
 
-   ⚠️ Runtime Error: Array dimensions exceeded supported range.
+   (
+    0 
+    2 
+   , -0.6666666666666666, 7)
 
 Example 3: Fully Constrained MILP with Binary/Integer Variable Bounds
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -160,7 +163,10 @@ Ouput
 
 .. terminal::
 
-   ⚠️ Runtime Error: Array dimensions exceeded supported range.
+   (
+    0 
+    0 
+   , ∞, 8)
 
 Example 4: MILP with Linear Inequalities
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -236,7 +242,11 @@ Ouput
 
 .. terminal::
 
-   ⚠️ Runtime Error: Array dimensions exceeded supported range.
+   (
+    0 
+    6 
+    0 
+   , -12, 7)
 
 Example 6: Using an Initial Feasible Point (Warm Start)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -307,25 +317,25 @@ Ouput
    
             0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.0s
             0       0         0   0.00%   1554.047531     inf                  inf        0      0      4         4     0.0s
-    T    8968     169      3390  80.43%   1676.395637     1854               9.58%      363     12  19506     10662     0.6s
-         9885       0      3803 100.00%   1854            1854               0.00%      257     13   9882     11597     0.8s
+    T    8968     169      3390  80.43%   1676.395637     1854               9.58%      363     12  19506     10662     0.7s
+         9885       0      3803 100.00%   1854            1854               0.00%      257     13   9882     11597     0.9s
    
    Solving report
      Status            Optimal
      Primal bound      1854
      Dual bound        1854
      Gap               0% (tolerance: 0.01%)
-     P-D integral      0.62
+     P-D integral      0.68
      Solution status   feasible
                        1854 (objective)
                        2.84217094304e-14 (integrality violation)
-     Timing            0.82
+     Timing            0.88
                        0.00 (Presolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [4]
-                       0.82 (Solve)
-                           MIP    time [calls] = 0.80 [1]
-                           subMIP time [calls] = 0.02 [3]
+                       0.88 (Solve)
+                           MIP    time [calls] = 0.85 [1]
+                           subMIP time [calls] = 0.03 [3]
                        0.00 (Postsolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [4]
@@ -409,7 +419,7 @@ Ouput
    
             0       0         0   0.00%   0               2113             100.00%        0      0      0         0     0.0s
             0       0         0   0.00%   1554.047531     2113              26.45%        0      0      4         4     0.0s
-    T    2401      75       912  92.84%   1610.379328     1854              13.14%      382     16   6666      6530     0.3s
+    T    2401      75       912  92.84%   1610.379328     1854              13.14%      382     16   6666      6530     0.2s
          2785       0      1096 100.00%   1854            1854               0.00%      413     16  13624      8531     0.4s
    
    Solving report
@@ -417,17 +427,17 @@ Ouput
      Primal bound      1854
      Dual bound        1854
      Gap               0% (tolerance: 0.01%)
-     P-D integral      0.08
+     P-D integral      0.07
      Solution status   feasible
                        1854 (objective)
                        5.99520433298e-14 (integrality violation)
-     Timing            0.40
+     Timing            0.39
                        0.00 (Presolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [13]
-                       0.39 (Solve)
-                           MIP    time [calls] = 0.27 [1]
-                           subMIP time [calls] = 0.13 [12]
+                       0.38 (Solve)
+                           MIP    time [calls] = 0.24 [1]
+                           subMIP time [calls] = 0.14 [12]
                        0.00 (Postsolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [13]

@@ -9,5 +9,6 @@
     <Import Project="$(NuGetPackageRoot)torchsharp-cpu\0.107.0\buildTransitive\net8.0\TorchSharp-cpu.targets" Condition="Exists('$(NuGetPackageRoot)torchsharp-cpu\0.107.0\buildTransitive\net8.0\TorchSharp-cpu.targets')" />
     <Import Project="$(NuGetPackageRoot)microsoft.codeanalysis.analyzers\5.9.0\buildTransitive\Microsoft.CodeAnalysis.Analyzers.targets" Condition="Exists('$(NuGetPackageRoot)microsoft.codeanalysis.analyzers\5.9.0\buildTransitive\Microsoft.CodeAnalysis.Analyzers.targets')" />
     <Import Project="$(NuGetPackageRoot)magick.net-q16-anycpu\14.17.1\buildTransitive\netstandard20\Magick.NET-Q16-AnyCPU.targets" Condition="Exists('$(NuGetPackageRoot)magick.net-q16-anycpu\14.17.1\buildTransitive\netstandard20\Magick.NET-Q16-AnyCPU.targets')" />
+    <Import Project="$(NuGetPackageRoot)hexa.net.imgui\3.0.0-experimental\buildTransitive\Hexa.NET.ImGui.targets" Condition="Exists('$(NuGetPackageRoot)hexa.net.imgui\3.0.0-experimental\buildTransitive\Hexa.NET.ImGui.targets')" />
   </ImportGroup>
 </Project>

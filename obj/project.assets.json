@@ -89,113 +89,238 @@
           }
         }
       },
-      "HarfBuzzSharp/8.3.1.1": {
+      "Hexa.NET.ImGui/3.0.0-experimental": {
         "type": "package",
         "dependencies": {
-          "HarfBuzzSharp.NativeAssets.Win32": "8.3.1.1",
-          "HarfBuzzSharp.NativeAssets.macOS": "8.3.1.1"
+          "HexaGen.Runtime": "1.1.22"
         },
         "compile": {
-          "lib/net8.0/HarfBuzzSharp.dll": {
-            "related": ".pdb"
+          "lib/net10.0/Hexa.NET.ImGui.dll": {
+            "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net8.0/HarfBuzzSharp.dll": {
-            "related": ".pdb"
+          "lib/net10.0/Hexa.NET.ImGui.dll": {
+            "related": ".xml"
           }
-        }
-      },
-      "HarfBuzzSharp.NativeAssets.Linux/8.3.1.1": {
-        "type": "package",
-        "compile": {
-          "lib/net8.0/_._": {}
         },
-        "runtime": {
-          "lib/net8.0/_._": {}
+        "build": {
+          "buildTransitive/Hexa.NET.ImGui.targets": {}
         },
         "runtimeTargets": {
-          "runtimes/linux-arm/native/libHarfBuzzSharp.so": {
+          "runtimes/android-arm64/native/cimgui.so": {
             "assetType": "native",
-            "rid": "linux-arm"
+            "rid": "android-arm64"
           },
-          "runtimes/linux-arm64/native/libHarfBuzzSharp.so": {
+          "runtimes/android-x64/native/cimgui.so": {
+            "assetType": "native",
+            "rid": "android-x64"
+          },
+          "runtimes/linux-arm64/native/cimgui.so": {
             "assetType": "native",
             "rid": "linux-arm64"
           },
-          "runtimes/linux-loongarch64/native/libHarfBuzzSharp.so": {
-            "assetType": "native",
-            "rid": "linux-loongarch64"
-          },
-          "runtimes/linux-musl-arm/native/libHarfBuzzSharp.so": {
-            "assetType": "native",
-            "rid": "linux-musl-arm"
-          },
-          "runtimes/linux-musl-arm64/native/libHarfBuzzSharp.so": {
-            "assetType": "native",
-            "rid": "linux-musl-arm64"
-          },
-          "runtimes/linux-musl-loongarch64/native/libHarfBuzzSharp.so": {
-            "assetType": "native",
-            "rid": "linux-musl-loongarch64"
-          },
-          "runtimes/linux-musl-riscv64/native/libHarfBuzzSharp.so": {
-            "assetType": "native",
-            "rid": "linux-musl-riscv64"
-          },
-          "runtimes/linux-musl-x64/native/libHarfBuzzSharp.so": {
-            "assetType": "native",
-            "rid": "linux-musl-x64"
-          },
-          "runtimes/linux-riscv64/native/libHarfBuzzSharp.so": {
-            "assetType": "native",
-            "rid": "linux-riscv64"
-          },
-          "runtimes/linux-x64/native/libHarfBuzzSharp.so": {
+          "runtimes/linux-x64/native/cimgui.so": {
             "assetType": "native",
             "rid": "linux-x64"
           },
-          "runtimes/linux-x86/native/libHarfBuzzSharp.so": {
+          "runtimes/osx-arm64/native/cimgui.dylib": {
             "assetType": "native",
-            "rid": "linux-x86"
-          }
-        }
-      },
-      "HarfBuzzSharp.NativeAssets.macOS/8.3.1.1": {
-        "type": "package",
-        "compile": {
-          "lib/net8.0/_._": {}
-        },
-        "runtime": {
-          "lib/net8.0/_._": {}
-        },
-        "runtimeTargets": {
-          "runtimes/osx/native/libHarfBuzzSharp.dylib": {
+            "rid": "osx-arm64"
+          },
+          "runtimes/osx-x64/native/cimgui.dylib": {
             "assetType": "native",
-            "rid": "osx"
-          }
-        }
-      },
-      "HarfBuzzSharp.NativeAssets.Win32/8.3.1.1": {
-        "type": "package",
-        "compile": {
-          "lib/net8.0/_._": {}
-        },
-        "runtime": {
-          "lib/net8.0/_._": {}
-        },
-        "runtimeTargets": {
-          "runtimes/win-arm64/native/libHarfBuzzSharp.dll": {
+            "rid": "osx-x64"
+          },
+          "runtimes/win-arm64/native/cimgui.dll": {
             "assetType": "native",
             "rid": "win-arm64"
           },
-          "runtimes/win-x64/native/libHarfBuzzSharp.dll": {
+          "runtimes/win-x64/native/cimgui.dll": {
             "assetType": "native",
             "rid": "win-x64"
           },
-          "runtimes/win-x86/native/libHarfBuzzSharp.dll": {
+          "runtimes/win-x86/native/cimgui.dll": {
             "assetType": "native",
             "rid": "win-x86"
+          }
+        }
+      },
+      "Hexa.NET.ImGui.Backends/3.0.0-experimental": {
+        "type": "package",
+        "dependencies": {
+          "Hexa.NET.ImGui": "3.0.0-experimental",
+          "HexaGen.Runtime": "1.1.22"
+        },
+        "compile": {
+          "lib/net10.0/Hexa.NET.ImGui.Backends.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Hexa.NET.ImGui.Backends.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/android-arm64/native/ImGuiImpl.so": {
+            "assetType": "native",
+            "rid": "android-arm64"
+          },
+          "runtimes/android-x64/native/ImGuiImpl.so": {
+            "assetType": "native",
+            "rid": "android-x64"
+          },
+          "runtimes/linux-arm64/native/ImGuiImpl.so": {
+            "assetType": "native",
+            "rid": "linux-arm64"
+          },
+          "runtimes/linux-x64/native/ImGuiImpl.so": {
+            "assetType": "native",
+            "rid": "linux-x64"
+          },
+          "runtimes/osx-arm64/native/ImGuiImpl.dylib": {
+            "assetType": "native",
+            "rid": "osx-arm64"
+          },
+          "runtimes/osx-x64/native/ImGuiImpl.dylib": {
+            "assetType": "native",
+            "rid": "osx-x64"
+          },
+          "runtimes/win-arm64/native/ImGuiImpl.dll": {
+            "assetType": "native",
+            "rid": "win-arm64"
+          },
+          "runtimes/win-x64/native/ImGuiImpl.dll": {
+            "assetType": "native",
+            "rid": "win-x64"
+          },
+          "runtimes/win-x86/native/ImGuiImpl.dll": {
+            "assetType": "native",
+            "rid": "win-x86"
+          }
+        }
+      },
+      "Hexa.NET.ImPlot/3.0.0-experimental": {
+        "type": "package",
+        "dependencies": {
+          "Hexa.NET.ImGui": "3.0.0-experimental",
+          "HexaGen.Runtime": "1.1.22"
+        },
+        "compile": {
+          "lib/net10.0/Hexa.NET.ImPlot.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Hexa.NET.ImPlot.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/android-arm64/native/cimplot.so": {
+            "assetType": "native",
+            "rid": "android-arm64"
+          },
+          "runtimes/android-x64/native/cimplot.so": {
+            "assetType": "native",
+            "rid": "android-x64"
+          },
+          "runtimes/linux-arm64/native/cimplot.so": {
+            "assetType": "native",
+            "rid": "linux-arm64"
+          },
+          "runtimes/linux-x64/native/cimplot.so": {
+            "assetType": "native",
+            "rid": "linux-x64"
+          },
+          "runtimes/osx-arm64/native/cimplot.dylib": {
+            "assetType": "native",
+            "rid": "osx-arm64"
+          },
+          "runtimes/osx-x64/native/cimplot.dylib": {
+            "assetType": "native",
+            "rid": "osx-x64"
+          },
+          "runtimes/win-arm64/native/cimplot.dll": {
+            "assetType": "native",
+            "rid": "win-arm64"
+          },
+          "runtimes/win-x64/native/cimplot.dll": {
+            "assetType": "native",
+            "rid": "win-x64"
+          },
+          "runtimes/win-x86/native/cimplot.dll": {
+            "assetType": "native",
+            "rid": "win-x86"
+          }
+        }
+      },
+      "Hexa.NET.ImPlot3D/3.0.0-experimental": {
+        "type": "package",
+        "dependencies": {
+          "Hexa.NET.ImGui": "3.0.0-experimental",
+          "HexaGen.Runtime": "1.1.22"
+        },
+        "compile": {
+          "lib/net10.0/Hexa.NET.ImPlot3D.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Hexa.NET.ImPlot3D.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/android-arm64/native/cimplot3d.so": {
+            "assetType": "native",
+            "rid": "android-arm64"
+          },
+          "runtimes/android-x64/native/cimplot3d.so": {
+            "assetType": "native",
+            "rid": "android-x64"
+          },
+          "runtimes/linux-arm64/native/cimplot3d.so": {
+            "assetType": "native",
+            "rid": "linux-arm64"
+          },
+          "runtimes/linux-x64/native/cimplot3d.so": {
+            "assetType": "native",
+            "rid": "linux-x64"
+          },
+          "runtimes/osx-arm64/native/cimplot3d.dylib": {
+            "assetType": "native",
+            "rid": "osx-arm64"
+          },
+          "runtimes/osx-x64/native/cimplot3d.dylib": {
+            "assetType": "native",
+            "rid": "osx-x64"
+          },
+          "runtimes/win-arm64/native/cimplot3d.dll": {
+            "assetType": "native",
+            "rid": "win-arm64"
+          },
+          "runtimes/win-x64/native/cimplot3d.dll": {
+            "assetType": "native",
+            "rid": "win-x64"
+          },
+          "runtimes/win-x86/native/cimplot3d.dll": {
+            "assetType": "native",
+            "rid": "win-x86"
+          }
+        }
+      },
+      "HexaGen.Runtime/1.1.22": {
+        "type": "package",
+        "compile": {
+          "lib/net9.0/HexaGen.Runtime.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net9.0/HexaGen.Runtime.dll": {
+            "related": ".xml"
           }
         }
       },
@@ -1297,26 +1422,7 @@
           "lib/net6.0/Protobuf.Text.dll": {}
         }
       },
-      "ScottPlot/5.1.59": {
-        "type": "package",
-        "dependencies": {
-          "HarfBuzzSharp.NativeAssets.Linux": "8.3.1.1",
-          "SkiaSharp": "3.119.0",
-          "SkiaSharp.HarfBuzz": "3.119.0",
-          "SkiaSharp.NativeAssets.Linux.NoDependencies": "3.119.0"
-        },
-        "compile": {
-          "lib/net10.0/ScottPlot.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/ScottPlot.dll": {
-            "related": ".xml"
-          }
-        }
-      },
-      "SepalSolver/1.4.1": {
+      "SepalSolver/1.5.0": {
         "type": "package",
         "dependencies": {
           "Highs.Native": "1.16.1",
@@ -1346,16 +1452,20 @@
           }
         }
       },
-      "SepalSolver.PlotLib/1.4.1": {
+      "SepalSolver.PlotLib/1.5.0": {
         "type": "package",
         "dependencies": {
           "CSharpMath": "0.5.1",
           "CSharpMath.SkiaSharp": "0.5.1",
           "FFmpeg.AutoGen": "9.0.1.1",
+          "Hexa.NET.ImGui": "3.0.0-experimental",
+          "Hexa.NET.ImGui.Backends": "3.0.0-experimental",
+          "Hexa.NET.ImPlot": "3.0.0-experimental",
+          "Hexa.NET.ImPlot3D": "3.0.0-experimental",
           "Magick.NET-Q16-AnyCPU": "14.17.1",
           "Magick.NET.Core": "14.17.1",
-          "ScottPlot": "5.1.59",
-          "SepalSolver": "1.4.1"
+          "SepalSolver": "1.5.0",
+          "Vortice.Direct3D11": "3.9.0"
         },
         "compile": {
           "lib/net10.0/SepalSolver.PlotLib.dll": {}
@@ -1393,6 +1503,39 @@
           }
         }
       },
+      "SharpGen.Runtime/2.4.2-beta": {
+        "type": "package",
+        "compile": {
+          "lib/net9.0/SharpGen.Runtime.dll": {}
+        },
+        "runtime": {
+          "lib/net9.0/SharpGen.Runtime.dll": {}
+        },
+        "build": {
+          "build/_._": {}
+        },
+        "buildMultiTargeting": {
+          "buildMultiTargeting/_._": {}
+        }
+      },
+      "SharpGen.Runtime.COM/2.4.2-beta": {
+        "type": "package",
+        "dependencies": {
+          "SharpGen.Runtime": "2.4.2-beta"
+        },
+        "compile": {
+          "lib/net9.0/SharpGen.Runtime.COM.dll": {}
+        },
+        "runtime": {
+          "lib/net9.0/SharpGen.Runtime.COM.dll": {}
+        },
+        "build": {
+          "build/_._": {}
+        },
+        "buildMultiTargeting": {
+          "buildMultiTargeting/_._": {}
+        }
+      },
       "SharpZipLib/1.4.2": {
         "type": "package",
         "compile": {
@@ -1417,23 +1560,6 @@
         },
         "runtime": {
           "lib/net8.0/SkiaSharp.dll": {
-            "related": ".pdb"
-          }
-        }
-      },
-      "SkiaSharp.HarfBuzz/3.119.0": {
-        "type": "package",
-        "dependencies": {
-          "HarfBuzzSharp": "8.3.1.1",
-          "SkiaSharp": "3.119.0"
-        },
-        "compile": {
-          "lib/net8.0/SkiaSharp.HarfBuzz.dll": {
-            "related": ".pdb"
-          }
-        },
-        "runtime": {
-          "lib/net8.0/SkiaSharp.HarfBuzz.dll": {
             "related": ".pdb"
           }
         }
@@ -1690,6 +1816,89 @@
           "buildTransitive/net8.0/TorchSharp-cpu.props": {},
           "buildTransitive/net8.0/TorchSharp-cpu.targets": {}
         }
+      },
+      "Vortice.Direct3D11/3.9.0": {
+        "type": "package",
+        "dependencies": {
+          "SharpGen.Runtime": "2.4.2-beta",
+          "Vortice.DXGI": "3.9.0"
+        },
+        "compile": {
+          "lib/net10.0/Vortice.Direct3D11.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Vortice.Direct3D11.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "build/_._": {}
+        },
+        "buildMultiTargeting": {
+          "buildMultiTargeting/_._": {}
+        }
+      },
+      "Vortice.DirectX/3.9.0": {
+        "type": "package",
+        "dependencies": {
+          "SharpGen.Runtime": "2.4.2-beta",
+          "SharpGen.Runtime.COM": "2.4.2-beta",
+          "Vortice.Mathematics": "2.1.0"
+        },
+        "compile": {
+          "lib/net10.0/Vortice.DirectX.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Vortice.DirectX.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "build/_._": {}
+        },
+        "buildMultiTargeting": {
+          "buildMultiTargeting/_._": {}
+        }
+      },
+      "Vortice.DXGI/3.9.0": {
+        "type": "package",
+        "dependencies": {
+          "SharpGen.Runtime": "2.4.2-beta",
+          "Vortice.DirectX": "3.9.0"
+        },
+        "compile": {
+          "lib/net10.0/Vortice.DXGI.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Vortice.DXGI.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "build/_._": {}
+        },
+        "buildMultiTargeting": {
+          "buildMultiTargeting/_._": {}
+        }
+      },
+      "Vortice.Mathematics/2.1.0": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/Vortice.Mathematics.dll": {
+            "related": ".pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Vortice.Mathematics.dll": {
+            "related": ".pdb;.xml"
+          }
+        }
       }
     }
   },
@@ -1836,125 +2045,180 @@
         "lib/netstandard2.0/Google.Protobuf.xml"
       ]
     },
-    "HarfBuzzSharp/8.3.1.1": {
-      "sha512": "tLZN66oe/uiRPTZfrCU4i8ScVGwqHNh5MHrXj0yVf4l7Mz0FhTGnQ71RGySROTmdognAs0JtluHkL41pIabWuQ==",
+    "Hexa.NET.ImGui/3.0.0-experimental": {
+      "sha512": "uLJ29kpF0Zi0to68zJ6HgQNV3OrQ0v04dspw1PSiVgqG51yQrDuLH5gU9k4ujVtnhBHtfePIv4CishnrSzazPA==",
       "type": "package",
-      "path": "harfbuzzsharp/8.3.1.1",
+      "path": "hexa.net.imgui/3.0.0-experimental",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "LICENSE.txt",
         "README.md",
-        "harfbuzzsharp.8.3.1.1.nupkg.sha512",
-        "harfbuzzsharp.nuspec",
-        "icon.png",
-        "lib/net462/HarfBuzzSharp.dll",
-        "lib/net462/HarfBuzzSharp.pdb",
-        "lib/net6.0/HarfBuzzSharp.dll",
-        "lib/net6.0/HarfBuzzSharp.pdb",
-        "lib/net8.0-android34.0/HarfBuzzSharp.dll",
-        "lib/net8.0-android34.0/HarfBuzzSharp.pdb",
-        "lib/net8.0-android34.0/HarfBuzzSharp.xml",
-        "lib/net8.0-ios17.0/HarfBuzzSharp.dll",
-        "lib/net8.0-ios17.0/HarfBuzzSharp.pdb",
-        "lib/net8.0-maccatalyst17.0/HarfBuzzSharp.dll",
-        "lib/net8.0-maccatalyst17.0/HarfBuzzSharp.pdb",
-        "lib/net8.0-macos14.0/HarfBuzzSharp.dll",
-        "lib/net8.0-macos14.0/HarfBuzzSharp.pdb",
-        "lib/net8.0-tizen7.0/HarfBuzzSharp.dll",
-        "lib/net8.0-tizen7.0/HarfBuzzSharp.pdb",
-        "lib/net8.0-tvos17.0/HarfBuzzSharp.dll",
-        "lib/net8.0-tvos17.0/HarfBuzzSharp.pdb",
-        "lib/net8.0-windows10.0.19041/HarfBuzzSharp.dll",
-        "lib/net8.0-windows10.0.19041/HarfBuzzSharp.pdb",
-        "lib/net8.0/HarfBuzzSharp.dll",
-        "lib/net8.0/HarfBuzzSharp.pdb",
-        "lib/netstandard2.0/HarfBuzzSharp.dll",
-        "lib/netstandard2.0/HarfBuzzSharp.pdb",
-        "lib/netstandard2.1/HarfBuzzSharp.dll",
-        "lib/netstandard2.1/HarfBuzzSharp.pdb"
+        "buildTransitive/Hexa.NET.ImGui.targets",
+        "hexa.net.imgui.3.0.0-experimental.nupkg.sha512",
+        "hexa.net.imgui.nuspec",
+        "lib/net10.0/Hexa.NET.ImGui.dll",
+        "lib/net10.0/Hexa.NET.ImGui.xml",
+        "lib/net6.0/Hexa.NET.ImGui.dll",
+        "lib/net6.0/Hexa.NET.ImGui.xml",
+        "lib/net7.0/Hexa.NET.ImGui.dll",
+        "lib/net7.0/Hexa.NET.ImGui.xml",
+        "lib/net8.0/Hexa.NET.ImGui.dll",
+        "lib/net8.0/Hexa.NET.ImGui.xml",
+        "lib/net9.0/Hexa.NET.ImGui.dll",
+        "lib/net9.0/Hexa.NET.ImGui.xml",
+        "lib/netstandard2.0/Hexa.NET.ImGui.dll",
+        "lib/netstandard2.0/Hexa.NET.ImGui.xml",
+        "lib/netstandard2.1/Hexa.NET.ImGui.dll",
+        "lib/netstandard2.1/Hexa.NET.ImGui.xml",
+        "runtimes/android-arm64/native/cimgui.so",
+        "runtimes/android-x64/native/cimgui.so",
+        "runtimes/linux-arm64/native/cimgui.so",
+        "runtimes/linux-x64/native/cimgui.so",
+        "runtimes/osx-arm64/native/cimgui.dylib",
+        "runtimes/osx-x64/native/cimgui.dylib",
+        "runtimes/win-arm64/native/cimgui.dll",
+        "runtimes/win-x64/native/cimgui.dll",
+        "runtimes/win-x86/native/cimgui.dll"
       ]
     },
-    "HarfBuzzSharp.NativeAssets.Linux/8.3.1.1": {
-      "sha512": "3EZ1mpIiKWRLL5hUYA82ZHteeDIVaEA/Z0rA/wU6tjx6crcAkJnBPwDXZugBSfo8+J3EznvRJf49uMsqYfKrHg==",
+    "Hexa.NET.ImGui.Backends/3.0.0-experimental": {
+      "sha512": "7b6LUzRog4lti5mZT+vsR/ojZDxUX2ArlGxt3HHo7EYvtwfnBf5y+GEBFyOMZZMWtetu8gHa0wI8KDtBvxC6tw==",
       "type": "package",
-      "path": "harfbuzzsharp.nativeassets.linux/8.3.1.1",
+      "path": "hexa.net.imgui.backends/3.0.0-experimental",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "LICENSE.txt",
         "README.md",
-        "THIRD-PARTY-NOTICES.txt",
-        "buildTransitive/net462/HarfBuzzSharp.NativeAssets.Linux.targets",
-        "harfbuzzsharp.nativeassets.linux.8.3.1.1.nupkg.sha512",
-        "harfbuzzsharp.nativeassets.linux.nuspec",
-        "icon.png",
-        "lib/net462/_._",
-        "lib/net6.0/_._",
-        "lib/net8.0/_._",
-        "lib/netstandard2.0/_._",
-        "lib/netstandard2.1/_._",
-        "runtimes/linux-arm/native/libHarfBuzzSharp.so",
-        "runtimes/linux-arm64/native/libHarfBuzzSharp.so",
-        "runtimes/linux-loongarch64/native/libHarfBuzzSharp.so",
-        "runtimes/linux-musl-arm/native/libHarfBuzzSharp.so",
-        "runtimes/linux-musl-arm64/native/libHarfBuzzSharp.so",
-        "runtimes/linux-musl-loongarch64/native/libHarfBuzzSharp.so",
-        "runtimes/linux-musl-riscv64/native/libHarfBuzzSharp.so",
-        "runtimes/linux-musl-x64/native/libHarfBuzzSharp.so",
-        "runtimes/linux-riscv64/native/libHarfBuzzSharp.so",
-        "runtimes/linux-x64/native/libHarfBuzzSharp.so",
-        "runtimes/linux-x86/native/libHarfBuzzSharp.so"
+        "hexa.net.imgui.backends.3.0.0-experimental.nupkg.sha512",
+        "hexa.net.imgui.backends.nuspec",
+        "lib/net10.0/Hexa.NET.ImGui.Backends.dll",
+        "lib/net10.0/Hexa.NET.ImGui.Backends.xml",
+        "lib/net6.0/Hexa.NET.ImGui.Backends.dll",
+        "lib/net6.0/Hexa.NET.ImGui.Backends.xml",
+        "lib/net7.0/Hexa.NET.ImGui.Backends.dll",
+        "lib/net7.0/Hexa.NET.ImGui.Backends.xml",
+        "lib/net8.0/Hexa.NET.ImGui.Backends.dll",
+        "lib/net8.0/Hexa.NET.ImGui.Backends.xml",
+        "lib/net9.0/Hexa.NET.ImGui.Backends.dll",
+        "lib/net9.0/Hexa.NET.ImGui.Backends.xml",
+        "lib/netstandard2.0/Hexa.NET.ImGui.Backends.dll",
+        "lib/netstandard2.0/Hexa.NET.ImGui.Backends.xml",
+        "lib/netstandard2.1/Hexa.NET.ImGui.Backends.dll",
+        "lib/netstandard2.1/Hexa.NET.ImGui.Backends.xml",
+        "runtimes/android-arm64/native/ImGuiImpl.so",
+        "runtimes/android-x64/native/ImGuiImpl.so",
+        "runtimes/linux-arm64/native/ImGuiImpl.so",
+        "runtimes/linux-x64/native/ImGuiImpl.so",
+        "runtimes/osx-arm64/native/ImGuiImpl.dylib",
+        "runtimes/osx-x64/native/ImGuiImpl.dylib",
+        "runtimes/win-arm64/native/ImGuiImpl.dll",
+        "runtimes/win-x64/native/ImGuiImpl.dll",
+        "runtimes/win-x86/native/ImGuiImpl.dll"
       ]
     },
-    "HarfBuzzSharp.NativeAssets.macOS/8.3.1.1": {
-      "sha512": "jbtCsgftcaFLCA13tVKo5iWdElJScrulLTKJre36O4YQTIlwDtPPqhRZNk+Y0vv4D1gxbscasGRucUDfS44ofQ==",
+    "Hexa.NET.ImPlot/3.0.0-experimental": {
+      "sha512": "DvKrTCMD/cMC8K/mvfwRnkOkAjBbjmnF4JUfoLgQZr67fkmoGmyHd8DgBxaQxLxbIjxLxlwgd2AwovS4TQbrJQ==",
       "type": "package",
-      "path": "harfbuzzsharp.nativeassets.macos/8.3.1.1",
+      "path": "hexa.net.implot/3.0.0-experimental",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "LICENSE.txt",
         "README.md",
-        "THIRD-PARTY-NOTICES.txt",
-        "buildTransitive/net462/HarfBuzzSharp.NativeAssets.macOS.targets",
-        "buildTransitive/net8.0-macos14.0/HarfBuzzSharp.NativeAssets.macOS.targets",
-        "harfbuzzsharp.nativeassets.macos.8.3.1.1.nupkg.sha512",
-        "harfbuzzsharp.nativeassets.macos.nuspec",
-        "icon.png",
-        "lib/net462/_._",
-        "lib/net6.0/_._",
-        "lib/net8.0-macos14.0/_._",
-        "lib/net8.0/_._",
-        "lib/netstandard2.0/_._",
-        "lib/netstandard2.1/_._",
-        "runtimes/osx/native/libHarfBuzzSharp.dylib"
+        "hexa.net.implot.3.0.0-experimental.nupkg.sha512",
+        "hexa.net.implot.nuspec",
+        "lib/net10.0/Hexa.NET.ImPlot.dll",
+        "lib/net10.0/Hexa.NET.ImPlot.xml",
+        "lib/net6.0/Hexa.NET.ImPlot.dll",
+        "lib/net6.0/Hexa.NET.ImPlot.xml",
+        "lib/net7.0/Hexa.NET.ImPlot.dll",
+        "lib/net7.0/Hexa.NET.ImPlot.xml",
+        "lib/net8.0/Hexa.NET.ImPlot.dll",
+        "lib/net8.0/Hexa.NET.ImPlot.xml",
+        "lib/net9.0/Hexa.NET.ImPlot.dll",
+        "lib/net9.0/Hexa.NET.ImPlot.xml",
+        "lib/netstandard2.0/Hexa.NET.ImPlot.dll",
+        "lib/netstandard2.0/Hexa.NET.ImPlot.xml",
+        "lib/netstandard2.1/Hexa.NET.ImPlot.dll",
+        "lib/netstandard2.1/Hexa.NET.ImPlot.xml",
+        "runtimes/android-arm64/native/cimplot.so",
+        "runtimes/android-x64/native/cimplot.so",
+        "runtimes/linux-arm64/native/cimplot.so",
+        "runtimes/linux-x64/native/cimplot.so",
+        "runtimes/osx-arm64/native/cimplot.dylib",
+        "runtimes/osx-x64/native/cimplot.dylib",
+        "runtimes/win-arm64/native/cimplot.dll",
+        "runtimes/win-x64/native/cimplot.dll",
+        "runtimes/win-x86/native/cimplot.dll"
       ]
     },
-    "HarfBuzzSharp.NativeAssets.Win32/8.3.1.1": {
-      "sha512": "UsJtQsfAJoFDZrXc4hCUfRPMqccfKZ0iumJ/upcUjz/cmsTgVFGNEL5yaJWmkqsuFYdMWbj/En5/kS4PFl9hBA==",
+    "Hexa.NET.ImPlot3D/3.0.0-experimental": {
+      "sha512": "EBnnprFw04HSavBwSZ5/2dLPYuqkvH29PfKZ7tNUbSq62WR0mzdAEtLD2YwnujtIeL7DOho7IVC+RHufEQISkA==",
       "type": "package",
-      "path": "harfbuzzsharp.nativeassets.win32/8.3.1.1",
+      "path": "hexa.net.implot3d/3.0.0-experimental",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "LICENSE.txt",
         "README.md",
-        "THIRD-PARTY-NOTICES.txt",
-        "buildTransitive/net462/HarfBuzzSharp.NativeAssets.Win32.targets",
-        "harfbuzzsharp.nativeassets.win32.8.3.1.1.nupkg.sha512",
-        "harfbuzzsharp.nativeassets.win32.nuspec",
-        "icon.png",
-        "lib/net462/_._",
-        "lib/net6.0-windows10.0.19041/_._",
-        "lib/net6.0/_._",
-        "lib/net8.0-windows10.0.19041/_._",
-        "lib/net8.0/_._",
-        "lib/netstandard2.0/_._",
-        "lib/netstandard2.1/_._",
-        "runtimes/win-arm64/native/libHarfBuzzSharp.dll",
-        "runtimes/win-x64/native/libHarfBuzzSharp.dll",
-        "runtimes/win-x86/native/libHarfBuzzSharp.dll"
+        "hexa.net.implot3d.3.0.0-experimental.nupkg.sha512",
+        "hexa.net.implot3d.nuspec",
+        "lib/net10.0/Hexa.NET.ImPlot3D.dll",
+        "lib/net10.0/Hexa.NET.ImPlot3D.xml",
+        "lib/net6.0/Hexa.NET.ImPlot3D.dll",
+        "lib/net6.0/Hexa.NET.ImPlot3D.xml",
+        "lib/net7.0/Hexa.NET.ImPlot3D.dll",
+        "lib/net7.0/Hexa.NET.ImPlot3D.xml",
+        "lib/net8.0/Hexa.NET.ImPlot3D.dll",
+        "lib/net8.0/Hexa.NET.ImPlot3D.xml",
+        "lib/net9.0/Hexa.NET.ImPlot3D.dll",
+        "lib/net9.0/Hexa.NET.ImPlot3D.xml",
+        "lib/netstandard2.0/Hexa.NET.ImPlot3D.dll",
+        "lib/netstandard2.0/Hexa.NET.ImPlot3D.xml",
+        "lib/netstandard2.1/Hexa.NET.ImPlot3D.dll",
+        "lib/netstandard2.1/Hexa.NET.ImPlot3D.xml",
+        "runtimes/android-arm64/native/cimplot3d.so",
+        "runtimes/android-x64/native/cimplot3d.so",
+        "runtimes/linux-arm64/native/cimplot3d.so",
+        "runtimes/linux-x64/native/cimplot3d.so",
+        "runtimes/osx-arm64/native/cimplot3d.dylib",
+        "runtimes/osx-x64/native/cimplot3d.dylib",
+        "runtimes/win-arm64/native/cimplot3d.dll",
+        "runtimes/win-x64/native/cimplot3d.dll",
+        "runtimes/win-x86/native/cimplot3d.dll"
+      ]
+    },
+    "HexaGen.Runtime/1.1.22": {
+      "sha512": "I++JhOCzSxu76uPV0nyYjF/McdTEuIJgcuCGIeKCecjfI3+b8ZgWd1fle5/aKzcw/hTdnvfmKVTSdeTirO6pMw==",
+      "type": "package",
+      "path": "hexagen.runtime/1.1.22",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE.txt",
+        "README.md",
+        "hexagen.runtime.1.1.22.nupkg.sha512",
+        "hexagen.runtime.nuspec",
+        "lib/net472/HexaGen.Runtime.dll",
+        "lib/net472/HexaGen.Runtime.xml",
+        "lib/net6.0/HexaGen.Runtime.dll",
+        "lib/net6.0/HexaGen.Runtime.xml",
+        "lib/net7.0/HexaGen.Runtime.dll",
+        "lib/net7.0/HexaGen.Runtime.xml",
+        "lib/net8.0-android34.0/HexaGen.Runtime.dll",
+        "lib/net8.0-android34.0/HexaGen.Runtime.xml",
+        "lib/net8.0/HexaGen.Runtime.dll",
+        "lib/net8.0/HexaGen.Runtime.xml",
+        "lib/net9.0-android35.0/HexaGen.Runtime.dll",
+        "lib/net9.0-android35.0/HexaGen.Runtime.xml",
+        "lib/net9.0/HexaGen.Runtime.dll",
+        "lib/net9.0/HexaGen.Runtime.xml",
+        "lib/netstandard2.0/HexaGen.Runtime.dll",
+        "lib/netstandard2.0/HexaGen.Runtime.xml",
+        "lib/netstandard2.1/HexaGen.Runtime.dll",
+        "lib/netstandard2.1/HexaGen.Runtime.xml"
       ]
     },
     "Highs.Native/1.16.1": {
@@ -2823,54 +3087,29 @@
         "protobuf.text.nuspec"
       ]
     },
-    "ScottPlot/5.1.59": {
-      "sha512": "a2xnmMNfhspakKobDfAX5s1GPLFgmEXtRewR9p6bWM91QuCxF5SjHnDbixAcZoU50LPicrCe04sWzIVzdSrmNw==",
+    "SepalSolver/1.5.0": {
+      "sha512": "YXAnGK/CpfgwL5TtgXS3BvYn3to36Px7CFwxwa3TJQAvIyaJvzbzrdahe2TYX1mwoSLX/TIeqgfnH0JDVV9kXw==",
       "type": "package",
-      "path": "scottplot/5.1.59",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "Notices/LICENSE.txt",
-        "Notices/NOTICES.txt",
-        "icon.png",
-        "lib/net10.0/ScottPlot.dll",
-        "lib/net10.0/ScottPlot.xml",
-        "lib/net462/ScottPlot.dll",
-        "lib/net462/ScottPlot.xml",
-        "lib/net8.0/ScottPlot.dll",
-        "lib/net8.0/ScottPlot.xml",
-        "lib/net9.0/ScottPlot.dll",
-        "lib/net9.0/ScottPlot.xml",
-        "lib/netstandard2.0/ScottPlot.dll",
-        "lib/netstandard2.0/ScottPlot.xml",
-        "readme.md",
-        "scottplot.5.1.59.nupkg.sha512",
-        "scottplot.nuspec"
-      ]
-    },
-    "SepalSolver/1.4.1": {
-      "sha512": "+lrEdTm97keMZV/rYPJSQsSi31knWE8ebzJyOdPb38qpwIaZkl23QUw7KgfLSWgjemaoR2rDYDVSSTw77z0rBg==",
-      "type": "package",
-      "path": "sepalsolver/1.4.1",
+      "path": "sepalsolver/1.5.0",
       "files": [
         ".nupkg.metadata",
         "README.md",
         "lib/net10.0/SepalSolver.dll",
         "lib/net10.0/SepalSolver.xml",
-        "sepalsolver.1.4.1.nupkg.sha512",
+        "sepalsolver.1.5.0.nupkg.sha512",
         "sepalsolver.nuspec",
         "sepalsolver.png"
       ]
     },
-    "SepalSolver.PlotLib/1.4.1": {
-      "sha512": "ysySuqdOhjldK7Mi3yxBBQ9vE7Hl7w5n1f4+6ugxqSmmSSJiNlBuI0LMOhiYecp8AUnxx9hbPXvor4LS8hldMA==",
+    "SepalSolver.PlotLib/1.5.0": {
+      "sha512": "Cjb77m2FIZJzM7PjyWaqkAllPIJdQQ/vHyl9i1cwzlmBSlcmmJXPi0pBDi/V1Ny3GFFaqFDlFPSLmwuYcT/0uQ==",
       "type": "package",
-      "path": "sepalsolver.plotlib/1.4.1",
+      "path": "sepalsolver.plotlib/1.5.0",
       "files": [
         ".nupkg.metadata",
         "README.md",
         "lib/net10.0/SepalSolver.PlotLib.dll",
-        "sepalsolver.plotlib.1.4.1.nupkg.sha512",
+        "sepalsolver.plotlib.1.5.0.nupkg.sha512",
         "sepalsolver.plotlib.nuspec"
       ]
     },
@@ -2916,6 +3155,44 @@
         "lib/netstandard2.0/Serilog.Sinks.Console.xml",
         "serilog.sinks.console.4.1.0.nupkg.sha512",
         "serilog.sinks.console.nuspec"
+      ]
+    },
+    "SharpGen.Runtime/2.4.2-beta": {
+      "sha512": "niTtWAUov1F7wZGAlVeEvW+Tnqvg5yTmhI7rxmYu2Utoyu2TbC9tWWpUpMs0PQg5lu5svoYpCAztNjxCqMFP/w==",
+      "type": "package",
+      "path": "sharpgen.runtime/2.4.2-beta",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "build/Mapping.xml",
+        "build/SharpGen.Runtime.props",
+        "buildMultiTargeting/SharpGen.Runtime.props",
+        "lib/net8.0/SharpGen.Runtime.dll",
+        "lib/net9.0/SharpGen.Runtime.dll",
+        "lib/netstandard2.0/SharpGen.Runtime.dll",
+        "lib/netstandard2.1/SharpGen.Runtime.dll",
+        "sharpgen.runtime.2.4.2-beta.nupkg.sha512",
+        "sharpgen.runtime.nuspec"
+      ]
+    },
+    "SharpGen.Runtime.COM/2.4.2-beta": {
+      "sha512": "9lxDFMiepqo3lJQzMSjECCIONeCc2f3Drokgj6HtrTLZcJSftNgcLbD6/iXYj2iphkwgrZb1oLsDOZxoFZkawQ==",
+      "type": "package",
+      "path": "sharpgen.runtime.com/2.4.2-beta",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "build/SharpGen.Runtime.COM.BindMapping.xml",
+        "build/SharpGen.Runtime.COM.props",
+        "buildMultiTargeting/SharpGen.Runtime.COM.props",
+        "lib/net462/SharpGen.Runtime.COM.dll",
+        "lib/net471/SharpGen.Runtime.COM.dll",
+        "lib/net8.0/SharpGen.Runtime.COM.dll",
+        "lib/net9.0/SharpGen.Runtime.COM.dll",
+        "lib/netstandard2.0/SharpGen.Runtime.COM.dll",
+        "lib/netstandard2.1/SharpGen.Runtime.COM.dll",
+        "sharpgen.runtime.com.2.4.2-beta.nupkg.sha512",
+        "sharpgen.runtime.com.nuspec"
       ]
     },
     "SharpZipLib/1.4.2": {
@@ -2989,30 +3266,6 @@
         "ref/netstandard2.1/SkiaSharp.dll",
         "skiasharp.3.119.2.nupkg.sha512",
         "skiasharp.nuspec"
-      ]
-    },
-    "SkiaSharp.HarfBuzz/3.119.0": {
-      "sha512": "5ocGzl+RYEZFnUPUbModshnEFvKTku4hTtOBsLvy5MCK2KAHjq5Nw2+uAVUx79Rjh0z8fTojT6ZVav8MJgW0ug==",
-      "type": "package",
-      "path": "skiasharp.harfbuzz/3.119.0",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "LICENSE.txt",
-        "README.md",
-        "icon.png",
-        "lib/net462/SkiaSharp.HarfBuzz.dll",
-        "lib/net462/SkiaSharp.HarfBuzz.pdb",
-        "lib/net6.0/SkiaSharp.HarfBuzz.dll",
-        "lib/net6.0/SkiaSharp.HarfBuzz.pdb",
-        "lib/net8.0/SkiaSharp.HarfBuzz.dll",
-        "lib/net8.0/SkiaSharp.HarfBuzz.pdb",
-        "lib/netstandard2.0/SkiaSharp.HarfBuzz.dll",
-        "lib/netstandard2.0/SkiaSharp.HarfBuzz.pdb",
-        "lib/netstandard2.1/SkiaSharp.HarfBuzz.dll",
-        "lib/netstandard2.1/SkiaSharp.HarfBuzz.pdb",
-        "skiasharp.harfbuzz.3.119.0.nupkg.sha512",
-        "skiasharp.harfbuzz.nuspec"
       ]
     },
     "SkiaSharp.NativeAssets.Linux.NoDependencies/3.119.2": {
@@ -3303,14 +3556,116 @@
         "torchsharp-cpu.0.107.0.nupkg.sha512",
         "torchsharp-cpu.nuspec"
       ]
+    },
+    "Vortice.Direct3D11/3.9.0": {
+      "sha512": "Xfr+UuSR5YlB0qEwed/mnUgBpva9UFYxwCUCs2jZCuyJ2G+pBJ+TLMju+QeatC2E+BzjxxFg/NXyIl9od4k5Aw==",
+      "type": "package",
+      "path": "vortice.direct3d11/3.9.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "build/Vortice.Direct3D11.BindMapping.xml",
+        "build/Vortice.Direct3D11.props",
+        "buildMultiTargeting/Vortice.Direct3D11.props",
+        "lib/net10.0/Vortice.Direct3D11.dll",
+        "lib/net10.0/Vortice.Direct3D11.xml",
+        "lib/net8.0/Vortice.Direct3D11.dll",
+        "lib/net8.0/Vortice.Direct3D11.xml",
+        "lib/net9.0/Vortice.Direct3D11.dll",
+        "lib/net9.0/Vortice.Direct3D11.xml",
+        "vortice.direct3d11.3.9.0.nupkg.sha512",
+        "vortice.direct3d11.nuspec"
+      ]
+    },
+    "Vortice.DirectX/3.9.0": {
+      "sha512": "SPJGnYtCowOBZ1fapulKOkon6Q6mMfut52H86rSPiqCgao9m4rL5RLrvhzh0vlcXtJHaAT78KDB615zZNkFPpQ==",
+      "type": "package",
+      "path": "vortice.directx/3.9.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "build/Vortice.DirectX.BindMapping.xml",
+        "build/Vortice.DirectX.props",
+        "buildMultiTargeting/Vortice.DirectX.props",
+        "lib/net10.0-windows10.0.22621/Vortice.DirectX.dll",
+        "lib/net10.0-windows10.0.22621/Vortice.DirectX.xml",
+        "lib/net10.0/Vortice.DirectX.dll",
+        "lib/net10.0/Vortice.DirectX.xml",
+        "lib/net8.0-windows10.0.22621/Vortice.DirectX.dll",
+        "lib/net8.0-windows10.0.22621/Vortice.DirectX.xml",
+        "lib/net8.0/Vortice.DirectX.dll",
+        "lib/net8.0/Vortice.DirectX.xml",
+        "lib/net9.0-windows10.0.22621/Vortice.DirectX.dll",
+        "lib/net9.0-windows10.0.22621/Vortice.DirectX.xml",
+        "lib/net9.0/Vortice.DirectX.dll",
+        "lib/net9.0/Vortice.DirectX.xml",
+        "vortice.directx.3.9.0.nupkg.sha512",
+        "vortice.directx.nuspec"
+      ]
+    },
+    "Vortice.DXGI/3.9.0": {
+      "sha512": "pbXmU1W/ta7SuKmLnGjrFCbhUSqLSZEFwpCblCWdb82b8OqVi38ndUYeyyOYT4ULdpoYx00gaxMmpo6zE0CLTA==",
+      "type": "package",
+      "path": "vortice.dxgi/3.9.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "build/Vortice.DXGI.BindMapping.xml",
+        "build/Vortice.DXGI.props",
+        "buildMultiTargeting/Vortice.DXGI.props",
+        "lib/net10.0-windows10.0.22621/Vortice.DXGI.dll",
+        "lib/net10.0-windows10.0.22621/Vortice.DXGI.xml",
+        "lib/net10.0/Vortice.DXGI.dll",
+        "lib/net10.0/Vortice.DXGI.xml",
+        "lib/net8.0-windows10.0.22621/Vortice.DXGI.dll",
+        "lib/net8.0-windows10.0.22621/Vortice.DXGI.xml",
+        "lib/net8.0/Vortice.DXGI.dll",
+        "lib/net8.0/Vortice.DXGI.xml",
+        "lib/net9.0-windows10.0.22621/Vortice.DXGI.dll",
+        "lib/net9.0-windows10.0.22621/Vortice.DXGI.xml",
+        "lib/net9.0/Vortice.DXGI.dll",
+        "lib/net9.0/Vortice.DXGI.xml",
+        "vortice.dxgi.3.9.0.nupkg.sha512",
+        "vortice.dxgi.nuspec"
+      ]
+    },
+    "Vortice.Mathematics/2.1.0": {
+      "sha512": "KK+SjNSuKdP+zbavekubi+vaeb1Jo4k87ZF6CMkVWjr6RjJwc8peVtmgzXXDIMy4ZC3ZISyk3llY3q65ISOkBQ==",
+      "type": "package",
+      "path": "vortice.mathematics/2.1.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "lib/net10.0-windows10.0.19041/Vortice.Mathematics.dll",
+        "lib/net10.0-windows10.0.19041/Vortice.Mathematics.pdb",
+        "lib/net10.0-windows10.0.19041/Vortice.Mathematics.xml",
+        "lib/net10.0/Vortice.Mathematics.dll",
+        "lib/net10.0/Vortice.Mathematics.pdb",
+        "lib/net10.0/Vortice.Mathematics.xml",
+        "lib/net8.0/Vortice.Mathematics.dll",
+        "lib/net8.0/Vortice.Mathematics.pdb",
+        "lib/net8.0/Vortice.Mathematics.xml",
+        "lib/net9.0-windows10.0.19041/Vortice.Mathematics.dll",
+        "lib/net9.0-windows10.0.19041/Vortice.Mathematics.pdb",
+        "lib/net9.0-windows10.0.19041/Vortice.Mathematics.xml",
+        "lib/net9.0/Vortice.Mathematics.dll",
+        "lib/net9.0/Vortice.Mathematics.pdb",
+        "lib/net9.0/Vortice.Mathematics.xml",
+        "vortice.mathematics.2.1.0.nupkg.sha512",
+        "vortice.mathematics.nuspec"
+      ]
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
       "Microsoft.CodeAnalysis.CSharp.Scripting >= 5.12.0",
       "Microsoft.CodeAnalysis.Scripting >= 5.12.0",
-      "SepalSolver >= 1.4.1",
-      "SepalSolver.PlotLib >= 1.4.1"
+      "SepalSolver >= 1.5.0",
+      "SepalSolver.PlotLib >= 1.5.0"
     ]
   },
   "packageFolders": {
@@ -3376,11 +3731,11 @@
           },
           "SepalSolver": {
             "target": "Package",
-            "version": "[1.4.1, )"
+            "version": "[1.5.0, )"
           },
           "SepalSolver.PlotLib": {
             "target": "Package",
-            "version": "[1.4.1, )"
+            "version": "[1.5.0, )"
           }
         },
         "imports": [

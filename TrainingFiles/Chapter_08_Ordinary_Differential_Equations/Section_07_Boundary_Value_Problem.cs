@@ -1,15 +1,4 @@
-﻿using CSharpMath.Atom;
-using Google.Protobuf.Collections;
-using Microsoft.CodeAnalysis;
-using ScottPlot;
-using ScottPlot.Colormaps;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Tensorflow.Operations.Activation;
-using static CSharpMath.Rendering.Text.TextAtom;
-
-namespace ConsoleApp1.TrainingFiles.Chapter_08_Ordinary_Differential_Equations
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_08_Ordinary_Differential_Equations
 {
     public class Section_07_Boundary_Value_Problem
     {

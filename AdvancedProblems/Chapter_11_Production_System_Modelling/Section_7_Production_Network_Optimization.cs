@@ -1,11 +1,3 @@
-using ScottPlot;
-using ScottPlot.Colormaps;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace ConsoleApp1.TrainingFiles.Chapter_11_Production_System_Modelling
 {
     internal class Section_7_Production_Network_Optimization
@@ -214,10 +206,6 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Production_System_Modelling
 
                 // Typography and Axis Formatting (Using ScottPlot 5 TickLabelStyle)
                 var plt = GetCurrentAxis();
-                plt.Axes.Bottom.TickLabelStyle.FontSize = 14;
-                plt.Axes.Left.TickLabelStyle.FontSize = 14;
-                plt.Axes.Bottom.TickLabelStyle.Bold = true;
-                plt.Axes.Left.TickLabelStyle.Bold = true;
 
                 Xlabel("Lift Gas Injection Rate (MMscf/day)");
                 Ylabel("Oil Production Rate (STB/day)");

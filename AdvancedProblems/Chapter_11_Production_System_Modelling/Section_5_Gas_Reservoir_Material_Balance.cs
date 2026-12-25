@@ -1,21 +1,4 @@
-﻿using CSharpMath.Atom.Atoms;
-using ScottPlot;
-using ScottPlot.Colormaps;
-using ScottPlot.PathStrategies;
-using ScottPlot.TickGenerators.TimeUnits;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Reflection.Metadata;
-using System.Runtime.ConstrainedExecution;
-using System.Runtime.Intrinsics.X86;
-using System.Security.Cryptography;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Collections.Specialized.BitVector32;
-
-namespace ConsoleApp1.TrainingFiles.Chapter_11_Production_System_Modelling
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_11_Production_System_Modelling
 {
     internal class Section_5_Gas_Reservoir_Material_Balance
     {

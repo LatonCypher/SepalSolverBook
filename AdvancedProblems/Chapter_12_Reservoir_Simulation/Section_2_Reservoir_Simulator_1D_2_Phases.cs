@@ -1,8 +1,4 @@
-﻿
-
-using ScottPlot.PlotStyles;
-
-namespace ConsoleApp1.TrainingFiles.Chapter_12_Reservoir_Simulation
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_12_Reservoir_Simulation
 {
     internal class Section_2_Reservoir_Simulator_1D_2_Phases
     {

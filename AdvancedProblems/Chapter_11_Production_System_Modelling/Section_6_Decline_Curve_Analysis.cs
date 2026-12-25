@@ -1,19 +1,4 @@
-﻿using CSharpMath.Atom.Atoms;
-using ScottPlot;
-using ScottPlot.Colormaps;
-using ScottPlot.Statistics;
-using ScottPlot.TickGenerators.Financial;
-using ScottPlot.TickGenerators.TimeUnits;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Intrinsics.X86;
-using System.Security.Cryptography;
-using System.Text;
-using System.Threading.Tasks;
-using static CSharpMath.Rendering.Text.TextAtom;
-
-namespace ConsoleApp1.TrainingFiles.Chapter_11_Production_System_Modelling
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_11_Production_System_Modelling
 {
     internal class Section_6_Decline_Curve_Analysis
     {

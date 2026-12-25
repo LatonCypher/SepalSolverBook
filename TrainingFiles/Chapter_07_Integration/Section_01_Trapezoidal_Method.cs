@@ -1,7 +1,4 @@
-﻿using ScottPlot;
-using ScottPlot.PlotStyles;
-
-namespace ConsoleApp1.TrainingFiles.Chapter_07_Integration
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_07_Integration
 {
     internal class Section_01_Trapezoidal_Method
     {

@@ -82,7 +82,7 @@ Ouput
    
    .. terminal::
    
-      ⚠️ Runtime Error: Array dimensions exceeded supported range.
+      Recovered kinetics: k1 = 1.2926 (true 1.2), k2 = 0.4012 (true 0.4)
    
    .. figure:: images/Kinetic_Rate_Identification_from_Partial_Observations.png
       :align: center
@@ -100,32 +100,30 @@ Ouput
       ColVec xMesh = Linspace(0, 1, 31);
       ColVec xSensors = [0.2, 0.4, 0.6, 0.8];
       ColVec xKnots = [0.0, 0.5, 1.0];
+      ColVec tspan = Linspace(0, 0.25, 6);
    
-      // Forward PDE solver parameterized by conductivity at [x=0, x=0.5, x=1]
       Func<ColVec, ColVec, ColVec> forwardTemp = (kNodes, sensors) =>
       {
           var (T, U) = Pdepe(0,
               (x, t, u, dudx) => (1.0, Interp1(xKnots, kNodes, x) * dudx, 0.0),
               x => 0.0,
               (xl, ul, xr, ur, t) => (ul - 100.0, 0.0, ur - 20.0, 0.0),
-              xMesh, [0.0, 0.25]);
-   
-          ColVec uFinal = U[1, ..].T;
+              xMesh, tspan);
+          ColVec uFinal = U[^1, ..].T;
           return Interp1(xMesh, uFinal, sensors);
       };
    
-      ColVec noise = Randn(4);
-      ColVec tObs = forwardTemp([1.5, 0.6, 2.0], xSensors) + 0.2 * noise;
-      var Output = Lsqcurvefit(forwardTemp, [1.0, 1.0, 1.0], xSensors, tObs, lb: [0.1, 0.1, 0.1], ub: [5.0, 5.0, 5.0]);
+      ColVec tObs = forwardTemp([1.5, 0.6, 2.0], xSensors) + 0.2 * (ColVec)Randn(4);
+      var Output = Lsqcurvefit(forwardTemp, [1.0, 1.0, 1.0], xSensors, tObs,
+      lb: [0.1, 0.1, 0.1], ub: [5.0, 5.0, 5.0], options: OptimSet(Display: true));
       ColVec kInv = Output.x;
-      Console.WriteLine($"Inverted conductivities: [{kInv[0]:F3}, {kInv[1]:F3}, {kInv[2]:F3}]");
+      Console.WriteLine($"Inverted conductivities: [{kInv[0]:F3}, {kInv[1]:F3}, {kInv[2]:F3}] (true: [1.5, 0.6, 2.0])");
    
-      Plot(xSensors, tObs, "ko");
-      HoldOn();
-      Plot(xSensors, forwardTemp(kInv, xSensors), "r-");
-      Legend(["Sensor Readings", "Matched PDE Temperature"]);
+      Scatter(xSensors, tObs, "ko", 8); HoldOn();
+      Plot(xSensors, forwardTemp(kInv, xSensors), "r-", 2); GridOn(); HoldOff();
+      Legend(["Sensor Readings", "Matched PDE Temperature"], UpperRight);
       Title("1D Thermal Conductivity History Matching");
-      HoldOff();
+      Xlabel("Sensor Position x"); Ylabel("Temperature (°C)");
    
    
    
@@ -135,5 +133,19 @@ Ouput
    
    .. terminal::
    
-      ⚠️ Runtime Error: Array dimensions exceeded supported range.
+                                                  Norm of      First-order 
+       Iteration   Func-count       Resnorm          step       optimality 
+           0            4          7.9168e1                       1.0310e2 
+           1            8          6.6469e1     8.1343e-2         1.0112e2 
+           2           12          3.9536e1     1.7547e-1         8.7797e1 
+           3           16          9.1281e0     2.4397e-1         4.9920e1 
+           4           20         3.8267e-1     1.4552e-1         1.1319e1 
+           5           24         9.0629e-3     3.1981e-2        9.0067e-1 
+           6           28         5.5629e-3     2.5712e-2        8.8184e-2 
+           7           32         4.3340e-3     4.4101e-2        1.3123e-1 
+           8           36         3.8004e-3     4.1354e-2        9.8318e-2 
+           9           40         3.7165e-3     1.9271e-2        2.0696e-2 
+          10           44         3.7141e-3     3.4071e-3        6.9304e-4 
+          11           48         3.7141e-3     1.3024e-4        3.6777e-6 
+      Inverted conductivities: [1.331, 0.445, 1.245] (true: [1.5, 0.6, 2.0])
 

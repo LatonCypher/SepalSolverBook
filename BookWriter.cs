@@ -1,9 +1,4 @@
-﻿
-
-using ScottPlot;
-using System.Collections.Generic;
-
-namespace ConsoleApp1
+﻿namespace ConsoleApp1
 {
     internal class BookWriter(string ProjectFolder, string BookFolder)
     {

@@ -141,13 +141,4 @@ Ouput
       Ylabel("Seminorm ||D2 x||_2");
       Title("Tikhonov L-Curve");
    
-   
-   
-
-Ouput
-
-   
-   .. terminal::
-   
-      ⚠️ Runtime Error: Array dimensions exceeded supported range.
 

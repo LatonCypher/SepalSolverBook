@@ -1,12 +1,4 @@
-﻿using ScottPlot;
-using ScottPlot.Colormaps;
-using ScottPlot.Hatches;
-using ScottPlot.Palettes;
-using ScottPlot.Plottables;
-using ScottPlot.TickGenerators.Financial;
-using ScottPlot.TickGenerators.TimeUnits;
-using SepalSolver;
-namespace ConsoleApp1.TrainingFiles.Chapter_06_Solution_of_Nonlinear_System
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_06_Solution_of_Nonlinear_System
 {
     internal class index
     {

@@ -1,11 +1,4 @@
-﻿using ScottPlot.DataViews;
-using ScottPlot.PlotStyles;
-using SepalSolver;
-using System.Numerics;
-using System.Xml.Linq;
-using static SepalSolver.Math;
-
-namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algerba
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algerba
 {
     internal class Section_03_Matrix_Vectors_Operations_Null_Spaces
     {

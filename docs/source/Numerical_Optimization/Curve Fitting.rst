@@ -411,8 +411,20 @@ Ouput
 
                                                Norm of      First-order 
     Iteration   Func-count       Resnorm          step       optimality 
-        0            5          1.7155e0                       3.5007e0 
-   ⚠️ Runtime Error: Array dimensions exceeded supported range.
+        0            5          1.7577e0                       3.5710e0 
+        1           10         8.1372e-1     2.5763e-1         1.4783e0 
+        2           15         5.3896e-1     2.3839e-1        2.9803e-1 
+        3           20         4.6108e-1     5.2427e-1        1.4430e-1 
+        4           25         2.7808e-1      2.0429e0        6.9268e-1 
+        5           30         1.1839e-1      3.1018e0        7.4060e-1 
+        6           35         5.9777e-3     4.7553e-1        9.2880e-2 
+        7           40         5.0759e-3     4.8353e-1        1.4795e-1 
+        8           45         4.4099e-3     3.9544e-1        1.2209e-1 
+        9           50         3.6858e-3     2.8590e-1        7.0973e-2 
+       10           55         3.3683e-3     1.5776e-1        2.2198e-2 
+       11           60         3.3347e-3     5.0783e-2        2.2863e-3 
+       12           65         3.3343e-3     6.6349e-3        3.9114e-5 
+       13           70         3.3343e-3     2.5359e-4        5.7874e-8 
 
 .. figure:: images/Bi_Exponential_Fitting.gif
    :align: center
@@ -564,7 +576,16 @@ Ouput
                                                Norm of      First-order 
     Iteration   Func-count       Resnorm          step       optimality 
         0            3          3.5968e5                       2.8768e4 
-   ⚠️ Runtime Error: Array dimensions exceeded supported range.
+        1            6          2.9148e5      4.5301e1         6.3631e4 
+        2            9          1.4328e5      7.0536e1         1.8724e5 
+        3           12          5.8838e4      8.1015e1         1.7583e5 
+        4           15          2.1604e4      7.9171e1         1.3573e5 
+        5           18          2.4371e3      8.1537e1         4.6492e4 
+        6           21          6.2429e1      3.5477e1         8.8212e3 
+        7           24          9.6405e0      5.5200e0         5.2344e2 
+        8           27          9.5049e0     2.7383e-1         4.5771e0 
+        9           30          9.5049e0     3.5902e-3        1.3319e-2 
+       10           33          9.5049e0     9.0844e-6        5.6947e-6 
 
 .. figure:: images/CurveFitting.png
    :align: center
@@ -708,7 +729,20 @@ Ouput
                                                Norm of      First-order 
     Iteration   Func-count       Resnorm          step       optimality 
         0            5          1.5906e3                       1.5249e3 
-   ⚠️ Runtime Error: Array dimensions exceeded supported range.
+        1           10          1.3041e3     2.1383e-1         1.3224e3 
+        2           15          7.9123e2     4.9292e-1         8.9064e2 
+        3           20          2.8998e2     8.2236e-1         3.3071e2 
+        4           25          5.0017e1     9.7220e-1         1.0579e2 
+        5           30          5.8941e0     6.0134e-1         4.2802e1 
+        6           35          2.9724e0     2.1572e-1         5.0114e0 
+        7           40          2.6433e0     2.0208e-1         1.3380e0 
+        8           45          2.0560e0     4.5480e-1         1.8061e0 
+        9           50          1.3311e0     8.0822e-1         1.9632e0 
+       10           55          1.0189e0     7.4625e-1         1.0945e0 
+       11           60         9.8936e-1     2.7540e-1        1.2649e-1 
+       12           65         9.8896e-1     3.5002e-2        2.7565e-3 
+       13           70         9.8896e-1     1.4283e-3        2.5553e-5 
+       14           75         9.8896e-1     1.7846e-5        1.6492e-7 
 
 .. figure:: images/Seeded_Curve_Fitting_Data.png
    :align: center

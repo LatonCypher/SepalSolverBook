@@ -166,11 +166,11 @@ Ouput
    
    .. terminal::
    
-      Epoch    1/1200 | Loss: 0.605788
-      Epoch  400/1200 | Loss: 0.007048
-      Epoch  800/1200 | Loss: 0.003564
-      Epoch 1200/1200 | Loss: 0.003210
-      Validation RMSE: 3.080E-002 (trained in 0.58 s)
+      Epoch    1/1200 | Loss: 0.611175
+      Epoch  400/1200 | Loss: 0.005439
+      Epoch  800/1200 | Loss: 0.002296
+      Epoch 1200/1200 | Loss: 0.002564
+      Validation RMSE: 4.234E-002 (trained in 0.49 s)
    
    .. figure:: images/NN_1D_Nonlinear_Regression.png
       :align: center

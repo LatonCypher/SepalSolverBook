@@ -1,5 +1,4 @@
-﻿using HarfBuzzSharp;
-namespace ConsoleApp1.TrainingFiles.Chapter_03_Interpolation
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_03_Interpolation
 {
     internal class Section_02_Interpolation_by_Polynomial
     {

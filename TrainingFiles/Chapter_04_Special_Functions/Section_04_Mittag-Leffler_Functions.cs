@@ -1,14 +1,4 @@
-﻿using ScottPlot;
-using ScottPlot.ArrowShapes;
-using ScottPlot.TickGenerators.Financial;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace ConsoleApp1.TrainingFiles.Chapter_04_Special_Functions
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_04_Special_Functions
 {
     internal class Section_4_MetagLefla_Functions
     {

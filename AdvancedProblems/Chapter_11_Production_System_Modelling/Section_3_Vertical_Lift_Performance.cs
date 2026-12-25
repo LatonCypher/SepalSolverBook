@@ -1,15 +1,4 @@
-﻿using ScottPlot.ArrowShapes;
-using ScottPlot.AxisRules;
-using ScottPlot.Colormaps;
-using ScottPlot.Interactivity.UserActionResponses;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ConsoleApp1.TrainingFiles.Chapter_11_Production_System_Modelling
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_11_Production_System_Modelling
 {
     internal class Section_3_Vertical_Lift_Performance
     {

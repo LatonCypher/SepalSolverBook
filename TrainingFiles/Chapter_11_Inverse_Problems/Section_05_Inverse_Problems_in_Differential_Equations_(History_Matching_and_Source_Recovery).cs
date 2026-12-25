@@ -84,32 +84,30 @@ namespace ConsoleApp1.TrainingFiles.Chapter_11_Inverse_Problems
                 ColVec xMesh = Linspace(0, 1, 31);
                 ColVec xSensors = [0.2, 0.4, 0.6, 0.8];
                 ColVec xKnots = [0.0, 0.5, 1.0];
+                ColVec tspan = Linspace(0, 0.25, 6);
 
-                // Forward PDE solver parameterized by conductivity at [x=0, x=0.5, x=1]
                 Func<ColVec, ColVec, ColVec> forwardTemp = (kNodes, sensors) =>
                 {
                     var (T, U) = Pdepe(0,
                         (x, t, u, dudx) => (1.0, Interp1(xKnots, kNodes, x) * dudx, 0.0),
                         x => 0.0,
                         (xl, ul, xr, ur, t) => (ul - 100.0, 0.0, ur - 20.0, 0.0),
-                        xMesh, [0.0, 0.25]);
-
-                    ColVec uFinal = U[1, ..].T;
+                        xMesh, tspan);
+                    ColVec uFinal = U[^1, ..].T;
                     return Interp1(xMesh, uFinal, sensors);
                 };
 
-                ColVec noise = Randn(4);
-                ColVec tObs = forwardTemp([1.5, 0.6, 2.0], xSensors) + 0.2 * noise;
-                var Output = Lsqcurvefit(forwardTemp, [1.0, 1.0, 1.0], xSensors, tObs, lb: [0.1, 0.1, 0.1], ub: [5.0, 5.0, 5.0]);
+                ColVec tObs = forwardTemp([1.5, 0.6, 2.0], xSensors) + 0.2 * (ColVec)Randn(4);
+                var Output = Lsqcurvefit(forwardTemp, [1.0, 1.0, 1.0], xSensors, tObs,
+                lb: [0.1, 0.1, 0.1], ub: [5.0, 5.0, 5.0], options: OptimSet(Display: true));
                 ColVec kInv = Output.x;
-                Console.WriteLine($"Inverted conductivities: [{kInv[0]:F3}, {kInv[1]:F3}, {kInv[2]:F3}]");
+                Console.WriteLine($"Inverted conductivities: [{kInv[0]:F3}, {kInv[1]:F3}, {kInv[2]:F3}] (true: [1.5, 0.6, 2.0])");
 
-                Plot(xSensors, tObs, "ko");
-                HoldOn();
-                Plot(xSensors, forwardTemp(kInv, xSensors), "r-");
-                Legend(["Sensor Readings", "Matched PDE Temperature"]);
+                Scatter(xSensors, tObs, "ko", 8); HoldOn();
+                Plot(xSensors, forwardTemp(kInv, xSensors), "r-", 2); GridOn(); HoldOff();
+                Legend(["Sensor Readings", "Matched PDE Temperature"], UpperRight);
                 Title("1D Thermal Conductivity History Matching");
-                HoldOff();
+                Xlabel("Sensor Position x"); Ylabel("Temperature (°C)");
             }
             /// </code>
             /// </example>

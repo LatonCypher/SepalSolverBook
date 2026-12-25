@@ -1,8 +1,4 @@
-﻿using CSharpMath.Atom.Atoms;
-using ScottPlot.Interactivity.UserActions;
-using System.IO;
-
-namespace ConsoleApp1.TrainingFiles.Chapter_03_Interpolation
+﻿namespace ConsoleApp1.TrainingFiles.Chapter_03_Interpolation
 {
     internal class Section_01_Linear_Interpolation
     {
