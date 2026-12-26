@@ -325,17 +325,17 @@ Ouput
      Primal bound      1854
      Dual bound        1854
      Gap               0% (tolerance: 0.01%)
-     P-D integral      0.67
+     P-D integral      0.68
      Solution status   feasible
                        1854 (objective)
                        2.84217094304e-14 (integrality violation)
-     Timing            0.87
+     Timing            0.89
                        0.00 (Presolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [4]
-                       0.87 (Solve)
-                           MIP    time [calls] = 0.83 [1]
-                           subMIP time [calls] = 0.04 [3]
+                       0.89 (Solve)
+                           MIP    time [calls] = 0.86 [1]
+                           subMIP time [calls] = 0.03 [3]
                        0.00 (Postsolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [4]
@@ -419,25 +419,25 @@ Ouput
    
             0       0         0   0.00%   0               2113             100.00%        0      0      0         0     0.0s
             0       0         0   0.00%   1554.047531     2113              26.45%        0      0      4         4     0.0s
-    T    2401      75       912  92.84%   1610.379328     1854              13.14%      382     16   6666      6530     0.2s
-         2785       0      1096 100.00%   1854            1854               0.00%      413     16  13624      8531     0.4s
+    T    2401      75       912  92.84%   1610.379328     1854              13.14%      382     16   6666      6530     0.5s
+         2785       0      1096 100.00%   1854            1854               0.00%      413     16  13624      8531     0.7s
    
    Solving report
      Status            Optimal
      Primal bound      1854
      Dual bound        1854
      Gap               0% (tolerance: 0.01%)
-     P-D integral      0.07
+     P-D integral      0.14
      Solution status   feasible
                        1854 (objective)
                        5.99520433298e-14 (integrality violation)
-     Timing            0.39
+     Timing            0.71
                        0.00 (Presolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [13]
-                       0.38 (Solve)
-                           MIP    time [calls] = 0.25 [1]
-                           subMIP time [calls] = 0.14 [12]
+                       0.71 (Solve)
+                           MIP    time [calls] = 0.48 [1]
+                           subMIP time [calls] = 0.23 [12]
                        0.00 (Postsolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [13]

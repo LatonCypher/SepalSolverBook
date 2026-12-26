@@ -58,28 +58,38 @@ Applied Examples
       B.MakeChol();
       Subplot(3, 3, 0);
       Spy(B, 1e-15);
+      Title("B-structure");
       Subplot(3, 3, 1);
       Spy(B.L_chol, 1e-15);
+      Title("B-chol-structure");
       Subplot(3, 3, 2);
       Spy(B.L_chol * B.L_chol.T, 1e-15);
+      Title("Reconstructed-B-structure");
    
       // 2. Reverse Cuthill-McKee (bandwidth reduction)
       R.MakeChol();
       Subplot(3, 3, 3);
       Spy(R, 1e-15);
+      Title("R-structure");
       Subplot(3, 3, 4);
       Spy(R.L_chol, 1e-15);
+      Title("R-chol-structure");
       Subplot(3, 3, 5);
       Spy(R.L_chol * R.L_chol.T, 1e-15);
+      Title("Reconstructed-R-chol-structure");
    
       // 3. Approximate Minimum Degree (minimum fill-in)
       M.MakeChol();
       Subplot(3, 3, 6);
       Spy(M, 1e-15);
+      Title("M-structure");
       Subplot(3, 3, 7);
       Spy(M.L_chol, 1e-15);
+      Title("M-chol-structure");
       Subplot(3, 3, 8);
       Spy(M.L_chol * M.L_chol.T, 1e-15);
+      Title("Reconstructed-M-chol-structure");
+   
       SaveAs("Fill_in_Reducing_ReOrdering.png", 1000, 1000);
    
    
@@ -106,19 +116,28 @@ Applied Examples
       L = B.L_lu;
       U = B.U_lu;
    
-      var pT = B.pi.T;
       Subplot(3, 2, 0);
-      Spy(L[pT, ..], 1e-15);
+      Spy(B, 1e-15);
+      Title("Bucky-structure");
       Subplot(3, 2, 1);
-      Spy(U, 1e-15);
-      Subplot(3, 2, 2);
-      Spy(pT * L * U, 1e-15);
-      Subplot(3, 2, 3);
-      Spy(L[pT, ..] * U, 1e-15);
-      Subplot(3, 2, 4);
       Spy(L, 1e-15);
-      Subplot(3, 2, 5);
+      Title("Lower-Factor-LU-structure");
+      Subplot(3, 2, 2);
       Spy(U, 1e-15);
+      Title("Upper-Factor-LU-structure");
+   
+   
+      var pT = B.pi.T;
+      Subplot(3, 2, 3);
+      Spy(L[pT, ..], 1e-15);
+      Title("Permuted-Lower-Factor-LU-structure");
+      Subplot(3, 2, 4);
+      Spy(pT * L * U, 1e-15);
+      Title("Reconstructed-Bucky-pi*L*U-structure");
+      Subplot(3, 2, 5);
+      Spy(L[pT, ..] * U, 1e-15);
+      Title("Reconstructed-Bucky-L[pi]*U-structure");
+   
       SaveAs("LU_Factorization_and_Pivot.png", 900, 600);
    
    
@@ -165,7 +184,7 @@ Ouput
    
    .. terminal::
    
-      GenMinRes solved to a relative residual ||Ax-b||/||b|| = 9.9782E-007 in 1.9197 sec
+      GenMinRes solved to a relative residual ||Ax-b||/||b|| = 9.9782E-007 in 2.0207 sec
 
 
 .. admonition:: Example 4 :  Solving a Large Sparse System with GMRES (GenMinRes)
@@ -205,7 +224,7 @@ Ouput
    
    .. terminal::
    
-      GenMinRes solved to a relative residual ||Ax-b||/||b|| = 9.5670E-007 in 49.1324 sec
+      GenMinRes solved to a relative residual ||Ax-b||/||b|| = 9.5670E-007 in 46.1226 sec
 
 
 .. admonition:: Example 5 :  Solving a Large SPD Sparse System with LU factorization compared with preconditioned iterative solver
@@ -250,5 +269,5 @@ Ouput
    
    .. terminal::
    
-      Mldivide solved in 0.0224 sec
-      PreConditioned GenMinRes solved to a relative residual ||Ax-b||/||b|| = 1.3060E-007 in 0.0278 sec
+      Mldivide solved in 0.0143 sec
+      PreConditioned GenMinRes solved to a relative residual ||Ax-b||/||b|| = 1.3060E-007 in 0.0284 sec
