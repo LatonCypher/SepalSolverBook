@@ -107,19 +107,19 @@ Applied Examples
       U = B.U_lu;
    
       var pT = B.pi.T;
-      Spy(L[pT, ..], 1e-15);
       Subplot(3, 2, 0);
-      Spy(U, 1e-15);
+      Spy(L[pT, ..], 1e-15);
       Subplot(3, 2, 1);
-      Spy(pT * L * U, 1e-15);
-      Subplot(3, 2, 2);
-      Spy(L[pT, ..] * U, 1e-15);
-      Subplot(3, 2, 3);
-      Spy(L, 1e-15);
-      Subplot(3, 2, 4);
       Spy(U, 1e-15);
+      Subplot(3, 2, 2);
+      Spy(pT * L * U, 1e-15);
+      Subplot(3, 2, 3);
+      Spy(L[pT, ..] * U, 1e-15);
+      Subplot(3, 2, 4);
+      Spy(L, 1e-15);
       Subplot(3, 2, 5);
-      SaveAs("LU Factorization_and_Pivot.png", 1000, 1000);
+      Spy(U, 1e-15);
+      SaveAs("LU_Factorization_and_Pivot.png", 900, 600);
    
    
    
@@ -152,10 +152,10 @@ Applied Examples
       SparseMatrix A = new(I, J, V, N, N);
    
       tic();
-      var Output = ConjGrad(A, b, tol, maxiter);
+      var OutputConjGrad = ConjGrad(A, b, tol, maxiter);
       var t2 = toc();
-   
-      Console.WriteLine($"ConjGrad converged in {t2:F4} sec");
+      Console.WriteLine($"GenMinRes solved to a " +
+          $"relative residual ||Ax-b||/||b|| = {OutputConjGrad.relres:E4} in {t2:F4} sec");
    
    
    
@@ -165,7 +165,7 @@ Ouput
    
    .. terminal::
    
-      ConjGrad converged in 3.6370 sec
+      GenMinRes solved to a relative residual ||Ax-b||/||b|| = 9.9782E-007 in 1.9197 sec
 
 
 .. admonition:: Example 4 :  Solving a Large Sparse System with GMRES (GenMinRes)
@@ -191,10 +191,11 @@ Ouput
       SparseMatrix A = new(I, J, V, N, N);
    
       tic();
-      var Output = GenMinRes(A, b, tol, maxiter);
+      var OutputGMRES = GenMinRes(A, b, tol, maxiter);
       var t2 = toc();
    
-      Console.WriteLine($"GenMinRes converged in {t2:F4} sec");
+      Console.WriteLine($"GenMinRes solved to a " +
+          $"relative residual ||Ax-b||/||b|| = {OutputGMRES.relres:E4} in {t2:F4} sec");
    
    
    
@@ -204,7 +205,7 @@ Ouput
    
    .. terminal::
    
-      GenMinRes converged in 85.9065 sec
+      GenMinRes solved to a relative residual ||Ax-b||/||b|| = 9.5670E-007 in 49.1324 sec
 
 
 .. admonition:: Example 5 :  Solving a Large SPD Sparse System with LU factorization compared with preconditioned iterative solver
@@ -238,7 +239,8 @@ Ouput
       tic();
       var OutputGMRES = GenMinRes(A, b, tol, maxiter, M1);
       var t2 = toc();
-      Console.WriteLine($"PreConditioned GenMinRes solved in {t2:F4} sec");
+      Console.WriteLine($"PreConditioned GenMinRes solved to a " +
+          $"relative residual ||Ax-b||/||b|| = {OutputGMRES.relres:E4} in {t2:F4} sec");
    
    
    
@@ -248,5 +250,5 @@ Ouput
    
    .. terminal::
    
-      Mldivide solved in 0.0211 sec
-      PreConditioned GenMinRes solved in 0.0515 sec
+      Mldivide solved in 0.0224 sec
+      PreConditioned GenMinRes solved to a relative residual ||Ax-b||/||b|| = 1.3060E-007 in 0.0278 sec

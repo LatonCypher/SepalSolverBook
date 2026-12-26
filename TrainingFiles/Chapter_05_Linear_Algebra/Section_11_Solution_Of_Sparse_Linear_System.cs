@@ -98,19 +98,19 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
                 U = B.U_lu;
 
                 var pT = B.pi.T;
-                Spy(L[pT, ..], 1e-15);
                 Subplot(3, 2, 0);
-                Spy(U, 1e-15);
+                Spy(L[pT, ..], 1e-15);
                 Subplot(3, 2, 1);
-                Spy(pT * L * U, 1e-15);
-                Subplot(3, 2, 2);
-                Spy(L[pT, ..] * U, 1e-15);
-                Subplot(3, 2, 3);
-                Spy(L, 1e-15);
-                Subplot(3, 2, 4);
                 Spy(U, 1e-15);
+                Subplot(3, 2, 2);
+                Spy(pT * L * U, 1e-15);
+                Subplot(3, 2, 3);
+                Spy(L[pT, ..] * U, 1e-15);
+                Subplot(3, 2, 4);
+                Spy(L, 1e-15);
                 Subplot(3, 2, 5);
-                SaveAs("LU_Factorization_and_Pivot.png", 1000, 1000);
+                Spy(U, 1e-15);
+                SaveAs("LU_Factorization_and_Pivot.png", 900, 600);
 
             }
             /// </code>
@@ -137,10 +137,10 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
                 SparseMatrix A = new(I, J, V, N, N);
 
                 tic();
-                var Output = ConjGrad(A, b, tol, maxiter);
+                var OutputConjGrad = ConjGrad(A, b, tol, maxiter);
                 var t2 = toc();
-
-                Console.WriteLine($"ConjGrad converged in {t2:F4} sec");
+                Console.WriteLine($"GenMinRes solved to a " +
+                    $"relative residual ||Ax-b||/||b|| = {OutputConjGrad.relres:E4} in {t2:F4} sec");
             }
             /// </code>
             /// </example>
@@ -166,10 +166,11 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
                 SparseMatrix A = new(I, J, V, N, N);
 
                 tic();
-                var Output = GenMinRes(A, b, tol, maxiter);
+                var OutputGMRES = GenMinRes(A, b, tol, maxiter);
                 var t2 = toc();
 
-                Console.WriteLine($"GenMinRes converged in {t2:F4} sec");
+                Console.WriteLine($"GenMinRes solved to a " +
+                    $"relative residual ||Ax-b||/||b|| = {OutputGMRES.relres:E4} in {t2:F4} sec");
             }
             /// </code>
             /// </example>
@@ -203,7 +204,8 @@ namespace ConsoleApp1.TrainingFiles.Chapter_05_Linear_Algebra
                 tic();
                 var OutputGMRES = GenMinRes(A, b, tol, maxiter, M1);
                 var t2 = toc();
-                Console.WriteLine($"PreConditioned GenMinRes solved in {t2:F4} sec");
+                Console.WriteLine($"PreConditioned GenMinRes solved to a " +
+                    $"relative residual ||Ax-b||/||b|| = {OutputGMRES.relres:E4} in {t2:F4} sec");
             }
             /// </code>
             /// </example>

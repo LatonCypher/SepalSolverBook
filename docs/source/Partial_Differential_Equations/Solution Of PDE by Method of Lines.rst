@@ -930,7 +930,7 @@ we can do so for :math:`\partial u/\partial t` too
 .. code-block:: csharp
 
    // Set the domain
-   int Nx = 100, Ny = 100;
+   int Nx = 50, Ny = 50;
    double Lx = 1, Ly = 1;
    double c = 1, dx = Lx / Nx, dy = Ly / Ny;
    double[] x = Linspace(-Lx / 2, Lx / 2, Nx + 1);
@@ -946,8 +946,8 @@ we can do so for :math:`\partial u/\partial t` too
    var center = (1..Nx, 1..Ny);
    var north = (1..Nx, 0..(Ny - 1));
    var south = (1..Nx, 2..(Ny + 1));
-   var east = (2..(Nx+1), 1..Ny);
-   var west = (0..(Nx-1), 1..Ny);
+   var east = (2..(Nx + 1), 1..Ny);
+   var west = (0..(Nx - 1), 1..Ny);
 
 
    // Set the function the computes the derivatives
@@ -977,14 +977,23 @@ we can do so for :math:`\partial u/\partial t` too
    Matrix r = Hypot(X - xc, Y - yc);
    Matrix U = 1 + Cos(pi * r / R), V = Zeros(Nx + 1, Ny + 1);
    U[r > R] = 0;
+   var wave2D = Surf(X, Y, U);
+   Axis([-Lx / 2, Lx / 2, -Ly / 2, Ly / 2, -2, 2]);
 
    // Simulate
-   int n = 1;
-   while (n < 1000)
+   byte[] Animfun(int i)
    {
        (U, V) = rk4(U, V);
-       n++;
+       wave2D.Zdata = U;
+       return GetFrame();
    }
+   AnimationMaker(Animfun, "wave_2d_simulation.gif", 10, 500);
+   CloseFig();
+
+
+.. figure:: images/wave_2d_simulation.gif
+   :align: center
+   :alt: wave_2d_simulation.gif
 
 
 
