@@ -105,7 +105,7 @@
 
                 // Compute m and e
                 var x = Mldivide(A, b);
-                Console.WriteLine($"m = {x[0]}, e = {x[1]}");
+                Console.WriteLine($"m = {x[0]:F4}, e = {x[1]:F4}");
 
                 Scatter(T, P, "fob"); HoldOn();
                 Plot(T, A*x); HoldOff();
@@ -120,10 +120,21 @@
             /// A system is "ill-conditioned" if a tiny change in :math:b causes
             /// a massive change in :math:x. This is measured by the Condition
             /// Number :math:\kappa(A).
-            ///
+            /// 
             /// * Low :math:`\kappa`: Stable system.
             /// * High :math:`\kappa`: Unstable; numerical solutions may be garbage.
-            ///
+            /// <code>
+            {
+                Matrix A = new double[,]
+                {
+                    {  1,  1,  1,  1 },
+                    {  2, -1,  3, -1 },
+                    { -1,  4, -1,  2 },
+                    {  3,  2,  2, -1 }
+                };
+                Console.WriteLine($@":math:`\kappa`(A) = {Cond(A):E4}");
+            }
+            /// </code>
             /// </BookContent>
         }
     }

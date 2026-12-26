@@ -318,24 +318,24 @@ Ouput
             0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.0s
             0       0         0   0.00%   1554.047531     inf                  inf        0      0      4         4     0.0s
     T    8968     169      3390  80.43%   1676.395637     1854               9.58%      363     12  19506     10662     0.7s
-         9885       0      3803 100.00%   1854            1854               0.00%      257     13   9882     11597     0.9s
+         9885       0      3803 100.00%   1854            1854               0.00%      257     13   9882     11597     1.0s
    
    Solving report
      Status            Optimal
      Primal bound      1854
      Dual bound        1854
      Gap               0% (tolerance: 0.01%)
-     P-D integral      0.68
+     P-D integral      0.74
      Solution status   feasible
                        1854 (objective)
                        2.84217094304e-14 (integrality violation)
-     Timing            0.89
+     Timing            0.98
                        0.00 (Presolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [4]
-                       0.89 (Solve)
-                           MIP    time [calls] = 0.86 [1]
-                           subMIP time [calls] = 0.03 [3]
+                       0.98 (Solve)
+                           MIP    time [calls] = 0.96 [1]
+                           subMIP time [calls] = 0.02 [3]
                        0.00 (Postsolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [4]
@@ -419,25 +419,25 @@ Ouput
    
             0       0         0   0.00%   0               2113             100.00%        0      0      0         0     0.0s
             0       0         0   0.00%   1554.047531     2113              26.45%        0      0      4         4     0.0s
-    T    2401      75       912  92.84%   1610.379328     1854              13.14%      382     16   6666      6530     0.5s
-         2785       0      1096 100.00%   1854            1854               0.00%      413     16  13624      8531     0.7s
+    T    2401      75       912  92.84%   1610.379328     1854              13.14%      382     16   6666      6530     0.3s
+         2785       0      1096 100.00%   1854            1854               0.00%      413     16  13624      8531     0.4s
    
    Solving report
      Status            Optimal
      Primal bound      1854
      Dual bound        1854
      Gap               0% (tolerance: 0.01%)
-     P-D integral      0.14
+     P-D integral      0.08
      Solution status   feasible
                        1854 (objective)
                        5.99520433298e-14 (integrality violation)
-     Timing            0.71
+     Timing            0.44
                        0.00 (Presolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [13]
-                       0.71 (Solve)
-                           MIP    time [calls] = 0.48 [1]
-                           subMIP time [calls] = 0.23 [12]
+                       0.43 (Solve)
+                           MIP    time [calls] = 0.28 [1]
+                           subMIP time [calls] = 0.15 [12]
                        0.00 (Postsolve)
                            MIP    time [calls] = 0.00 [1]
                            subMIP time [calls] = 0.00 [13]

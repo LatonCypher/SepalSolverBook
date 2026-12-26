@@ -184,7 +184,7 @@ Ouput
    
    .. terminal::
    
-      GenMinRes solved to a relative residual ||Ax-b||/||b|| = 9.9782E-007 in 2.0207 sec
+      GenMinRes solved to a relative residual ||Ax-b||/||b|| = 9.9782E-007 in 2.0870 sec
 
 
 .. admonition:: Example 4 :  Solving a Large Sparse System with GMRES (GenMinRes)
@@ -224,7 +224,7 @@ Ouput
    
    .. terminal::
    
-      GenMinRes solved to a relative residual ||Ax-b||/||b|| = 9.5670E-007 in 46.1226 sec
+      GenMinRes solved to a relative residual ||Ax-b||/||b|| = 9.5670E-007 in 49.4456 sec
 
 
 .. admonition:: Example 5 :  Solving a Large SPD Sparse System with LU factorization compared with preconditioned iterative solver
@@ -269,5 +269,5 @@ Ouput
    
    .. terminal::
    
-      Mldivide solved in 0.0143 sec
-      PreConditioned GenMinRes solved to a relative residual ||Ax-b||/||b|| = 1.3060E-007 in 0.0284 sec
+      Mldivide solved in 0.0163 sec
+      PreConditioned GenMinRes solved to a relative residual ||Ax-b||/||b|| = 1.3060E-007 in 0.0324 sec

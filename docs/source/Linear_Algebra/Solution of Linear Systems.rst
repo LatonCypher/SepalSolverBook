@@ -168,7 +168,7 @@ Consider a phenomenon in which temperature and pressure are linearly related. i.
 
    // Compute m and e
    var x = Mldivide(A, b);
-   Console.WriteLine($"m = {x[0]}, e = {x[1]}");
+   Console.WriteLine($"m = {x[0]:F4}, e = {x[1]:F4}");
 
    Scatter(T, P, "fob"); HoldOn();
    Plot(T, A*x); HoldOff();
@@ -183,7 +183,7 @@ Ouput
 
 .. terminal::
 
-   m = 0.8100000000000002, e = 6.699999999999978
+   m = 0.8100, e = 6.7000
 
 .. figure:: images/LeastSquare-Solution.png
    :align: center
@@ -201,3 +201,23 @@ Number :math:\kappa(A).
 * Low :math:`\kappa`: Stable system.
 * High :math:`\kappa`: Unstable; numerical solutions may be garbage.
 
+.. code-block:: csharp
+
+   Matrix A = new double[,]
+   {
+       {  1,  1,  1,  1 },
+       {  2, -1,  3, -1 },
+       { -1,  4, -1,  2 },
+       {  3,  2,  2, -1 }
+   };
+   Console.WriteLine($@":math:`\kappa`(A) = {Cond(A):E4}");
+
+
+
+
+Ouput
+
+
+.. terminal::
+
+   :math:`\kappa`(A) = 9.6847E+000
